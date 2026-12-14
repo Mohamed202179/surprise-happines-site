@@ -45,14 +45,14 @@ function renderHeader(){
   <div class="announcement"><div class="ann__track">${ann}</div><button class="ann__close" aria-label="${esc(C.a11y.close)}">&times;</button></div>
   <div class="header-main">
     <div class="h-left">
-      <span><i class="flag"></i>${esc(C.header.country)}</span>
+      <span><i class="flag"></i><span class="h-left__country">${esc(C.header.country)}</span></span>
       <span class="h-left__stores">${esc(C.header.stores)}</span>
     </div>
     <a class="h-brand" href="index.html" aria-label="${esc(C.brand.wordmark)}">${MARK}<span class="h-brand__word">${esc(C.brand.wordmark)}</span></a>
     <div class="h-right">
       <span class="txt">${esc(C.header.account)}</span>
       <button class="icon-btn burger" aria-label="${esc(C.a11y.openMenu)}">${ICON.menu}</button>
-      <a class="icon-btn" href="#" aria-label="${esc(C.header.wishlist)}">${ICON.heart}</a>
+      <a class="icon-btn wish" href="#" aria-label="${esc(C.header.wishlist)}">${ICON.heart}</a>
       <a class="icon-btn" href="search.html" aria-label="${esc(C.header.search)}">${ICON.search}</a>
       <button class="icon-btn js-bag" aria-label="${esc(C.header.bag)}">${ICON.bag}<span class="bag-count" style="display:none">0</span></button>
     </div>
