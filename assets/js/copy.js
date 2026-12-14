@@ -28,9 +28,9 @@ window.SH_COPY = {
     },
 
     announcement: [
-      "Complimentary delivery on every order",
-      "Wrapped in ribbon, tagged by hand, always included",
-      "Same-day dispatch across Cairo and Giza"
+      "Free delivery, on every order",
+      "Ribbon, tissue and a tag in our ink",
+      "Ordered before 2pm? It leaves the same day"
     ],
 
     header: {
@@ -205,7 +205,7 @@ window.SH_COPY = {
         {
           eyebrow: "New this week",
           title: "Soft things, small boxes",
-          subtitle: "Porcelain, pearl and rose quartz, ready to be given.",
+          subtitle: "Porcelain, pearl and a little pink. Ready to be given.",
           primary: "Shop new in",
           secondary: "See the edit"
         },
@@ -330,7 +330,7 @@ window.SH_COPY = {
       placeholder: "Email",
       submit: "Sign up",
       legal: "By signing up you agree to our terms. Unsubscribe any time.",
-      barText: "We would love to stay in touch. Sign up for 10% off your first order.",
+      barText: "Ten percent off your first order, and first look at everything new.",
       barCta: "Sign up",
       thanks: "Thank you. Check your inbox for the code."
     },

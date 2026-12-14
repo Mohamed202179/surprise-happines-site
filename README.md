@@ -4,6 +4,14 @@ A standalone storefront template for the shop, built from a structural study of 
 reference site recorded in `docs/STUDY-NOTES.md`. The layout system is faithful to that
 study; the identity (mark, wordmark, palette, type, photography, copy) is the brand's own.
 
+## Identity
+The skin is built from the logo, not from the reference: hot pink `#FD207D` for emphasis, the
+outline black `#100E10` for ink and borders, pale pink `#FBA3C4` as the ground and as the polka
+dot motif. Borders are 2px and shadows are hard offsets, so buttons, cards, chips and image
+frames look drawn with the same pen as the mark. Display type is Fraunces (chunky serif), body is
+DM Sans, micro-labels are Space Mono. Everything in `style.css` after the `IDENTITY LAYER` comment
+is that skin; the rules above it are structure and grid.
+
 ## Run it
 Static site, no build step. Open `index.html`, or serve the folder:
 
@@ -27,6 +35,6 @@ Static site, no build step. Open `index.html`, or serve the folder:
 - `assets/img/` — generated placeholder photography (see `docs/PARITY.md`).
 
 ## Known placeholders
-- `hello@surprise-happines.example` in the footer is a reserved-domain placeholder. Replace it.
+- `hello@your-domain.example` in the footer is a reserved-domain placeholder. Replace it.
 - Checkout is not implemented: the bag drawer is a UI shell.
 - Copy, prices and product names are written for the template, not the real catalogue.

@@ -24,7 +24,7 @@ const ICON = {
   shield:'<svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.4-3 7.6-7 9-4-1.4-7-4.6-7-9V6l7-3z"/></svg>',
   spark:'<svg viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3z"/></svg>'
 };
-const MARK = '<svg class="h-brand__mark" viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="#25262B" stroke-width="1.5" stroke-linejoin="round"><rect x="8" y="15" width="24" height="18" fill="#FB9FAC"/><rect x="6" y="11" width="28" height="5" fill="#F45E7B"/><path d="M20 11v22"/><path d="M20 11c-2.4-5.4-9.5-4.6-8.4-.6.8 3 8.4.6 8.4.6zM20 11c2.4-5.4 9.5-4.6 8.4-.6-.8 3-8.4.6-8.4.6z"/><path d="M25 18h7v7.5L28.5 27 25 25.5z" fill="#fff"/></g><path d="M28.5 20.2c1.5 0 2.2 1.2 1.6 2.4l-1.6 2.4-1.6-2.4c-.6-1.2.1-2.4 1.6-2.4z" fill="#F45E7B"/></svg>';
+/* mark now lives in assets/img/logo-mark.png */
 
 /* ---------------- cart ---------------- */
 const cart = {

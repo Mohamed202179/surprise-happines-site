@@ -7,7 +7,7 @@ const q = new URLSearchParams(location.search);
 function mobileMenu(){
   const rows = C.nav.map((n,i)=>`<button class="mmenu__row" data-i="${i}">${esc(n.label)}${ICON.chev}</button>`).join('');
   const d=document.createElement('div'); d.className='mmenu'; d.id='mmenu';
-  d.innerHTML=`<div class="mmenu__top"><span style="font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)">${esc(C.header.menu)}</span>
+  d.innerHTML=`<div class="mmenu__top"><span style="font:700 10px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--pink-d)">${esc(C.header.menu)}</span>
     <button class="js-mclose" aria-label="${esc(C.a11y.closeMenu)}">${ICON.close.replace('<svg','<svg style="width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.3"')}</button></div>
     <div class="mmenu__body">${rows}
       <div class="mmenu__group">
@@ -24,7 +24,7 @@ function mobileMenu(){
     if(!n.mega){ location.href=n.href; return; }
     panel.innerHTML=`<div class="mmenu__top"><button class="js-back" aria-label="${esc(C.a11y.back)}">${ICON.arrowL.replace('<svg','<svg style="width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.3"')}</button><h4>${esc(n.label)}</h4><span style="width:18px"></span></div>
       <div class="mmenu__back"><a href="${n.href}">${esc(C.a11y.discoverAll||'Discover all')}</a></div>
-      <div style="padding:6px 0">${n.mega.columns.map(c=>`<div style="padding:14px 16px 4px"><h4 style="font:500 11px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px">${esc(c.title)}</h4>${c.links.map(l=>`<a href="${l.href}" style="display:block;padding:9px 0;font-size:14px;color:var(--ink-2)">${esc(l.label)}</a>`).join('')}</div>`).join('')}</div>
+      <div style="padding:6px 0">${n.mega.columns.map(c=>`<div style="padding:14px 16px 4px"><h4 style="font:700 9.5px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--pink-d);margin-bottom:6px">${esc(c.title)}</h4>${c.links.map(l=>`<a href="${l.href}" style="display:block;padding:9px 0;font-size:14px;color:var(--ink2)">${esc(l.label)}</a>`).join('')}</div>`).join('')}</div>
       <div class="mmenu__promo"><a href="${n.mega.promo.href}"><img src="${img(n.mega.promo.img)}" alt=""><h5>${esc(n.mega.promo.title)}</h5><p style="font-size:12.5px;color:var(--muted)">${esc(n.mega.promo.text)}</p></a></div>`;
     panel.classList.add('is-on');
     $('.js-back',panel).onclick=()=>panel.classList.remove('is-on');
@@ -66,13 +66,13 @@ function home(){
       <img src="${img(i===0?'hero-2':'hero-1')}" alt=""></picture></div>`).join('');
   const dots=H.hero.map((s,i)=>`<button class="${i===0?'is-on':''}" aria-label="${esc(C.a11y.slide)} ${i+1}"></button>`).join('');
   const hero=`<section class="hero">${slides}
-    <div class="hero__content">
+    <div class="hero__content"><div class="hero__panel">
       <div class="hero__eyebrow" id="h-eyebrow">${esc(H.hero[0].eyebrow)}</div>
       <h1 class="hero__title" id="h-title">${esc(H.hero[0].title)}</h1>
       <p class="hero__sub" id="h-sub">${esc(H.hero[0].subtitle)}</p>
       <div class="hero__cta"><a class="btn btn--light" href="collection.html?c=gifts" id="h-p">${esc(H.hero[0].primary)}</a>
       <a class="btn btn--oline" href="collection.html?c=new" id="h-s">${esc(H.hero[0].secondary)}</a></div>
-    </div>
+    </div></div>
     <button class="hero__arrow hero__arrow--prev" aria-label="${esc(C.a11y.previous)}">${ICON.arrowL}</button>
     <button class="hero__arrow hero__arrow--next" aria-label="${esc(C.a11y.next)}">${ICON.arrowR}</button>
     <div class="hero__dots">${dots}</div></section>`;
@@ -205,7 +205,7 @@ function search(){
     <form class="searchform" id="sf"><input name="q" value="${esc(term)}" placeholder="${esc(C.header.searchPlaceholder)}" aria-label="${esc(C.header.search)}"><button class="btn btn--dark" type="submit">${esc(C.header.searchSubmit)}</button></form>
     <p>${term? `${esc(C.search.resultsFor)} “${esc(term)}”` : esc(C.search.suggestion)}</p></section>
     ${term?`<div class="resultsbar"><span><em>${list.length}</em> ${esc(list.length===1?C.collection.resultsOne:C.collection.resultsMany)}</span><span style="font-size:12px">${esc(C.collection.sortLabel)}: ${esc(C.collection.sortOptions[0])}</span></div>`:''}
-    <section class="grid-products" style="border-top:0">${list.length?list.map(p=>card(p)).join(''):`<p style="grid-column:1/-1;padding:50px 20px;text-align:center;color:var(--muted);font-size:13px">${term?esc(C.search.noResults):esc(C.search.suggestion)}</p>`}</section>`;
+    <section class="grid-products" style="border-top:0">${list.length?list.map(p=>card(p)).join(''):(term?`<p style="grid-column:1/-1;padding:50px 20px;text-align:center;color:var(--muted);font-size:13px">${esc(C.search.noResults)}</p>`:'')}</section>`;
   $('#sf').onsubmit=e=>{e.preventDefault(); location.href='search.html?q='+encodeURIComponent($('#sf input').value);};
   wireCards();
 }

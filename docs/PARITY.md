@@ -56,3 +56,9 @@ parameter; results are filtered client-side across the twelve products.
 - Checkout, account, wishlist persistence (the heart toggles, nothing is stored).
 - Arabic RTL (copy is isolated in `copy.js` for that pass).
 - Real product catalogue, prices or contact details.
+
+## Identity (revised)
+Structure above is unchanged. The first skin read as a different shop from the mark, so it was
+rebuilt from the logo: hot pink, black outline, pale pink ground, polka dots and a chunky serif
+display face. The layout, sections and flows are still the ones studied here. See README
+"Identity".
