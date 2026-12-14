@@ -22,7 +22,7 @@
   };
   en.card = { quick:"Quick shop", colours:"colours", included:"Card included", new:"New in", best:"Bestseller" };
   en.colours = { Blush:"Blush", Ivory:"Ivory", Gold:"Gold", Rose:"Rose" };
-  en.intro = { pull:"Pull the ribbon", nudge:"Or just tap anywhere" };
+  en.intro = { pull:"Pull the ribbon", skip:"Skip" };
   en.header.whatsapp = "WhatsApp";
   en.header.language = "Language";
 
