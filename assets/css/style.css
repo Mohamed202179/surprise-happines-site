@@ -692,3 +692,257 @@ body.is-scrolled .h-brand__word{font-size:20px}
   .pdp__buy .btn{height:50px}
   .nlbar p{font-size:11.5px}
 }
+
+/* ==========================================================================
+   STRUCTURE v2 — the homepage stops being a department store
+   Occasions first, price as a path, the card and the tag as the signature,
+   cash on delivery / same-day / WhatsApp as facts on the page.
+   ========================================================================== */
+
+/* ---- header additions ---- */
+.langswitch{display:inline-flex;align-items:center;height:30px;padding:0 11px;border:1.5px solid var(--ink);border-radius:var(--pill);
+  background:var(--paper);font:700 10.5px/1 var(--mono);letter-spacing:.08em;color:var(--ink);box-shadow:2px 2px 0 var(--ink);
+  transition:transform .16s var(--ease),box-shadow .16s var(--ease),background .2s}
+.langswitch:hover{background:var(--pink);transform:translate(1px,1px);box-shadow:1px 1px 0 var(--ink)}
+.h-wa{display:inline-flex;align-items:center;gap:7px;height:32px;padding:0 12px;border:1.5px solid var(--ink);border-radius:var(--pill);
+  background:var(--pink);color:var(--ink);font:700 10.5px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;
+  box-shadow:2px 2px 0 var(--ink);transition:transform .16s var(--ease),box-shadow .16s var(--ease)}
+.h-wa:hover{transform:translate(1px,1px);box-shadow:1px 1px 0 var(--ink)}
+.h-wa svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.6}
+.h-nav ul{gap:clamp(14px,1.6vw,28px)}
+.h-nav a{font-size:13px}
+
+/* ---- hero ---- */
+.hero__cta .btn svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.7;margin-inline-end:8px;flex:0 0 auto}
+.hero__chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:22px}
+.chip{display:inline-flex;align-items:center;gap:7px;border:1.5px solid var(--ink);background:#FFF1F6;border-radius:var(--pill);
+  padding:8px 13px;font:600 11px/1 var(--sans);color:var(--ink)}
+.chip svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.6;flex:0 0 auto}
+
+/* ---- occasions ---- */
+.occ{max-width:var(--max);margin:0 auto;padding:clamp(44px,5vw,74px) var(--pad) 0}
+.occ__head{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(16px,3vw,48px);align-items:end;padding-bottom:24px}
+.occ__head h2,.priceband__head h2,.sig__copy h2,.local h2{font-family:var(--serif);font-weight:800;font-size:clamp(30px,3.3vw,46px);
+  line-height:1.02;letter-spacing:-.028em;margin-top:12px}
+.occ__head p{font-size:15px;line-height:1.6;color:var(--ink2);max-width:430px;padding-bottom:6px}
+.occ__grid{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+.occ__tile{position:relative;grid-column:span 2;min-height:250px;border:var(--bd);border-radius:var(--r);overflow:hidden;
+  background:var(--paper);display:block;transition:transform .2s var(--ease),box-shadow .2s var(--ease)}
+.occ__tile--wide{grid-column:span 3;min-height:330px}
+.occ__tile:hover{transform:translateY(-3px);box-shadow:var(--hard)}
+.occ__tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease)}
+.occ__tile:hover img{transform:scale(1.04)}
+.occ__tile::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(16,14,16,0) 42%,rgba(16,14,16,.62) 100%)}
+.occ__meta{position:absolute;inset-inline:0;bottom:0;z-index:2;padding:18px;display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+.occ__name{font-family:var(--serif);font-weight:800;font-size:clamp(22px,2.1vw,30px);line-height:1;letter-spacing:-.02em;color:#fff}
+.occ__count{font:700 10px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.86);
+  border:1.5px solid rgba(255,255,255,.55);border-radius:var(--pill);padding:6px 10px;white-space:nowrap}
+
+/* ---- price path ---- */
+.priceband{max-width:var(--max);margin:0 auto;padding:clamp(38px,4.4vw,60px) var(--pad) 0}
+.priceband__head{padding-bottom:20px}
+.priceband__grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.pcard{display:flex;align-items:center;justify-content:space-between;gap:18px;border:var(--bd);border-radius:var(--r);
+  background:var(--paper);padding:clamp(20px,2.4vw,30px);transition:transform .18s var(--ease),box-shadow .18s var(--ease)}
+.pcard:hover{transform:translate(-2px,-2px);box-shadow:var(--hard)}
+.pcard--pink{background:var(--pink)}
+.pcard__label{display:block;font-family:var(--serif);font-weight:800;font-size:clamp(23px,2.4vw,34px);line-height:1;letter-spacing:-.025em}
+.pcard__note{display:block;margin-top:9px;font:600 11.5px/1 var(--sans);color:var(--ink2)}
+.pcard--pink .pcard__note{color:rgba(16,14,16,.72)}
+.pcard__arrow{width:46px;height:46px;border:var(--bd);border-radius:50%;background:var(--paper);display:grid;place-items:center;flex:0 0 auto}
+.pcard__arrow svg{width:15px;height:15px;stroke:var(--ink);fill:none;stroke-width:2}
+[dir="rtl"] .pcard__arrow svg{transform:scaleX(-1)}
+
+/* ---- the tag: the mark's heart tag, used as the gift marker ---- */
+.tag{display:inline-flex;align-items:center;gap:7px;background:var(--pink);color:var(--ink);border:var(--bd);
+  border-radius:4px 11px 11px 4px;padding:7px 12px 7px 20px;position:relative;
+  font:700 9.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;box-shadow:2px 2px 0 var(--ink)}
+.tag::before{content:"";position:absolute;inset-inline-start:7px;top:50%;width:5px;height:5px;border-radius:50%;
+  background:var(--paper);border:1.5px solid var(--ink);transform:translateY(-50%)}
+.tag svg{width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:2}
+[dir="rtl"] .tag{border-radius:11px 4px 4px 11px}
+.tag--sm{background:var(--paper);font-size:9px;padding:6px 11px 6px 18px;box-shadow:none}
+
+/* ---- product card tag ---- */
+.card__tag{position:absolute;inset-inline-start:10px;top:10px;z-index:3;display:inline-flex;align-items:center;gap:5px;
+  background:var(--paper);border:1.5px solid var(--ink);border-radius:var(--pill);padding:4px 8px;
+  font:700 8.5px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink)}
+.card__tag svg{width:10px;height:10px;stroke:var(--pink-d);fill:none;stroke-width:2.2}
+
+/* ---- the card: signature section ---- */
+.sig{max-width:var(--max);margin:clamp(44px,5vw,72px) auto 0;padding:0 var(--pad)}
+.sig__in{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,60px);align-items:center;
+  border:var(--bd);border-radius:26px;background-color:#FFE9F2;background-image:var(--dots-soft);background-size:24px 24px;
+  padding:clamp(26px,3.6vw,52px);overflow:hidden}
+.sig__art{display:grid;place-items:center}
+.sigcard{position:relative;width:min(100%,400px);transform:rotate(-2.5deg)}
+.sigcard__tag{position:absolute;top:-16px;inset-inline-end:-8px;transform:rotate(7deg);z-index:2}
+.sigcard__note{background:var(--paper);border:var(--bd);border-radius:16px;box-shadow:6px 6px 0 var(--ink);
+  padding:28px 26px 30px;min-height:216px;display:flex;flex-direction:column;gap:16px}
+.sigcard__to{font:700 9.5px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--pink-d)}
+.sigcard__msg{font-family:var(--serif);font-weight:500;font-size:21px;line-height:1.4;color:var(--ink)}
+.sigcard__from{font:600 11.5px/1 var(--sans);color:var(--muted);align-self:flex-end}
+.sig__copy h2{margin-bottom:14px}
+.sig__copy p{font-size:15px;line-height:1.62;color:var(--ink2);max-width:420px}
+.sig__points{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 24px}
+.sig__copy .btn{margin-top:2px}
+
+/* ---- local reality band ---- */
+.local{max-width:var(--max);margin:clamp(44px,5vw,72px) auto 0;padding:0 var(--pad)}
+.local__in{background-color:var(--ink);color:#FFF3F8;border-radius:26px;padding:clamp(26px,3.4vw,46px);
+  background-image:radial-gradient(rgba(251,163,196,.2) 1.6px,transparent 1.7px);background-size:24px 24px}
+.local h2{color:#fff}
+.local__grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2.4vw,32px);margin-top:clamp(22px,2.6vw,32px)}
+.local__item{border-top:2px solid var(--pink);padding-top:16px}
+.local__item h3{font-family:var(--sans);font-weight:700;font-size:14.5px;color:#fff}
+.local__item p{font-size:12.5px;line-height:1.55;color:rgba(255,243,248,.72);margin-top:7px}
+.local__cta{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:clamp(24px,3vw,34px)}
+.local__note{font-size:12px;color:rgba(255,243,248,.6)}
+.btn--wa svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.7;margin-inline-end:9px}
+
+/* ---- footer whatsapp ---- */
+.foot__wa{display:inline-flex;align-items:center;gap:8px;margin-top:14px;font-weight:700;font-size:12.5px;color:#fff;
+  border-bottom:1px solid var(--pink);padding-bottom:3px}
+.foot__wa svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.7}
+
+@media(max-width:1024px){
+  .occ__head{grid-template-columns:1fr;align-items:start;gap:10px}
+  .occ__head p{max-width:560px}
+  .occ__tile{min-height:220px}
+  .occ__tile--wide{min-height:270px}
+  .sig__in{grid-template-columns:1fr;gap:34px}
+  .sig__art{order:2}
+  .local__grid{grid-template-columns:1fr 1fr}
+  .local__item:last-child{grid-column:1/-1}
+}
+@media(max-width:760px){
+  .h-wa .txt{display:none}
+  .h-wa{padding:0 9px;height:30px}
+  .langswitch{height:28px;padding:0 9px;font-size:10px;box-shadow:1.5px 1.5px 0 var(--ink)}
+  .h-nav{display:none}
+  .hero__chips{margin-top:16px;gap:6px}
+  .chip{padding:7px 10px;font-size:10px}
+  .occ{padding-top:36px}
+  .occ__head h2,.priceband__head h2,.sig__copy h2,.local h2{font-size:27px}
+  .occ__grid{grid-template-columns:1fr 1fr;gap:10px}
+  .occ__tile,.occ__tile--wide{grid-column:span 1;min-height:170px}
+  .occ__tile:first-child{grid-column:1/-1;min-height:230px}
+  .occ__name{font-size:20px}
+  .occ__meta{padding:12px}
+  .occ__count{font-size:8.5px;padding:5px 8px}
+  .priceband__grid{grid-template-columns:1fr;gap:10px}
+  .pcard{padding:18px}
+  .pcard__label{font-size:24px}
+  .sig__in{padding:22px 18px;border-radius:20px}
+  .sigcard{transform:rotate(-1.6deg)}
+  .sigcard__note{padding:22px 20px;min-height:180px}
+  .sigcard__msg{font-size:18px}
+  .local__in{padding:22px 18px;border-radius:20px}
+  .local__grid{grid-template-columns:1fr}
+  .local__item:last-child{grid-column:auto}
+  .card__tag{font-size:7.5px;padding:3px 7px;gap:4px}
+  .card__tag svg{width:9px;height:9px}
+}
+
+/* ==========================================================================
+   العربية — a real Arabic setting, not the English one with Arabic words.
+   Cairo carries the same weight as Fraunces; tracking goes to zero (Arabic
+   joins would break); line-height opens up; the layout mirrors.
+   ========================================================================== */
+@font-face{font-family:'Cairo';src:url('../fonts/cairo-ar.woff2') format('woff2');font-weight:400 900;font-display:swap;
+  unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0898-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
+@font-face{font-family:'Cairo';src:url('../fonts/cairo-latin.woff2') format('woff2');font-weight:400 900;font-display:swap;
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+html[lang="ar"] body{font-family:'Cairo',system-ui,sans-serif;font-size:15px;line-height:1.7}
+html[lang="ar"] :is(h1,h2,h3,h4,h5,.hero__title,.intro__title,.sec-title h2,.rail__head h2,.split__body h2,
+  .plp-banner h1,.pdp__title,.drawer__head h3,.mmenu__top h4,.modal__body h3,.occ__name,.pcard__label,.sigcard__msg,.local h2){
+  font-family:'Cairo',system-ui,sans-serif;font-weight:900;letter-spacing:0}
+html[lang="ar"] :is(.eyebrow,.tag,.card__tag,.card__pill,.card__badge,.ann__item,.foot h4,.crumbs,.link-u,.resultsbar,
+  .pdp__label,.mmenu__back,.acc__h,.btn,.h-nav a,.mega h4,.occ__count,.chip,.local__item h3){
+  font-family:'Cairo',system-ui,sans-serif;letter-spacing:0}
+html[lang="ar"] .ann__item{font-weight:700;font-size:11px}
+html[lang="ar"] .btn{font-weight:700;font-size:12px}
+html[lang="ar"] .h-nav a{font-weight:600;font-size:13.5px}
+html[lang="ar"] .eyebrow{font-weight:700;font-size:10.5px}
+html[lang="ar"] .hero__title{font-size:clamp(34px,4vw,56px);line-height:1.2;letter-spacing:0}
+html[lang="ar"] .hero__sub{font-size:16px;line-height:1.8}
+html[lang="ar"] .hero__panel{max-width:720px}
+html[lang="ar"] .occ__head h2,
+html[lang="ar"] .priceband__head h2,
+html[lang="ar"] .sig__copy h2,
+html[lang="ar"] .local h2{font-size:clamp(27px,3vw,42px);line-height:1.25}
+html[lang="ar"] .occ__name{font-size:clamp(20px,2vw,28px);line-height:1.3}
+html[lang="ar"] .pcard__label{font-size:clamp(21px,2.2vw,31px);line-height:1.3}
+html[lang="ar"] .sigcard__msg{font-weight:600;font-size:20px;line-height:1.85}
+html[lang="ar"] .card__name{font-weight:700}
+html[lang="ar"] .card__desc{line-height:1.7}
+html[lang="ar"] .card__price{font-family:'Cairo',sans-serif;font-weight:800;font-size:16px}
+html[lang="ar"] .tag{font-weight:700;font-size:10px;padding:7px 12px 7px 20px}
+html[lang="ar"] .card__tag{font-size:9px;padding:4px 9px}
+html[lang="ar"] .card__pill{font-size:9px}
+html[lang="ar"] .occ__count{font-size:10px}
+html[lang="ar"] .chip{font-size:11.5px;font-weight:600}
+html[lang="ar"] .local__item h3{font-size:15px;font-weight:700}
+html[lang="ar"] .local__item p{line-height:1.75}
+html[lang="ar"] .foot h4{font-size:10.5px;font-weight:700}
+html[lang="ar"] .foot a{font-size:13.5px;line-height:1.9}
+html[lang="ar"] .sig__points .tag{font-size:9.5px}
+
+/* mirroring */
+[dir="rtl"] .card__wish{right:auto;left:10px}
+[dir="rtl"] .card__pill{left:auto;right:10px}
+[dir="rtl"] .bag-count{right:auto;left:-2px}
+[dir="rtl"] .rail__nav--prev{left:auto;right:-4px}
+[dir="rtl"] .rail__nav--next{right:auto;left:-4px}
+[dir="rtl"] .rail__nav svg{transform:scaleX(-1)}
+[dir="rtl"] .mmenu__row svg{transform:scaleX(-1)}
+[dir="rtl"] .drawer__panel{right:auto;left:0;transform:translateX(-100%)}
+[dir="rtl"] .drawer.is-open .drawer__panel{transform:none}
+[dir="rtl"] .modal__x{right:auto;left:12px}
+[dir="rtl"] .flag{margin-right:0;margin-left:6px}
+[dir="rtl"] .hero__cta .btn svg,[dir="rtl"] .btn--wa svg,[dir="rtl"] .h-wa svg,[dir="rtl"] .foot__wa svg{margin-inline-end:0;margin-inline-start:8px}
+[dir="rtl"] .h-nav a::after{transform-origin:right}
+[dir="rtl"] .hero__slide img{transform:scaleX(1)}
+[dir="rtl"] .hero__panel,[dir="rtl"] .sig__in,[dir="rtl"] .local__in{text-align:right}
+[dir="rtl"] .hero__eyebrow,[dir="rtl"] .hero__title,[dir="rtl"] .hero__sub,[dir="rtl"] .hero__cta,[dir="rtl"] .hero__chips{text-align:center}
+@media(max-width:760px){
+  html[lang="ar"] .hero__title{font-size:31px;line-height:1.25}
+  html[lang="ar"] .occ__head h2,html[lang="ar"] .priceband__head h2,html[lang="ar"] .sig__copy h2,html[lang="ar"] .local h2{font-size:25px}
+  html[lang="ar"] .occ__name{font-size:18px}
+  html[lang="ar"] .pcard__label{font-size:22px}
+  html[lang="ar"] .sigcard__msg{font-size:17px;line-height:1.9}
+  html[lang="ar"] .ann__item{font-size:9.5px}
+}
+
+/* RTL overflow guards: the skip link and the off-canvas drawer must not create
+   scrollable overflow to the inline end, which in Arabic pushes the page left. */
+.skip{left:auto;inset-inline-start:8px;top:-999px}
+.skip:focus{top:8px}
+.drawer{overflow:hidden}
+.mmenu{overflow:hidden}
+
+/* Mobile header: four things only — menu, wordmark, language, bag.
+   The stores/currency block and the WhatsApp pill move into the hero and menu. */
+@media(max-width:760px){
+  .h-left{display:none}
+  .h-wa{display:none}
+  .h-brand__word{font-size:20px}
+}
+@media(max-width:760px){
+  .h-brand{gap:8px;padding:12px 0 13px}
+  .h-brand__logo{height:31px}
+  .h-brand__word{font-size:16px;letter-spacing:-.02em}
+  body.is-scrolled .h-brand__word{font-size:15px}
+  .h-right{gap:6px}
+}
+
+/* The card message is the one place Arabic should look written, not set. */
+@font-face{font-family:'Aref Ruqaa';src:url('../fonts/aref-ruqaa-ar.woff2') format('woff2');font-weight:400 700;font-display:swap;
+  unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FEFC}
+html[lang="ar"] .sigcard__msg{font-family:'Aref Ruqaa','Cairo',serif;font-weight:400;font-size:23px;line-height:2.1;letter-spacing:0}
+html[lang="ar"] .sigcard__to,html[lang="ar"] .sigcard__from{font-family:'Aref Ruqaa','Cairo',serif;font-weight:400;font-size:15px}
+@media(max-width:760px){html[lang="ar"] .sigcard__msg{font-size:19px;line-height:2}}
+
+/* Social links never break mid-name. */
+.foot-social a,.foot-social span{white-space:nowrap}

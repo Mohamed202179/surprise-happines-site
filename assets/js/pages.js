@@ -60,54 +60,101 @@ function scrollHeader(){
 
 /* ---------- home ---------- */
 function home(){
-  const H=C.home;
-  const slides=H.hero.map((s,i)=>`<div class="hero__slide${i===0?' is-on':''}"><picture>
-      <source media="(max-width:760px)" srcset="${img(i===0?'hero-2-m':'hero-1-m')}">
-      <img src="${img(i===0?'hero-2':'hero-1')}" alt=""></picture></div>`).join('');
-  const dots=H.hero.map((s,i)=>`<button class="${i===0?'is-on':''}" aria-label="${esc(C.a11y.slide)} ${i+1}"></button>`).join('');
-  const hero=`<section class="hero">${slides}
-    <div class="hero__content"><div class="hero__panel">
-      <div class="hero__eyebrow" id="h-eyebrow">${esc(H.hero[0].eyebrow)}</div>
-      <h1 class="hero__title" id="h-title">${esc(H.hero[0].title)}</h1>
-      <p class="hero__sub" id="h-sub">${esc(H.hero[0].subtitle)}</p>
-      <div class="hero__cta"><a class="btn btn--light" href="collection.html?c=gifts" id="h-p">${esc(H.hero[0].primary)}</a>
-      <a class="btn btn--oline" href="collection.html?c=new" id="h-s">${esc(H.hero[0].secondary)}</a></div>
-    </div></div>
-    <button class="hero__arrow hero__arrow--prev" aria-label="${esc(C.a11y.previous)}">${ICON.arrowL}</button>
-    <button class="hero__arrow hero__arrow--next" aria-label="${esc(C.a11y.next)}">${ICON.arrowR}</button>
-    <div class="hero__dots">${dots}</div></section>`;
+  const H = C.home;
+  const wa = `https://wa.me/${C.contact.whatsapp}?text=${encodeURIComponent(C.contact.waText)}`;
 
-  const intro=`<section class="intro"><h2 class="intro__title">${esc(H.intro.title)}</h2><p class="intro__body">${esc(H.intro.body)}</p></section>`;
-  const cats=`<section class="cats"><div class="cats__grid">${H.categories.items.map(c=>`<a class="cat" href="${c.href}"><img src="${img(c.img)}" alt="${esc(c.label)}" loading="lazy"><span class="cat__label">${esc(c.label)}</span></a>`).join('')}</div></section>`;
-  const rail=(ids,title,link)=>`<div class="sec-title"><h2>${esc(title)}</h2></div>
-    <section class="rail"><div class="rail__head"><h2 style="visibility:hidden;height:0">.</h2>${link?`<a class="link-u" href="collection.html?c=gifts">${esc(link)}</a>`:''}</div>
+  const hero = `<section class="hero">
+    <div class="hero__slide is-on"><picture>
+      <source media="(max-width:760px)" srcset="${img('hero-2-m')}">
+      <img src="${img('hero-1')}" alt=""></picture></div>
+    <div class="hero__content"><div class="hero__panel">
+      <div class="hero__eyebrow">${esc(H.hero.eyebrow)}</div>
+      <h1 class="hero__title">${esc(H.hero.title)}</h1>
+      <p class="hero__sub">${esc(H.hero.sub)}</p>
+      <div class="hero__cta">
+        <a class="btn btn--dark" href="#occ">${esc(H.hero.primary)}</a>
+        <a class="btn btn--ghost" href="${wa}" target="_blank" rel="noopener">${ICON.wa}${esc(H.hero.secondary)}</a>
+      </div>
+      <div class="hero__chips">
+        <span class="chip">${ICON.cash}${esc(H.hero.chips[0])}</span>
+        <span class="chip">${ICON.truck}${esc(H.hero.chips[1])}</span>
+      </div>
+    </div></div>
+  </section>`;
+
+  const occ = `<section class="occ" id="occ">
+    <div class="occ__head">
+      <div><span class="eyebrow">${esc(H.occ.eyebrow)}</span><h2>${esc(H.occ.title)}</h2></div>
+      <p>${esc(H.occ.sub)}</p>
+    </div>
+    <div class="occ__grid">
+      ${H.occ.items.map((o,i)=>`<a class="occ__tile${i<2?' occ__tile--wide':''}" href="${o.href}">
+        <img src="${img(o.img)}" alt="" loading="${i<2?'eager':'lazy'}">
+        <span class="occ__meta"><span class="occ__name">${esc(o.label)}</span><span class="occ__count">${esc(o.note)}</span></span>
+      </a>`).join('')}
+    </div>
+  </section>`;
+
+  const price = `<section class="priceband">
+    <div class="priceband__head"><span class="eyebrow">${esc(H.price.eyebrow)}</span><h2>${esc(H.price.title)}</h2></div>
+    <div class="priceband__grid">
+      ${H.price.items.map((it,i)=>`<a class="pcard${i===0?' pcard--pink':''}" href="${it.href}">
+        <span><span class="pcard__label">${esc(it.label)}</span><span class="pcard__note">${esc(it.note)}</span></span>
+        <span class="pcard__arrow">${ICON.arrowR}</span>
+      </a>`).join('')}
+    </div>
+  </section>`;
+
+  const rail = (title,link,ids)=>`<section class="rail">
+    <div class="rail__head"><h2>${esc(title)}</h2><a class="link-u" href="collection.html?c=gifts">${esc(link)}</a></div>
     <div class="rail__track">${ids.map(id=>card(byId(id))).join('')}</div>
     <button class="rail__nav rail__nav--prev" aria-label="${esc(C.a11y.previous)}">${ICON.arrowL}</button>
     <button class="rail__nav rail__nav--next" aria-label="${esc(C.a11y.next)}">${ICON.arrowR}</button></section>`;
-  const split=(d,flip)=>`<section class="split${flip?' split--flip':''}"><div class="split__media"><img src="${img(d.img)}" alt=""></div>
-    <div class="split__body"><span class="eyebrow">${esc(d.eyebrow)}</span><h2>${esc(d.title)}</h2><p>${esc(d.body)}</p>
-    <a class="btn btn--dark" href="collection.html?c=gifts">${esc(d.cta)}</a></div></section>`;
-  const svc=[ICON.truck,ICON.returns,ICON.shield];
-  const services=`<section class="services">${H.services.map((s,i)=>`<div class="svc">${svc[i]}<div><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p></div></div>`).join('')}</section>`;
 
-  $('#app').innerHTML = hero+intro+cats+rail(window.SH_RAILS.one,H.railOne.title,H.railOneLink)+split(H.editorialOne,false)
-    +rail(window.SH_RAILS.two,H.railTwo.title,H.railOneLink)+split(H.editorialTwo,true)+services;
+  const sig = `<section class="sig" id="card">
+    <div class="sig__in">
+      <div class="sig__art">
+        <div class="sigcard">
+          <span class="tag sigcard__tag">${ICON.heart}${esc(H.sig.tag)}</span>
+          <div class="sigcard__note">
+            <span class="sigcard__to">${esc(H.sig.sample.to)}</span>
+            <p class="sigcard__msg">${esc(H.sig.sample.msg)}</p>
+            <span class="sigcard__from">${esc(H.sig.sample.from)}</span>
+          </div>
+        </div>
+      </div>
+      <div class="sig__copy">
+        <span class="eyebrow">${esc(H.sig.eyebrow)}</span>
+        <h2>${esc(H.sig.title)}</h2>
+        <p>${esc(H.sig.body)}</p>
+        <ul class="sig__points">${H.sig.points.map(t=>`<li><span class="tag tag--sm">${ICON.heart}${esc(t)}</span></li>`).join('')}</ul>
+        <a class="btn btn--dark" href="collection.html?c=sets">${esc(H.sig.cta)}</a>
+      </div>
+    </div>
+  </section>`;
 
-  // hero carousel
-  const slidesEl=$$('.hero__slide'), dotEl=$$('.hero__dots button'); let hi=0, timer;
-  const go=i=>{ hi=(i+slidesEl.length)%slidesEl.length;
-    slidesEl.forEach((s,k)=>s.classList.toggle('is-on',k===hi)); dotEl.forEach((d,k)=>d.classList.toggle('is-on',k===hi));
-    const s=H.hero[hi]; $('#h-eyebrow').textContent=s.eyebrow; $('#h-title').textContent=s.title; $('#h-sub').textContent=s.subtitle;
-    $('#h-p').textContent=s.primary; $('#h-s').textContent=s.secondary; };
-  const start=()=>{ clearInterval(timer); timer=setInterval(()=>go(hi+1), 7000); };
-  $('.hero__arrow--next').onclick=()=>{go(hi+1);start();};
-  $('.hero__arrow--prev').onclick=()=>{go(hi-1);start();};
-  dotEl.forEach((d,k)=>d.onclick=()=>{go(k);start();});
-  start();
-  // rails
+  const local = `<section class="local">
+    <div class="local__in">
+      <h2>${esc(H.local.title)}</h2>
+      <div class="local__grid">
+        ${H.local.items.map(it=>`<div class="local__item"><h3>${esc(it.title)}</h3><p>${esc(it.text)}</p></div>`).join('')}
+      </div>
+      <div class="local__cta">
+        <a class="btn btn--dark btn--wa" href="${wa}" target="_blank" rel="noopener">${ICON.wa}${esc(H.local.whatsapp)}</a>
+        <span class="local__note">${esc(C.contact.whatsappNote)}</span>
+      </div>
+    </div>
+  </section>`;
+
+  $('#app').innerHTML = hero + occ + price
+    + rail(H.railOne.title, H.railOne.link, window.SH_RAILS.one)
+    + sig
+    + rail(H.railTwo.title, H.railTwo.link, window.SH_RAILS.two)
+    + local;
+
   $$('.rail').forEach(r=>{ const t=$('.rail__track',r); const step=()=>t.clientWidth/2;
-    $('.rail__nav--next',r).onclick=()=>t.scrollBy({left:step(),behavior:'smooth'});
-    $('.rail__nav--prev',r).onclick=()=>t.scrollBy({left:-step(),behavior:'smooth'}); });
+    $('.rail__nav--next',r).onclick=()=>t.scrollBy({left:(document.dir==='rtl'?-step():step()),behavior:'smooth'});
+    $('.rail__nav--prev',r).onclick=()=>t.scrollBy({left:(document.dir==='rtl'?step():-step()),behavior:'smooth'}); });
   wireCards();
 }
 

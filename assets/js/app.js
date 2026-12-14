@@ -1,9 +1,25 @@
 /* surprise_happines — storefront behaviour. Copy comes from copy.js, products from data.js. */
 (function(){
-const C = (window.SH_COPY.en), P = window.SH_PRODUCTS, R = window.SH_RAILS;
+const PAGE = document.body.dataset.page;
+function pickLang(){
+  if(PAGE!=='home') return 'en';            /* other pages stay English for now */
+  const q = new URLSearchParams(location.search).get('lang');
+  if(q==='ar'||q==='en'){ try{ localStorage.setItem('sh-lang', q); }catch(e){} return q; }
+  try{ return localStorage.getItem('sh-lang')==='ar' ? 'ar' : 'en'; }catch(e){ return 'en'; }
+}
+const LANG = pickLang();
+const C = window.SH_COPY[LANG] || window.SH_COPY.en;
+document.documentElement.lang = LANG;
+document.documentElement.dir = C.dir || 'ltr';
+if(PAGE==='home' && C.meta){
+  document.title = C.meta.title;
+  const md = document.querySelector('meta[name="description"]');
+  if(md) md.setAttribute('content', C.meta.desc);
+}
+const P = window.SH_PRODUCTS, R = window.SH_RAILS;
 const $ = (s,r=document)=>r.querySelector(s), $$ = (s,r=document)=>[...r.querySelectorAll(s)];
 const img = n => `assets/img/${n}.jpg`;
-const money = n => n.toLocaleString('en-US') + ' EGP';
+const money = n => n.toLocaleString(LANG==='ar'?'ar-EG':'en-US') + (LANG==='ar'?' جنيه':' EGP');
 const esc = s => String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const byId = id => P.find(p=>p.id===id);
 
@@ -22,6 +38,8 @@ const ICON = {
   truck:'<svg viewBox="0 0 24 24"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="1.6"/><circle cx="17.5" cy="18" r="1.6"/></svg>',
   returns:'<svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 2 6"/><path d="M4 5v5h5"/></svg>',
   shield:'<svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.4-3 7.6-7 9-4-1.4-7-4.6-7-9V6l7-3z"/></svg>',
+  cash:'<svg viewBox="0 0 24 24"><rect x="3" y="6.5" width="18" height="11" rx="2"/><circle cx="12" cy="12" r="2.4"/><path d="M6.5 9.5v5M17.5 9.5v5"/></svg>',
+  wa:'<svg viewBox="0 0 24 24"><path d="M4 20l1.2-3.6A7.6 7.6 0 1 1 8 19.4L4 20z"/><path d="M9.2 8.6c.4-.9.8-.7 1.1 0l.5 1c.1.3 0 .5-.2.7l-.5.5c.6 1.2 1.5 2 2.7 2.5l.5-.5c.2-.2.4-.3.7-.2l1 .5c.7.3.9.7 0 1.1-1 .5-2.4.3-3.9-.7-1.3-.9-2.3-2.3-2.6-3.5-.2-.7-.1-1.3.7-1.4z" fill="currentColor" stroke="none"/></svg>',
   spark:'<svg viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3z"/></svg>'
 };
 /* mark now lives in assets/img/logo-mark.png */
@@ -50,9 +68,9 @@ function renderHeader(){
     </div>
     <a class="h-brand" href="index.html" aria-label="${esc(C.brand.wordmark)}"><img class="h-brand__logo" src="assets/img/logo-mark.png" alt="" aria-hidden="true"><span class="h-brand__word">${esc(C.brand.wordmark)}</span></a>
     <div class="h-right">
-      <span class="txt">${esc(C.header.account)}</span>
       <button class="icon-btn burger" aria-label="${esc(C.a11y.openMenu)}">${ICON.menu}</button>
-      <a class="icon-btn wish" href="#" aria-label="${esc(C.header.wishlist)}">${ICON.heart}</a>
+      <a class="langswitch" href="${LANG==='ar'?'index.html?lang=en':'index.html?lang=ar'}" hreflang="${LANG==='ar'?'en':'ar'}" aria-label="${esc(C.langSwitch.label)}">${esc(C.langSwitch.other)}</a>
+      <a class="h-wa" href="https://wa.me/${esc(C.contact.whatsapp)}?text=${encodeURIComponent(C.contact.waText)}" target="_blank" rel="noopener">${ICON.wa}<span class="txt">${esc(C.header.whatsapp)}</span></a>
       <a class="icon-btn" href="search.html" aria-label="${esc(C.header.search)}">${ICON.search}</a>
       <button class="icon-btn js-bag" aria-label="${esc(C.header.bag)}">${ICON.bag}<span class="bag-count" style="display:none">0</span></button>
     </div>
@@ -99,7 +117,9 @@ function renderFooter(){
   const el = document.createElement('footer');
   el.className='site-footer';
   el.innerHTML = `<div class="foot-grid">${cols}
-    <div class="foot"><h4>${esc(f.contactTitle)}</h4><a class="foot__mail" href="mailto:${f.contactEmail}">${esc(f.contactEmail)}</a><p class="foot__note">${esc(f.contactNote)}</p>
+    <div class="foot"><h4>${esc(f.contactTitle)}</h4><a class="foot__mail" href="mailto:${f.contactEmail}">${esc(f.contactEmail)}</a>
+      <a class="foot__wa" href="https://wa.me/${esc(C.contact.whatsapp)}?text=${encodeURIComponent(C.contact.waText)}" target="_blank" rel="noopener">${ICON.wa}<span>${esc(C.contact.whatsappLabel)}</span></a>
+      <p class="foot__note">${esc(C.contact.whatsappNote)}</p>
       <div class="foot-social" style="margin-top:16px">${f.social.map(s=>`<a href="#">${esc(s)}</a>`).join('')}</div></div></div>
   <div class="foot-bottom"><span>${esc(f.legal)}</span><span>${esc(f.currencyNote)}</span>
     <ul>${f.legalLinks.map(l=>`<li><a href="#">${esc(l)}</a></li>`).join('')}</ul></div>`;
@@ -138,11 +158,12 @@ function card(p, i){
     <div class="card__media">
       <a href="product.html?p=${p.id}"><img src="${img(p.img)}" alt="${esc(c.name)}" loading="eager"></a>
       <button class="card__wish" aria-label="${esc(C.product.wishlist)}">${ICON.heart}</button>
-      ${p.colours.length>1?`<span class="card__pill">${p.colours.length} colours</span>`:''}
-      <button class="card__quick" data-quick="${p.id}">Quick shop</button>
+      ${p.colours.length>1?`<span class="card__pill">${p.colours.length} ${esc(C.card.colours)}</span>`:''}
+      <span class="card__tag">${ICON.heart}${esc(C.card.included)}</span>
+      <button class="card__quick" data-quick="${p.id}">${esc(C.card.quick)}</button>
     </div>
     <div class="card__body">
-      ${p.badge?`<span class="card__badge">${esc(p.badge==='new'?'New in':'Bestseller')}</span>`:''}
+      ${p.badge?`<span class="card__badge">${esc(p.badge==='new'?C.card.new:C.card.best)}</span>`:''}
       <a class="card__name" href="product.html?p=${p.id}">${esc(c.name)}</a>
       <span class="card__desc">${esc(c.desc)}</span>
       <span class="card__price">${money(p.price)}</span>
@@ -152,5 +173,5 @@ function wireCards(root=document){
   $$('.card__wish', root).forEach(b=>b.onclick=e=>{ e.preventDefault(); b.classList.toggle('is-on'); });
   $$('[data-quick]', root).forEach(b=>b.onclick=e=>{ e.preventDefault(); const p=byId(b.dataset.quick); cart.add(p.id, p.colours[0]); });
 }
-window.SH = { C, P, byId, money, card, wireCards, cart, ICON, img, esc, $, $$, renderHeader, renderFooter, renderDrawer, openDrawer, closeDrawer };
+window.SH = { C, LANG, P, byId, money, card, wireCards, cart, ICON, img, esc, $, $$, renderHeader, renderFooter, renderDrawer, openDrawer, closeDrawer };
 })();
