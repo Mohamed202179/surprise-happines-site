@@ -1110,8 +1110,8 @@ html.intro-on,html.intro-on body{overflow:hidden}
   100%{transform:translateX(-50%) rotate(-3deg)}}
 
 /* 2. it lets go: the bow and tag lift away, the band splits at the seam */
-.intro.is-pull .intro__bow{animation:bowFly .46s cubic-bezier(.42,0,.72,.35) both}
-.intro.is-pull .intro__tag{animation:tagFly .5s cubic-bezier(.42,0,.72,.35) both}
+.intro.is-pull .intro__bow{animation:bowFly .4s cubic-bezier(.42,0,.72,.35) both}
+.intro.is-pull .intro__tag{animation:tagFly .42s cubic-bezier(.42,0,.72,.35) both}
 @keyframes bowFly{
   0%{transform:translate(-50%,-50%);opacity:1}
   24%{transform:translate(-50%,calc(-50% - 34px)) rotate(2deg);opacity:1}

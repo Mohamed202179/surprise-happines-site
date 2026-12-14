@@ -62,9 +62,9 @@
   /* the clock starts with the script, not with the first paint: a slow first
      paint must not push the whole sequence back */
   el.classList.add('is-ready');              /* 1. the ribbon tightens on its own */
-  at(700, ()=> el.classList.add('is-pull')); /* 2. it lets go, the bow lifts away */
-  at(860, ()=>{ el.classList.add('is-open'); spawnHearts(); });  /* 3. the sheets part */
-  at(1000, ()=> skip.classList.add('is-on'));
+  at(620, ()=> el.classList.add('is-pull')); /* 2. it lets go, the bow lifts away */
+  at(900, ()=>{ el.classList.add('is-open'); spawnHearts(); });  /* 3. the sheets part */
+  at(1040, ()=> skip.classList.add('is-on'));
   at(1720, ()=> el.classList.add('is-clear'));   /* sheets gone: page is usable */
   at(2140, finish);
 
