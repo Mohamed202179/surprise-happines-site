@@ -53,7 +53,7 @@
         ],
         promo: { title:"The card is the gift", text:"Handwritten, tied to the ribbon, free.", cta:"See how it arrives", href:"index.html#card", img:"edit-1" }
       } },
-    { label:"Under 1,000", href:"collection.html?c=under-1000" }
+    { label:"Under 1,000", href:"collection.html?price=under-1000" }
   ];
 
   en.home = {
@@ -119,7 +119,7 @@
       { label:"Home & candles", href:"collection.html?c=home" },
       { label:"Keepsakes", href:"collection.html?c=keepsakes" },
       { label:"Gift sets", href:"collection.html?c=sets" },
-      { label:"Under 1,000", href:"collection.html?c=under-1000" } ]},
+      { label:"Under 1,000", href:"collection.html?price=under-1000" } ]},
     { title:"Help", links:[
       { label:"Delivery & returns", href:"collection.html?c=keepsakes" },
       { label:"Cash on delivery", href:"collection.html?c=keepsakes" },

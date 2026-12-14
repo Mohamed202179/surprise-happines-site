@@ -161,7 +161,10 @@ function home(){
 /* ---------- collection ---------- */
 function collection(){
   const Cc = C.collection;
-  const state = { cat:q.get('c')||'gifts', occ:q.get('occ')||'', price:q.get('price')||'', sort:0 };
+  const BANDS=['under-500','under-1000','over-1000'];
+  let _c=q.get('c')||'gifts', _p=q.get('price')||'';
+  if(BANDS.includes(_c)){ _p=_p||_c; _c='gifts'; }
+  const state = { cat:_c, occ:q.get('occ')||'', price:_p, sort:0 };
   const catBanner = k => ({jewellery:'cat-jewellery',home:'cat-candles',keepsakes:'cat-keepsakes',sets:'cat-sets',new:'cat-new','under-1000':'cat-gifts'}[k]||'cat-gifts');
   const occBanner = k => ({birthday:'cat-gifts',wedding:'cat-sets',thanks:'cat-keepsakes',baby:'cat-new',home:'cat-candles'}[k]||'cat-gifts');
   const TYPES = ['gifts','jewellery','home','keepsakes','sets','new'];

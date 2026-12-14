@@ -72,7 +72,7 @@ window.SH_COPY.ar = {
         ],
         promo: { title:"الكارت هو الهدية", text:"مكتوب بإيدينا، مربوط بالشريطة، وببلاش.", cta:"شوف بتوصل إزاي", href:"index.html#card", img:"edit-1" }
       } },
-    { label:"تحت ١٠٠٠", href:"collection.html?c=under-1000" }
+    { label:"تحت ١٠٠٠", href:"collection.html?price=under-1000" }
   ],
 
   home: {
@@ -139,7 +139,7 @@ window.SH_COPY.ar = {
         { label:"البيت والشمع", href:"collection.html?c=home" },
         { label:"تذكارات", href:"collection.html?c=keepsakes" },
         { label:"أطقم هدايا", href:"collection.html?c=sets" },
-        { label:"تحت ١٠٠٠", href:"collection.html?c=under-1000" } ]},
+        { label:"تحت ١٠٠٠", href:"collection.html?price=under-1000" } ]},
       { title:"مساعدة", links:[
         { label:"التوصيل والاسترجاع", href:"collection.html?c=keepsakes" },
         { label:"الدفع عند الاستلام", href:"collection.html?c=keepsakes" },
