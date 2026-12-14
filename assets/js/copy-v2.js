@@ -70,19 +70,19 @@
       title: "What is the occasion?",
       sub: "The shop is sorted the way people actually buy: by the moment you are shopping for, not by material.",
       items: [
-        { label:"Birthday", note:"24 gifts", href:"collection.html?c=gifts&occ=birthday", img:"cat-gifts" },
-        { label:"Wedding", note:"18 gifts", href:"collection.html?c=gifts&occ=wedding", img:"cat-sets" },
-        { label:"Thank you", note:"12 gifts", href:"collection.html?c=gifts&occ=thanks", img:"cat-keepsakes" },
-        { label:"New baby", note:"9 gifts", href:"collection.html?c=gifts&occ=baby", img:"cat-new" },
-        { label:"New home", note:"15 gifts", href:"collection.html?c=gifts&occ=home", img:"cat-candles" }
+        { label:"Birthday", key:"birthday", img:"cat-gifts" },
+        { label:"Wedding", key:"wedding", img:"cat-sets" },
+        { label:"Thank you", key:"thanks", img:"cat-keepsakes" },
+        { label:"New baby", key:"baby", img:"cat-new" },
+        { label:"New home", key:"home", img:"cat-candles" }
       ]
     },
     price: {
       eyebrow: "No guesswork",
       title: "Gifts by price",
       items: [
-        { label:"Under 500 EGP", note:"31 gifts", href:"collection.html?c=under-1000" },
-        { label:"Under 1,000 EGP", note:"44 gifts", href:"collection.html?c=under-1000" }
+        { label:"Under 500 EGP", key:"under-500" },
+        { label:"Under 1,000 EGP", key:"under-1000" }
       ]
     },
     railOne: { title:"Gifts that land well", link:"Shop all" },
@@ -130,5 +130,82 @@
       { label:"Opening hours", href:"collection.html?c=keepsakes" },
       { label:"Corporate gifting", href:"collection.html?c=gifts" } ]}
   ];
-  en.footer.contactNote = "Placeholder address — replace in assets/js/copy.js.";
+  en.footer.contactNote = "We answer within a working day.";
+
+  /* ---- page titles and descriptions, per page ---- */
+  en.meta = {
+    home:{ title:"surprise_happines — gifts that arrive already loved",
+      desc:"Gifts, jewellery and candles, wrapped in ribbon and tagged by hand. Same-day in Cairo and Giza, cash on delivery everywhere in Egypt." },
+    collection:{ title:"Gifts by occasion — surprise_happines",
+      desc:"Shop by the occasion you are buying for, then by price. Every gift leaves wrapped in ribbon with a hand-written card." },
+    product:{ title:"surprise_happines",
+      desc:"Wrapped in ribbon, tagged by hand, with your card written in ink. Cash on delivery, same-day in Cairo and Giza." },
+    search:{ title:"Search — surprise_happines",
+      desc:"Search by name, by occasion or by gift idea." }
+  };
+
+  /* ---- collection: the occasion leads, price is the second path, both in the URL ---- */
+  en.collection.titles = { gifts:"Gifts", jewellery:"Jewellery", home:"Home & candles", keepsakes:"Keepsakes", sets:"Gift sets", new:"New in", "under-1000":"Under 1,000 EGP" };
+  en.collection.occHeading = { birthday:"Birthday gifts", wedding:"Wedding gifts", thanks:"Thank-you gifts", baby:"New baby gifts", home:"New home gifts" };
+  en.collection.occCopy = {
+    birthday:"Something that feels like the day, not like a duty. Pick the price, we wrap it and write the card.",
+    wedding:"For the couple, or for the table. Porcelain, pearl and ribbon, ready to be handed over.",
+    thanks:"A short, proper thank you. Wrapped, tagged and written by hand so it lands the way you meant it.",
+    baby:"Small, soft and safe to keep. Nothing sharp, nothing that needs explaining.",
+    home:"For a first flat, a new kitchen, a door that just got its key. Warm things that get used."
+  };
+  en.collection.priceHeading = { "under-500":"Under 500 EGP", "under-1000":"Under 1,000 EGP", "over-1000":"Above 1,000 EGP" };
+  en.collection.priceCopy = {
+    "under-500":"The small ones that still arrive properly wrapped. Cards, boxes and little dishes.",
+    "under-1000":"Under a thousand, wrapped like it cost more.",
+    "over-1000":"The pieces for the big occasions, and the people you spend on."
+  };
+  en.collection.allOccasions = "All occasions";
+  en.collection.allPrices = "All prices";
+  en.collection.allTypes = "All types";
+  en.collection.filterOccasion = "Occasion";
+  en.collection.filterPrice = "Price";
+  en.collection.filterType = "Type";
+  en.collection.clear = "Clear filters";
+  en.collection.resultsOne = "gift";
+  en.collection.resultsMany = "gifts";
+  en.collection.emptyTitle = "Nothing in that combination";
+  en.collection.emptyBody = "We do not have a piece that fits both filters. Drop one and try again.";
+  en.collection.emptyCta = "Show all gifts";
+
+  /* ---- product: the card is a step, not a promise ---- */
+  en.product.cardEyebrow = "Included, not an extra";
+  en.product.cardTitle = "The card";
+  en.product.cardNote = "You write it here. We write it in ink, tie it to the ribbon and hang the heart tag on the bow. Free with every gift.";
+  en.product.cardPaper = "Paper";
+  en.product.cardPapers = ["Blush", "Ivory", "Black"];
+  en.product.cardTo = "To";
+  en.product.cardToPlaceholder = "Their name";
+  en.product.cardMsg = "Your message";
+  en.product.cardMsgPlaceholder = "One or two lines. Keep it short, we write it by hand.";
+  en.product.cardFrom = "From";
+  en.product.cardFromPlaceholder = "Your name";
+  en.product.cardPreview = "What they open";
+  en.product.cardEmpty = "Your message appears here as you type.";
+  en.product.cardDefault = "Happy birthday. I hope this year is gentle with you.";
+  en.product.codTitle = "Cash on delivery";
+  en.product.codNote = "Pay the courier when the box is in your hands, anywhere in Egypt.";
+  en.product.sameDayTitle = "Same-day in Cairo & Giza";
+  en.product.sameDayNote = "Ordered before 2pm, it goes out the same evening.";
+  en.product.orderWa = "Order this on WhatsApp";
+  en.product.waMsg = "Hello, I would like the {name} ({price}), with a handwritten card.";
+  en.product.added = "Added to your bag";
+  en.product.deliveryTitle = "Delivery";
+  en.product.deliveryNote = "2 to 3 days outside Cairo and Giza";
+
+  /* ---- search: by name, by occasion, by idea ---- */
+  en.search.byOccasion = "Start from the occasion";
+  en.search.byIdea = "Or from a gift idea";
+  en.search.ideas = ["Under 500 EGP", "Under 1,000 EGP", "A gift for a wedding", "Something for a new home", "A candle"];
+  en.search.hint = "Search by name, by occasion or by idea. Try wedding, candle or under 500.";
+  en.search.clear = "Clear search";
+  en.search.foundOne = "gift found";
+  en.search.foundMany = "gifts found";
+  en.bag.cardLine = "Card:";
+
 })();

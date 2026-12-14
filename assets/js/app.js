@@ -2,19 +2,22 @@
 (function(){
 const PAGE = document.body.dataset.page;
 function pickLang(){
-  if(PAGE!=='home') return 'en';            /* other pages stay English for now */
   const q = new URLSearchParams(location.search).get('lang');
   if(q==='ar'||q==='en'){ try{ localStorage.setItem('sh-lang', q); }catch(e){} return q; }
   try{ return localStorage.getItem('sh-lang')==='ar' ? 'ar' : 'en'; }catch(e){ return 'en'; }
 }
 const LANG = pickLang();
 const C = window.SH_COPY[LANG] || window.SH_COPY.en;
+/* The two placeholders live in one file: assets/js/placeholders.js */
+const PH = window.SH_PLACEHOLDERS || {};
+if(PH.whatsapp) C.contact.whatsapp = PH.whatsapp;
+if(PH.email && C.footer) C.footer.contactEmail = PH.email;
 document.documentElement.lang = LANG;
 document.documentElement.dir = C.dir || 'ltr';
-if(PAGE==='home' && C.meta){
-  document.title = C.meta.title;
+if(C.meta && C.meta[PAGE]){
+  document.title = C.meta[PAGE].title;
   const md = document.querySelector('meta[name="description"]');
-  if(md) md.setAttribute('content', C.meta.desc);
+  if(md) md.setAttribute('content', C.meta[PAGE].desc);
 }
 const P = window.SH_PRODUCTS, R = window.SH_RAILS;
 const $ = (s,r=document)=>r.querySelector(s), $$ = (s,r=document)=>[...r.querySelectorAll(s)];
@@ -48,7 +51,13 @@ const ICON = {
 const cart = {
   read(){ try{ return JSON.parse(localStorage.getItem('sh-bag')||'[]'); }catch(e){ return []; } },
   write(v){ localStorage.setItem('sh-bag', JSON.stringify(v)); paintCount(); paintDrawer(); },
-  add(id, colour){ const v=this.read(); const k=v.find(x=>x.id===id&&x.colour===colour); if(k) k.qty++; else v.push({id,colour,qty:1}); this.write(v); openDrawer(); },
+  add(id, colour, card){
+    const v=this.read();
+    const key=JSON.stringify(card||null);
+    const k=v.find(x=>x.id===id&&x.colour===colour&&JSON.stringify(x.card||null)===key);
+    if(k) k.qty++; else v.push({id,colour,qty:1,card:card||null});
+    this.write(v); openDrawer();
+  },
   remove(i){ const v=this.read(); v.splice(i,1); this.write(v); }
 };
 function paintCount(){ const n=cart.read().reduce((a,b)=>a+b.qty,0); $$('.bag-count').forEach(e=>{ e.textContent=n; e.style.display=n?'block':'none'; }); }
@@ -142,7 +151,7 @@ function paintDrawer(){
   const body=$('#drawer-body'), foot=$('#drawer-foot'); if(!body) return;
   const v=cart.read();
   if(!v.length){ body.innerHTML=`<p style="font-size:13px;color:var(--muted)">${esc(C.bag.empty)}</p>`; foot.innerHTML=`<a class="btn btn--dark btn--full" href="collection.html?c=gifts">${esc(C.bag.emptyCta)}</a>`; return; }
-  body.innerHTML = v.map((it,i)=>{ const p=byId(it.id), c=C.products[it.id]; return `<div class="drawer__row"><img src="${img(p.img)}" alt=""><div style="flex:1"><h4>${esc(c.name)}</h4><p>${esc(it.colour||'')} · ${it.qty} × ${money(p.price)}</p><p style="margin-top:4px;font-size:11px;color:var(--muted)">${esc(C.bag.note)}</p></div><button class="js-rm" data-i="${i}" style="font-size:11px;color:var(--muted);align-self:flex-start">${esc(C.bag.remove)}</button></div>`; }).join('');
+  body.innerHTML = v.map((it,i)=>{ const p=byId(it.id), c=C.products[it.id]; return `<div class="drawer__row"><img src="${img(p.img)}" alt=""><div style="flex:1"><h4>${esc(c.name)}</h4><p>${esc(it.colour||'')} · ${it.qty} × ${money(p.price)}</p><p style="margin-top:4px;font-size:11px;color:var(--muted)">${esc(C.bag.note)}</p>${it.card&&it.card.msg?`<p class="drawer__card">${esc(C.bag.cardLine)} “${esc(it.card.msg)}”</p>`:''}</div><button class="js-rm" data-i="${i}" style="font-size:11px;color:var(--muted);align-self:flex-start">${esc(C.bag.remove)}</button></div>`; }).join('');
   const total = v.reduce((a,b)=>a+byId(b.id).price*b.qty,0);
   foot.innerHTML = `<div class="drawer__sub"><span>${esc(C.bag.subtotal)}</span><b>${money(total)}</b></div><p style="font-size:11.5px;color:var(--muted);margin-bottom:12px">${esc(C.bag.shipping)}</p><a class="btn btn--dark btn--full" href="collection.html?c=gifts">${esc(C.bag.checkout)}</a>`;
   $$('.js-rm', body).forEach(b=>b.onclick=()=>cart.remove(+b.dataset.i));
@@ -173,5 +182,22 @@ function wireCards(root=document){
   $$('.card__wish', root).forEach(b=>b.onclick=e=>{ e.preventDefault(); b.classList.toggle('is-on'); });
   $$('[data-quick]', root).forEach(b=>b.onclick=e=>{ e.preventDefault(); const p=byId(b.dataset.quick); cart.add(p.id, p.colours[0]); });
 }
-window.SH = { C, LANG, P, byId, money, card, wireCards, cart, ICON, img, esc, $, $$, renderHeader, renderFooter, renderDrawer, openDrawer, closeDrawer };
+/* ---------------- filtering shared by collection, search and the home tiles ---------------- */
+const OCCASIONS = ['birthday','wedding','thanks','baby','home'];
+const PRICE_BANDS = ['under-500','under-1000','over-1000'];
+function inBand(p,band){
+  if(band==='under-500') return p.price<500;
+  if(band==='under-1000') return p.price<1000;
+  if(band==='over-1000') return p.price>=1000;
+  return true;
+}
+function filterProducts({cat,occ,price}={}){
+  return P.filter(p=>{
+    if(cat && cat!=='all' && !p.cats.includes(cat)) return false;
+    if(occ && !(p.occ||[]).includes(occ)) return false;
+    if(price && !inBand(p,price)) return false;
+    return true;
+  });
+}
+window.SH = { C, LANG, PAGE, P, byId, money, card, wireCards, cart, ICON, img, esc, $, $$, renderHeader, renderFooter, renderDrawer, openDrawer, closeDrawer, OCCASIONS, PRICE_BANDS, inBand, filterProducts };
 })();

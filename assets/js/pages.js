@@ -88,9 +88,9 @@ function home(){
       <p>${esc(H.occ.sub)}</p>
     </div>
     <div class="occ__grid">
-      ${H.occ.items.map((o,i)=>`<a class="occ__tile${i<2?' occ__tile--wide':''}" href="${o.href}">
+      ${H.occ.items.map((o,i)=>`<a class="occ__tile${i<2?' occ__tile--wide':''}" href="collection.html?occ=${esc(o.key)}">
         <img src="${img(o.img)}" alt="" loading="${i<2?'eager':'lazy'}">
-        <span class="occ__meta"><span class="occ__name">${esc(o.label)}</span><span class="occ__count">${esc(o.note)}</span></span>
+        <span class="occ__meta"><span class="occ__name">${esc(o.label)}</span></span>
       </a>`).join('')}
     </div>
   </section>`;
@@ -98,8 +98,8 @@ function home(){
   const price = `<section class="priceband">
     <div class="priceband__head"><span class="eyebrow">${esc(H.price.eyebrow)}</span><h2>${esc(H.price.title)}</h2></div>
     <div class="priceband__grid">
-      ${H.price.items.map((it,i)=>`<a class="pcard${i===0?' pcard--pink':''}" href="${it.href}">
-        <span><span class="pcard__label">${esc(it.label)}</span><span class="pcard__note">${esc(it.note)}</span></span>
+      ${H.price.items.map((it,i)=>`<a class="pcard${i===0?' pcard--pink':''}" href="collection.html?price=${esc(it.key)}">
+        <span><span class="pcard__label">${esc(it.label)}</span></span>
         <span class="pcard__arrow">${ICON.arrowR}</span>
       </a>`).join('')}
     </div>
@@ -160,50 +160,75 @@ function home(){
 
 /* ---------- collection ---------- */
 function collection(){
-  const cat=q.get('c')||'gifts';
-  const titles={gifts:'Gifts',jewellery:'Jewellery',home:'Home & candles',keepsakes:'Keepsakes',sets:'Gift sets',new:'New in','under-1000':'Under 1,000 EGP'};
-  const title=titles[cat]||C.collection.title;
-  const bannerImg = cat==='jewellery'?'cat-jewellery':cat==='home'?'cat-candles':cat==='keepsakes'?'cat-keepsakes':cat==='sets'?'cat-sets':cat==='new'?'cat-new':'cat-gifts';
-  let items = cat==='gifts' ? P.slice() : P.filter(p=>p.cats.includes(cat));
-  if(!items.length) items=P.slice();
+  const Cc = C.collection;
+  const state = { cat:q.get('c')||'gifts', occ:q.get('occ')||'', price:q.get('price')||'', sort:0 };
+  const catBanner = k => ({jewellery:'cat-jewellery',home:'cat-candles',keepsakes:'cat-keepsakes',sets:'cat-sets',new:'cat-new','under-1000':'cat-gifts'}[k]||'cat-gifts');
+  const occBanner = k => ({birthday:'cat-gifts',wedding:'cat-sets',thanks:'cat-keepsakes',baby:'cat-new',home:'cat-candles'}[k]||'cat-gifts');
+  const TYPES = ['gifts','jewellery','home','keepsakes','sets','new'];
 
-  const groups=C.collection.filterGroups.map(g=>`<div class="fgroup" data-g="${g.key}"><button>${esc(g.label)}${ICON.chevD}</button>
-    <div class="fpanel">${g.options.map(o=>`<label><input type="checkbox" value="${esc(o)}">${esc(o)}</label>`).join('')}
-    <button class="fpanel__reset">${esc(C.collection.reset)}</button></div></div>`).join('');
-
-  $('#app').innerHTML=`
-  <section class="plp-banner"><img src="${img(bannerImg)}" alt="">
-    <div class="plp-banner__in"><div class="crumbs"><a href="index.html">${esc(C.a11y.home)}</a><span>/</span><a href="collection.html?c=gifts">${esc(C.collection.breadcrumb[1])}</a><span>/</span><span>${esc(title)}</span></div>
-    <h1>${esc(title)}</h1><p>${esc(C.collection.description)} <a class="readmore" href="#">${esc(C.collection.readMore)}</a></p></div></section>
-  <div class="filterbar"><div class="filterbar__in">${groups}</div></div>
-  <div class="resultsbar"><span><em id="rcount">${items.length}</em> <span id="rlabel">${esc(C.collection.resultsMany)}</span></span>
-    <button class="sortbtn" id="sortbtn"><span id="sortcur">${esc(C.collection.sortLabel)}: ${esc(C.collection.sortOptions[0])}</span>${ICON.chevD}</button></div>
-  <section class="grid-products" id="grid">${items.map(p=>card(p)).join('')}</section>`;
-
-  wireCards();
-  $$('.fgroup>button').forEach(b=>b.onclick=e=>{ const g=b.parentElement; $$('.fgroup').forEach(o=>{if(o!==g)o.classList.remove('is-open')}); g.classList.toggle('is-open'); e.stopPropagation(); });
-  document.addEventListener('click',()=>$$('.fgroup').forEach(g=>g.classList.remove('is-open')));
-  $$('.fpanel').forEach(p=>p.onclick=e=>e.stopPropagation());
-
-  let sortIdx=0;
-  const render=()=>{
-    const active={}; $$('.fgroup').forEach(g=>{ const on=$$('input:checked',g).map(i=>i.value); if(on.length) active[g.dataset.g]=on; });
-    let out=items.filter(p=>{
-      if(active.category && !active.category.some(v=>p.cats.includes(v.toLowerCase().replace(/ /g,'-').replace('gift-boxes','gifts')))) return false;
-      if(active.colour && !active.colour.some(v=>p.colours.includes(v))) return false;
-      if(active.price){ const ok=active.price.some(v=>{ const n=p.price; return v.startsWith('Under')?n<1000: v.startsWith('1,000')?n>=1000&&n<=2500: v.startsWith('2,500')?n>2500&&n<=5000: n>5000; }); if(!ok) return false; }
-      return true;
-    });
-    if(sortIdx===1) out=[...out].sort((a,b)=>a.price-b.price);
-    if(sortIdx===2) out=[...out].sort((a,b)=>b.price-a.price);
-    if(sortIdx===3) out=[...out].sort((a,b)=>(b.badge==='new')-(a.badge==='new'));
-    $('#grid').innerHTML = out.length? out.map(p=>card(p)).join('') : `<p style="grid-column:1/-1;padding:60px 20px;text-align:center;color:var(--muted);font-size:13px">${esc(C.collection.empty)}</p>`;
-    $('#rcount').textContent=out.length; $('#rlabel').textContent = out.length===1?C.collection.resultsOne:C.collection.resultsMany;
-    wireCards();
+  const heading = () => state.occ ? (Cc.occHeading[state.occ]||Cc.title)
+                     : state.price ? (Cc.priceHeading[state.price]||Cc.title)
+                     : (Cc.titles[state.cat]||Cc.title);
+  const copyLine = () => state.occ ? (Cc.occCopy[state.occ]||Cc.description)
+                      : state.price ? (Cc.priceCopy[state.price]||Cc.description)
+                      : Cc.description;
+  const shareUrl = () => {
+    const ps = new URLSearchParams();
+    ps.set('c', state.cat||'gifts');
+    if(state.occ) ps.set('occ', state.occ);
+    if(state.price) ps.set('price', state.price);
+    return 'collection.html?'+ps.toString();
   };
-  $$('.fpanel input').forEach(i=>i.onchange=render);
-  $$('.fpanel__reset').forEach(b=>b.onclick=e=>{ e.stopPropagation(); const g=b.closest('.fgroup'); $$('input',g).forEach(i=>i.checked=false); render(); });
-  $('#sortbtn').onclick=()=>{ sortIdx=(sortIdx+1)%C.collection.sortOptions.length; $('#sortcur').textContent=`${C.collection.sortLabel}: ${C.collection.sortOptions[sortIdx]}`; render(); };
+  const chip = (label,on,kind,key)=>`<button class="plp-chip${on?' is-on':''}" data-k="${kind}" data-v="${esc(key)}">${esc(label)}</button>`;
+
+  function render(){
+    let items = window.SH.filterProducts(state);
+    if(state.sort===1) items=[...items].sort((a,b)=>a.price-b.price);
+    if(state.sort===2) items=[...items].sort((a,b)=>b.price-a.price);
+    if(state.sort===3) items=[...items].sort((a,b)=>(b.badge==='new')-(a.badge==='new'));
+
+    const occChips = chip(Cc.allOccasions, !state.occ,'occ','') + window.SH.OCCASIONS.map(k=>chip(Cc.occHeading[k], state.occ===k,'occ',k)).join('');
+    const priceChips = chip(Cc.allPrices, !state.price,'price','') + window.SH.PRICE_BANDS.map(k=>chip(Cc.priceHeading[k], state.price===k,'price',k)).join('');
+    const typeChips = chip(Cc.allTypes, !TYPES.includes(state.cat),'cat','all') + TYPES.map(k=>chip(Cc.titles[k], state.cat===k,'cat',k)).join('');
+    const bannerImg = state.occ ? occBanner(state.occ) : catBanner(state.cat);
+
+    const results = items.length
+      ? `<section class="grid-products" id="grid">${items.map(p=>card(p)).join('')}</section>`
+      : `<section class="plp-empty"><div class="plp-empty__in">
+           <span class="eyebrow">${esc(Cc.filterOccasion)} · ${esc(Cc.filterPrice)}</span>
+           <h2>${esc(Cc.emptyTitle)}</h2><p>${esc(Cc.emptyBody)}</p>
+           <button class="btn btn--dark" id="clearall">${esc(Cc.emptyCta)}</button></div></section>`;
+
+    $('#app').innerHTML = `
+    <section class="plp-banner"><img src="${img(bannerImg)}" alt="">
+      <div class="plp-banner__in">
+        <div class="crumbs"><a href="index.html">${esc(C.a11y.home)}</a><span>/</span><a href="collection.html?c=gifts">${esc(Cc.breadcrumb[1])}</a><span>/</span><span>${esc(heading())}</span></div>
+        <h1>${esc(heading())}</h1><p>${esc(copyLine())}</p>
+      </div></section>
+    <section class="plp-filters">
+      <div class="plp-fgroup"><span class="plp-flabel">${esc(Cc.filterOccasion)}</span><div class="plp-chips">${occChips}</div></div>
+      <div class="plp-fgroup"><span class="plp-flabel">${esc(Cc.filterPrice)}</span><div class="plp-chips">${priceChips}</div></div>
+      <div class="plp-fgroup"><span class="plp-flabel">${esc(Cc.filterType)}</span><div class="plp-chips">${typeChips}</div></div>
+    </section>
+    <div class="resultsbar"><span><em id="rcount">${items.length}</em> ${esc(items.length===1?Cc.resultsOne:Cc.resultsMany)}</span>
+      <label class="sortsel"><span>${esc(Cc.sortLabel)}</span>
+        <select id="sortsel">${Cc.sortOptions.map((o,i)=>`<option value="${i}"${i===state.sort?' selected':''}>${esc(o)}</option>`).join('')}</select></label></div>
+    ${results}`;
+
+    try{ history.replaceState(null,'',shareUrl()); }catch(e){}
+    document.title = `${heading()} — ${C.brand.wordmark}`;
+    const md=document.querySelector('meta[name="description"]'); if(md) md.setAttribute('content', copyLine());
+
+    $$('.plp-chip').forEach(b=>b.onclick=()=>{
+      const k=b.dataset.k, v=b.dataset.v;
+      if(k==='cat') state.cat = (v==='all'?'all':v); else state[k]=v;
+      render();
+    });
+    const cs=$('#sortsel'); if(cs) cs.onchange=()=>{ state.sort=+cs.value; render(); };
+    const cl=$('#clearall'); if(cl) cl.onclick=()=>{ state.occ=''; state.price=''; state.cat='gifts'; render(); };
+    wireCards();
+  }
+  render();
 }
 
 /* ---------- product ---------- */
@@ -211,49 +236,143 @@ function product(){
   const id=q.get('p')||'petal-candle';
   const p=byId(id)||P[0], c=C.products[p.id], d=C.productDetail[p.id]||{};
   const others=P.filter(x=>x.id!==p.id).slice(0,6);
-  $('#app').innerHTML=`<section class="pdp"><div class="pdp__in">
+  const catLabel=C.collection.titles[p.cats[0]]||C.collection.titles.gifts;
+  const P2=C.product;
+  const waHref=`https://wa.me/${C.contact.whatsapp}?text=${encodeURIComponent(P2.waMsg.replace('{name}',c.name).replace('{price}',money(p.price)))}`;
+  const papers=[['blush','paper--blush'],['ivory','paper--ivory'],['black','paper--black']];
+
+  $('#app').innerHTML=`
+  <section class="pdp"><div class="pdp__in">
     <div class="pdp__thumbs">${[0,1,2,3].map(i=>`<button class="${i===0?'is-on':''}"><img src="${img(p.img)}" alt=""></button>`).join('')}</div>
     <div class="pdp__stage"><img src="${img(p.img)}" alt="${esc(c.name)}" id="stageimg">
       <button class="pdp__arrow pdp__arrow--prev">${ICON.arrowL}</button><button class="pdp__arrow pdp__arrow--next">${ICON.arrowR}</button></div>
     <div class="pdp__info">
-      <div class="crumbs"><a href="index.html">${esc(C.a11y.home)}</a><span>/</span><a href="collection.html?c=gifts">${esc(C.collection.breadcrumb[1])}</a><span>/</span><span>${esc(c.name)}</span></div>
+      <div class="crumbs"><a href="index.html">${esc(C.a11y.home)}</a><span>/</span><a href="collection.html?c=${esc(p.cats[0])}">${esc(catLabel)}</a><span>/</span><span>${esc(c.name)}</span></div>
       <h1 class="pdp__title">${esc(c.name)}</h1><p class="pdp__desc">${esc(c.desc)}</p><p class="pdp__price">${money(p.price)}</p>
-      <div class="pdp__label">${esc(C.product.colour)}</div>
+      <div class="pdp__label">${esc(P2.colour)}</div>
       <div class="swatches">${p.colours.map((col,i)=>`<button class="swatch${i===0?' is-on':''}" data-col="${esc(col)}"><img src="${img(p.img)}" alt=""><span>${esc(col)}</span></button>`).join('')}</div>
-      <div class="expert">${ICON.spark}<div><h4>${esc(C.product.expertTitle)}</h4><p>${esc(C.product.expertBody)}</p></div></div>
-      <p class="deliv"><i class="dot"></i><span>${esc(C.product.deliveryTitle)} · ${esc(C.product.deliveryNote)}</span></p>
-      <p class="deliv"><i class="dot"></i><span>${esc(C.product.pickupTitle)} · ${esc(C.product.pickupNote)}</span></p>
-      <div class="pdp__buy"><button class="btn btn--dark btn--full" id="add">${esc(C.product.addToBag)}</button></div>
-      <div class="pdp__svc"><div>${ICON.truck}${esc(C.home.services[0].title)}</div><div>${ICON.returns}14 days returns</div><div>${ICON.shield}2 years warranty</div></div>
+      <div class="pdp__local">
+        <div class="pdp__local-item">${ICON.cash}<div><h4>${esc(P2.codTitle)}</h4><p>${esc(P2.codNote)}</p></div></div>
+        <div class="pdp__local-item">${ICON.truck}<div><h4>${esc(P2.sameDayTitle)}</h4><p>${esc(P2.sameDayNote)}</p></div></div>
+      </div>
+      <div class="pdp__buy">
+        <button class="btn btn--dark btn--full" id="add">${esc(P2.addToBag)}</button>
+        <a class="btn btn--wa btn--full" href="${waHref}" target="_blank" rel="noopener">${ICON.wa}${esc(P2.orderWa)}</a>
+      </div>
+      <div class="expert">${ICON.spark}<div><h4>${esc(P2.expertTitle)}</h4><p>${esc(P2.expertBody)}</p></div></div>
       <div style="margin-top:18px">
-        <div class="acc is-open"><button class="acc__h">${esc(C.product.detailsTitle)}${ICON.chevD}</button><div class="acc__b">${esc(d.body||'')}<div class="meta"><span>${esc(C.product.materialLabel)}</span><span>${esc(d.material||'')}</span><span>${esc(C.product.sizeLabel)}</span><span>${esc(d.size||'')}</span><span>${esc(C.product.articleNo)}</span><span>SH-${p.id.toUpperCase()}</span></div></div></div>
-        <div class="acc"><button class="acc__h">${esc(C.product.shippingTitle)}${ICON.chevD}</button><div class="acc__b">${esc(C.product.shippingBody)}</div></div>
-        <div class="acc"><button class="acc__h">${esc(C.product.careTitle)}${ICON.chevD}</button><div class="acc__b">${esc(C.product.careBody)}</div></div>
-        <div class="acc"><button class="acc__h">${esc(C.product.giftTitle)}${ICON.chevD}</button><div class="acc__b">${esc(C.product.giftBody)}</div></div>
+        <div class="acc is-open"><button class="acc__h">${esc(P2.detailsTitle)}${ICON.chevD}</button><div class="acc__b">${esc(d.body||'')}<div class="meta"><span>${esc(P2.materialLabel)}</span><span>${esc(d.material||'')}</span><span>${esc(P2.sizeLabel)}</span><span>${esc(d.size||'')}</span><span>${esc(P2.articleNo)}</span><span>SH-${p.id.toUpperCase()}</span></div></div></div>
+        <div class="acc"><button class="acc__h">${esc(P2.shippingTitle)}${ICON.chevD}</button><div class="acc__b">${esc(P2.shippingBody)}</div></div>
+        <div class="acc"><button class="acc__h">${esc(P2.careTitle)}${ICON.chevD}</button><div class="acc__b">${esc(P2.careBody)}</div></div>
+        <div class="acc"><button class="acc__h">${esc(P2.giftTitle)}${ICON.chevD}</button><div class="acc__b">${esc(P2.giftBody)}</div></div>
       </div>
     </div></div></section>
-    <div class="sec-title"><h2>${esc(C.product.related)}</h2></div>
-    <section class="rail"><div class="rail__head"><span></span><a class="link-u" href="collection.html?c=gifts">${esc(C.home.railOneLink)}</a></div>
-      <div class="rail__track">${others.map(x=>card(x)).join('')}</div></section>`;
+
+  <section class="cardstep" id="card">
+    <div class="cardstep__head">
+      <span class="eyebrow">${esc(P2.cardEyebrow)}</span>
+      <h2>${esc(P2.cardTitle)}</h2>
+      <p>${esc(P2.cardNote)}</p>
+    </div>
+    <div class="cardstep__in">
+      <div class="cardstep__form">
+        <div class="cstep"><span class="cstep__label">${esc(P2.cardPaper)}</span>
+          <div class="paperpick">${papers.map((pr,i)=>`<button class="paperpick__b${i===0?' is-on':''}" data-paper="${pr[0]}" aria-label="${esc(P2.cardPapers[i])}"><i class="${pr[1]}"></i><span>${esc(P2.cardPapers[i])}</span></button>`).join('')}</div></div>
+        <label class="cstep"><span class="cstep__label">${esc(P2.cardTo)}</span>
+          <input id="c-to" maxlength="24" placeholder="${esc(P2.cardToPlaceholder)}" autocomplete="off"></label>
+        <label class="cstep"><span class="cstep__label">${esc(P2.cardMsg)}</span>
+          <textarea id="c-msg" maxlength="140" rows="3" placeholder="${esc(P2.cardMsgPlaceholder)}"></textarea>
+          <span class="cstep__count"><em id="c-count">0</em>/140</span></label>
+        <label class="cstep"><span class="cstep__label">${esc(P2.cardFrom)}</span>
+          <input id="c-from" maxlength="24" placeholder="${esc(P2.cardFromPlaceholder)}" autocomplete="off"></label>
+      </div>
+      <div class="cardstep__preview">
+        <span class="cstep__label">${esc(P2.cardPreview)}</span>
+        <div class="sigcard sigcard--preview" id="pv" data-paper="blush">
+          <span class="tag sigcard__tag">${ICON.heart}${esc(C.home.sig.tag)}</span>
+          <div class="sigcard__note">
+            <span class="sigcard__to" id="pv-to">${esc(P2.cardTo)}: —</span>
+            <p class="sigcard__msg" id="pv-msg">${esc(P2.cardEmpty)}</p>
+            <span class="sigcard__from" id="pv-from">${esc(P2.cardFrom)}: —</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="sec-title"><h2>${esc(P2.related)}</h2></div>
+  <section class="rail"><div class="rail__head"><span></span><a class="link-u" href="collection.html?c=gifts">${esc(C.home.railOne.link)}</a></div>
+    <div class="rail__track">${others.map(x=>card(x)).join('')}</div></section>`;
+
+  document.title = `${c.name} — ${C.brand.wordmark}`;
+  const md=document.querySelector('meta[name="description"]'); if(md) md.setAttribute('content', `${c.name}. ${c.desc}`);
 
   let colour=p.colours[0];
+  const cardState={paper:'blush', to:'', msg:'', from:''};
+  const pvTo=$('#pv-to'), pvMsg=$('#pv-msg'), pvFrom=$('#pv-from'), pv=$('#pv'), cnt=$('#c-count');
+
+  const paint=()=>{
+    pv.dataset.paper=cardState.paper;
+    pvTo.textContent = cardState.to ? `${P2.cardTo}: ${cardState.to}` : `${P2.cardTo}: —`;
+    pvMsg.textContent = cardState.msg || P2.cardEmpty;
+    pvMsg.classList.toggle('is-empty', !cardState.msg);
+    pvFrom.textContent = cardState.from ? `${P2.cardFrom}: ${cardState.from}` : `${P2.cardFrom}: —`;
+    if(cnt) cnt.textContent = cardState.msg.length;
+  };
+  $$('.paperpick__b').forEach(b=>b.onclick=()=>{ $$('.paperpick__b').forEach(x=>x.classList.remove('is-on')); b.classList.add('is-on'); cardState.paper=b.dataset.paper; paint(); });
+  $('#c-to').oninput=e=>{ cardState.to=e.target.value; paint(); };
+  $('#c-from').oninput=e=>{ cardState.from=e.target.value; paint(); };
+  $('#c-msg').oninput=e=>{ cardState.msg=e.target.value; paint(); };
+  paint();
+
   $$('.swatch').forEach(b=>b.onclick=()=>{ $$('.swatch').forEach(x=>x.classList.remove('is-on')); b.classList.add('is-on'); colour=b.dataset.col; });
   $$('.pdp__thumbs button').forEach(b=>b.onclick=()=>{ $$('.pdp__thumbs button').forEach(x=>x.classList.remove('is-on')); b.classList.add('is-on'); });
-  $('#add').onclick=()=>cart.add(p.id, colour);
+  $('#add').onclick=()=>{
+    const card = cardState.msg.trim() ? {paper:cardState.paper, to:cardState.to.trim(), msg:cardState.msg.trim(), from:cardState.from.trim()} : null;
+    cart.add(p.id, colour, card);
+  };
   $$('.acc__h').forEach(h=>h.onclick=()=>h.closest('.acc').classList.toggle('is-open'));
   wireCards();
 }
 
 /* ---------- search ---------- */
 function search(){
-  const term=(q.get('q')||'').trim();
-  const list = term? P.filter(p=>{ const c=C.products[p.id]; return (c.name+' '+c.desc).toLowerCase().includes(term.toLowerCase()); }) : [];
-  $('#app').innerHTML=`<section class="searchhead"><h1>${esc(C.search.title)}</h1>
-    <form class="searchform" id="sf"><input name="q" value="${esc(term)}" placeholder="${esc(C.header.searchPlaceholder)}" aria-label="${esc(C.header.search)}"><button class="btn btn--dark" type="submit">${esc(C.header.searchSubmit)}</button></form>
-    <p>${term? `${esc(C.search.resultsFor)} “${esc(term)}”` : esc(C.search.suggestion)}</p></section>
-    ${term?`<div class="resultsbar"><span><em>${list.length}</em> ${esc(list.length===1?C.collection.resultsOne:C.collection.resultsMany)}</span><span style="font-size:12px">${esc(C.collection.sortLabel)}: ${esc(C.collection.sortOptions[0])}</span></div>`:''}
-    <section class="grid-products" style="border-top:0">${list.length?list.map(p=>card(p)).join(''):(term?`<p style="grid-column:1/-1;padding:50px 20px;text-align:center;color:var(--muted);font-size:13px">${esc(C.search.noResults)}</p>`:'')}</section>`;
-  $('#sf').onsubmit=e=>{e.preventDefault(); location.href='search.html?q='+encodeURIComponent($('#sf input').value);};
+  const raw=(q.get('q')||'').trim();
+  const tokens=raw.toLowerCase().split(/\s+/).filter(Boolean);
+  const Cc=C.collection, Cs=C.search;
+  const hay=p=>{
+    const pc=C.products[p.id];
+    const occ=(p.occ||[]).map(k=>Cc.occHeading[k]||'').join(' ');
+    const types=p.cats.map(k=>Cc.titles[k]||'').join(' ');
+    const bands=p.price<500?Cc.priceHeading['under-500']:p.price<1000?Cc.priceHeading['under-1000']:Cc.priceHeading['over-1000'];
+    return `${pc.name} ${pc.desc} ${occ} ${types} ${bands} ${p.price}`.toLowerCase();
+  };
+  const list = tokens.length ? P.filter(p=>{ const h=hay(p); return tokens.every(t=>h.includes(t)); }) : [];
+
+  const occChips = window.SH.OCCASIONS.map(k=>`<a class="plp-chip" href="collection.html?occ=${k}">${esc(Cc.occHeading[k])}</a>`).join('');
+  const ideaChips = Cs.ideas.map(t=>`<a class="plp-chip" href="search.html?q=${encodeURIComponent(t)}">${esc(t)}</a>`).join('');
+
+  const head = `<section class="searchhead">
+    <h1>${esc(Cs.title)}</h1>
+    <form class="searchform" id="sf"><input name="q" value="${esc(raw)}" placeholder="${esc(C.header.searchPlaceholder)}" aria-label="${esc(C.header.search)}"><button class="btn btn--dark" type="submit">${esc(C.header.searchSubmit)}</button></form>
+    <p>${esc(Cs.hint)}</p></section>`;
+
+  const ideas = `<section class="searchideas">
+    <div class="plp-fgroup"><span class="plp-flabel">${esc(Cs.byOccasion)}</span><div class="plp-chips">${occChips}</div></div>
+    <div class="plp-fgroup"><span class="plp-flabel">${esc(Cs.byIdea)}</span><div class="plp-chips">${ideaChips}</div></div></section>`;
+
+  const body = tokens.length
+    ? `<div class="resultsbar"><span><em>${list.length}</em> ${esc(list.length===1?Cs.foundOne:Cs.foundMany)}</span>
+        <span class="resultsbar__for">${esc(Cs.resultsFor)} “${esc(raw)}”</span>
+        <a class="link-u" href="search.html">${esc(Cs.clear)}</a></div>
+       <section class="grid-products" id="grid">${list.length?list.map(p=>card(p)).join('')
+        :`<div class="plp-empty" style="grid-column:1/-1"><div class="plp-empty__in">
+            <h2>${esc(Cs.noResults)}</h2><p>${esc(Cs.suggestion)}</p>
+            <a class="btn btn--dark" href="collection.html?c=gifts">${esc(Cc.emptyCta)}</a></div></div>`}</section>`
+    : '';
+
+  $('#app').innerHTML = head + ideas + body;
+  $('#sf').onsubmit=e=>{ e.preventDefault(); const v=$('#sf input').value.trim(); location.href = v? 'search.html?q='+encodeURIComponent(v) : 'search.html'; };
   wireCards();
 }
 
