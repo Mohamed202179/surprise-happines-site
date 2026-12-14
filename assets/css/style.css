@@ -1078,7 +1078,7 @@ html.intro-on,html.intro-on body{overflow:hidden}
 :root{--band:clamp(46px,4.4vw,64px)}
 
 /* the bow sits on the cross, the tag hangs from it */
-.intro__bow{position:absolute;left:50%;top:50%;width:clamp(200px,26vw,340px);
+.intro__bow{position:absolute;left:50%;top:50%;width:clamp(200px,26vw,380px);
   transform:translate(-50%,-50%);will-change:transform,opacity}
 /* size follows the screen so the bow reads on a laptop too */
 .intro__bow-svg{display:block;width:100%;height:auto;overflow:visible}
@@ -1086,7 +1086,7 @@ html.intro-on,html.intro-on body{overflow:hidden}
   background:#0A0A0A;transform-origin:top center;transform:translateX(-50%) rotate(4deg)}
 .intro__tag{position:absolute;left:50%;top:calc(100% + 12px);
   display:flex;align-items:center;justify-content:center;
-  width:clamp(228px,24vw,400px);height:clamp(46px,3.7vw,64px);
+  width:clamp(205px,18vw,262px);height:clamp(44px,3.4vw,56px);
   background:#FFFFFF;border:2.5px solid #0A0A0A;border-radius:3px;
   transform-origin:50% -14px;transform:translateX(-50%) rotate(-3deg)}
 .intro__word{font-family:var(--serif);font-weight:700;letter-spacing:-.01em;
