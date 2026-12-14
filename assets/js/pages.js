@@ -180,6 +180,7 @@ function collection(){
     ps.set('c', state.cat||'gifts');
     if(state.occ) ps.set('occ', state.occ);
     if(state.price) ps.set('price', state.price);
+    if(window.SH && window.SH.LANG==='ar') ps.set('lang','ar');
     return 'collection.html?'+ps.toString();
   };
   const chip = (label,on,kind,key)=>`<button class="plp-chip${on?' is-on':''}" data-k="${kind}" data-v="${esc(key)}">${esc(label)}</button>`;
