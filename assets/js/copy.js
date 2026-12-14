@@ -330,9 +330,12 @@ window.SH_COPY = {
       placeholder: "Email",
       submit: "Sign up",
       legal: "By signing up you agree to our terms. Unsubscribe any time.",
-      barText: "Ten percent off your first order, and first look at everything new.",
-      barCta: "Sign up",
-      thanks: "Thank you. Check your inbox for the code."
+      thanks: "You're on the list.",
+      codeLabel: "Your 10% code",
+      code: "SURPRISE10",
+      codeNote: "Quote it when you order and we'll take 10% off your first order.",
+      sending: "Sending...",
+      error: "That didn't go through. Try again in a moment."
     },
 
     footer: {

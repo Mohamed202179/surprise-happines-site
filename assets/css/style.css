@@ -1105,3 +1105,84 @@ html[lang="ar"] .intro__skip{font-family:'Cairo',system-ui,sans-serif;font-size:
 @media(prefers-reduced-motion:reduce){
   .intro{display:none!important}
 }
+
+/* ==========================================================================
+   The newsletter popup is a gift box — his own object, not a card.
+   Hot pink frame and lid, pale dotted body inside it, and the copy on a white
+   label panel so nothing is ever set over the pattern.
+   ========================================================================== */
+#nlmodal{padding:38px 18px 26px}
+.giftbox{position:relative;width:100%;max-width:356px;background:var(--pink);
+  border:var(--bd);border-radius:16px;box-shadow:6px 6px 0 var(--ink);padding:0 0 10px;color:var(--ink)}
+/* lid: hot pink, overhanging the box by 7px each side, with the ribbon crossing it */
+.giftbox__lid{position:relative;height:44px;margin:-2px -7px 0;background:var(--pink);
+  border:var(--bd);border-radius:13px;box-shadow:0 3px 0 rgba(16,14,16,.2)}
+.giftbox__strap{position:absolute;inset-inline-start:50%;top:0;bottom:-3px;width:26px;
+  transform:translateX(-50%);background:var(--pale);border-inline:var(--bd)}
+[dir="rtl"] .giftbox__strap{transform:translateX(50%)}
+.giftbox__bow{position:absolute;left:50%;top:-26px;transform:translateX(-50%);width:146px;height:75px;z-index:2;overflow:visible}
+/* the box body: pale pink with deep pink dots, sitting inside the hot pink frame */
+.giftbox__body{position:relative;margin:0 10px;background:var(--pale);
+  background-image:radial-gradient(var(--pink) 1.7px,transparent 1.8px);background-size:11px 11px;
+  border:var(--bd);border-radius:11px;padding:12px}
+/* ribbon down the sides of the body */
+.giftbox__side{position:absolute;top:-2px;bottom:-2px;width:15px;background:var(--pink);border-inline:var(--bd)}
+.giftbox__side--l{inset-inline-start:-2px}
+.giftbox__side--r{inset-inline-end:-2px}
+/* the visible sticker is 28px; the button itself is a 44px tap area */
+.giftbox__x{position:absolute;top:-20px;inset-inline-start:-18px;width:44px;height:44px;padding:0;
+  display:grid;place-items:center;background:none;border:0;z-index:4;cursor:pointer}
+.giftbox__x::before{content:"";position:absolute;width:28px;height:28px;border:1.5px solid var(--ink);
+  border-radius:999px;background:var(--paper);box-shadow:2px 2px 0 var(--ink)}
+.giftbox__x span{position:relative;font:700 14px/1 var(--mono)}
+.giftbox__x:focus-visible{outline:none}
+.giftbox__x:focus-visible::before{outline:2px solid var(--ink);outline-offset:3px}
+.giftbox__panel{margin:0 17px;background:var(--paper);border:var(--bd);border-radius:10px;padding:14px 14px 13px}
+.giftbox__t{font-family:var(--serif);font-weight:900;font-size:17px;line-height:1.12;letter-spacing:-.02em;margin:0 0 8px}
+.giftbox__b{font-size:11.5px;line-height:1.55;color:var(--ink2);margin:0}
+.giftbox__f{display:flex;gap:7px;margin-top:12px}
+.giftbox__f input{flex:1;min-width:0;height:44px;border:var(--bd);border-radius:var(--pill);background:var(--paper);
+  padding:0 15px;font:500 13px var(--sans);color:var(--ink)}
+.giftbox__f input::placeholder{color:var(--muted)}
+.giftbox__f input:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.giftbox__f button{height:44px;padding:0 17px;border:var(--bd);border-radius:var(--pill);background:var(--pink);
+  color:var(--ink);font:700 11px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;
+  box-shadow:var(--hard-sm);white-space:nowrap;transition:background .2s var(--ease)}
+.giftbox__f button:hover{background:var(--pale)}
+.giftbox__f button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.giftbox__legal{font-size:10.5px;line-height:1.5;color:var(--muted);margin:9px 0 0}
+.giftbox__thanks{font-family:var(--serif);font-weight:900;font-size:17px;line-height:1.25;margin:0;color:var(--ink)}
+html[lang="ar"] .giftbox__t{font-family:'Cairo',system-ui,sans-serif;font-weight:900;letter-spacing:0;line-height:1.45;font-size:16px}
+html[lang="ar"] .giftbox__b{font-family:'Cairo',system-ui,sans-serif;font-size:12px;line-height:1.65}
+html[lang="ar"] .giftbox__f input{font-family:'Cairo',system-ui,sans-serif;font-size:13.5px}
+html[lang="ar"] .giftbox__f button{font-family:'Cairo',system-ui,sans-serif;font-weight:800;text-transform:none;letter-spacing:0;font-size:13px}
+html[lang="ar"] .giftbox__legal{font-family:'Cairo',system-ui,sans-serif;font-size:10.5px;line-height:1.6}
+html[lang="ar"] .giftbox__thanks{font-family:'Cairo',system-ui,sans-serif;font-weight:900;line-height:1.5}
+.giftbox__err{margin:9px 0 0;font:600 11.5px/1.45 var(--sans);color:#B3123F}
+.giftbox__code{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:12px 0 0}
+.giftbox__code span{font:700 10px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--pink-d)}
+.giftbox__code b{font:900 17px/1 var(--mono);letter-spacing:.06em;color:var(--ink);background:#FFEAF2;border:1.5px solid var(--pink);border-radius:8px;padding:7px 10px}
+.giftbox__codenote{margin:9px 0 0;font:400 11.5px/1.55 var(--sans);color:#4A4547}
+html[lang="ar"] .giftbox__err,html[lang="ar"] .giftbox__codenote{font-family:'Cairo',system-ui,sans-serif;font-size:11.5px;line-height:1.7}
+html[lang="ar"] .giftbox__code span{font-family:'Cairo',system-ui,sans-serif;letter-spacing:0;font-size:10.5px}
+@media(min-width:761px){
+  #nlmodal{padding:48px 24px 36px}
+  .giftbox{max-width:468px;padding-bottom:14px}
+  .giftbox__lid{height:58px;border-radius:16px}
+  .giftbox__strap{width:30px}
+  .giftbox__bow{width:196px;height:100px;top:-35px}
+  .giftbox__body{margin:0 14px;padding:16px;border-radius:13px}
+  .giftbox__side{width:18px}
+  .giftbox__panel{margin:0 22px;padding:24px 24px 22px;border-radius:12px}
+  .giftbox__t{font-size:24px;margin-bottom:10px}
+  .giftbox__b{font-size:13.5px;line-height:1.6}
+  .giftbox__f{margin-top:16px}
+  .giftbox__f input{height:48px;font-size:14px;padding:0 18px}
+  .giftbox__f button{height:48px;font-size:11.5px;padding:0 22px}
+  .giftbox__legal{font-size:11px;margin-top:11px}
+  .giftbox__x{top:-22px;inset-inline-start:-20px}
+  html[lang="ar"] .giftbox__t{font-size:21px}
+  html[lang="ar"] .giftbox__b{font-size:13.5px}
+  html[lang="ar"] .giftbox__f input,html[lang="ar"] .giftbox__f button{font-size:14.5px}
+  html[lang="ar"] .giftbox__legal{font-size:11px}
+}

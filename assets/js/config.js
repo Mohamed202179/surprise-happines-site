@@ -1,0 +1,9 @@
+/* ==========================================================================
+   Where the newsletter signup actually goes.
+   Both values are public: the key is a Supabase publishable key, and the
+   table it points at accepts inserts from the site and nothing else.
+   ========================================================================== */
+window.SH_CONFIG = {
+  signupUrl: "https://knqtfsfwxfgbhseffwxo.supabase.co/rest/v1/newsletter_signups",
+  signupKey: "sb_publishable_rFawM-2xYBz-mD_b1Lmocg_Ir4jk1Mk"
+};

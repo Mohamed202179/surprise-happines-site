@@ -32,24 +32,75 @@ function mobileMenu(){
 }
 
 function newsletter(){
-  const bar=document.createElement('div'); bar.className='nlbar'; bar.id='nlbar';
-  bar.innerHTML=`<p>${esc(C.newsletter.barText)}</p><form><input type="email" placeholder="${esc(C.newsletter.placeholder)}" aria-label="${esc(C.newsletter.placeholder)}"><button type="submit">${esc(C.newsletter.barCta)}</button></form><button class="nlbar__x" aria-label="${esc(C.a11y.close)}">&times;</button>`;
-  document.body.appendChild(bar);
-  $('form',bar).onsubmit=e=>{e.preventDefault(); $('p',bar).textContent=C.newsletter.thanks; $('form',bar).remove();};
-  document.body.classList.add('has-nlbar');
-  $('.nlbar__x',bar).onclick=()=>{bar.classList.add('is-hidden'); document.body.classList.remove('has-nlbar');};
-
   if(sessionStorage.getItem('sh-nl')) return;
   const m=document.createElement('div'); m.className='modal'; m.id='nlmodal';
-  m.innerHTML=`<div class="modal__scrim"></div><div class="modal__panel"><img src="${img('edit-2')}" alt="">
-    <div class="modal__body"><button class="modal__x" aria-label="${esc(C.a11y.close)}">&times;</button>
-    <h3>${esc(C.newsletter.title)}</h3><p>${esc(C.newsletter.body)}</p>
-    <form><input type="email" placeholder="${esc(C.newsletter.placeholder)}" aria-label="${esc(C.newsletter.placeholder)}"><button class="btn btn--dark" type="submit">${esc(C.newsletter.submit)}</button></form>
-    <p style="font-size:11px;margin-top:10px">${esc(C.newsletter.legal)}</p></div></div>`;
+  m.innerHTML=`<div class="modal__scrim"></div>
+    <div class="giftbox" role="dialog" aria-modal="true" aria-label="${esc(C.newsletter.title)}">
+      <div class="giftbox__lid"><span class="giftbox__strap"></span>
+        <svg class="giftbox__bow" viewBox="70 118 380 196" aria-hidden="true">
+          <defs><linearGradient id="gBow" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#FF5CA6"/><stop offset=".5" stop-color="#FD207D"/><stop offset="1" stop-color="#CF0C60"/>
+          </linearGradient></defs>
+          <g fill="none" stroke="#FFF0F6" stroke-width="38" stroke-linecap="round">
+            <path d="M246 238 C238 268 228 288 216 302"/><path d="M274 238 C282 268 292 288 304 302"/>
+          </g>
+          <g fill="none" stroke="#FFF0F6" stroke-width="21" stroke-linejoin="round">
+            <path d="M250 224 C206 148 118 126 98 160 C78 194 168 252 250 224 Z"/>
+            <path d="M270 224 C314 148 402 126 422 160 C442 194 352 252 270 224 Z"/>
+            <rect x="236" y="190" width="48" height="58" rx="14"/>
+          </g>
+          <path d="M246 238 C238 268 228 288 216 302" fill="none" stroke="#100E10" stroke-width="30" stroke-linecap="round"/>
+          <path d="M246 238 C238 268 228 288 216 302" fill="none" stroke="url(#gBow)" stroke-width="17" stroke-linecap="round"/>
+          <path d="M274 238 C282 268 292 288 304 302" fill="none" stroke="#100E10" stroke-width="30" stroke-linecap="round"/>
+          <path d="M274 238 C282 268 292 288 304 302" fill="none" stroke="url(#gBow)" stroke-width="17" stroke-linecap="round"/>
+          <path d="M250 224 C206 148 118 126 98 160 C78 194 168 252 250 224 Z" fill="url(#gBow)" stroke="#100E10" stroke-width="13" stroke-linejoin="round"/>
+          <path d="M270 224 C314 148 402 126 422 160 C442 194 352 252 270 224 Z" fill="url(#gBow)" stroke="#100E10" stroke-width="13" stroke-linejoin="round"/>
+          <path d="M232 188 C200 158 158 150 138 166" fill="none" stroke="#FFFFFF" stroke-opacity=".34" stroke-width="9" stroke-linecap="round"/>
+          <path d="M288 188 C320 158 362 150 382 166" fill="none" stroke="#FFFFFF" stroke-opacity=".34" stroke-width="9" stroke-linecap="round"/>
+          <rect x="236" y="190" width="48" height="58" rx="14" fill="url(#gBow)" stroke="#100E10" stroke-width="13"/>
+          <path d="M244 200 L244 238" stroke="#FFFFFF" stroke-opacity=".3" stroke-width="7" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <button class="giftbox__x" aria-label="${esc(C.a11y.close)}"><span aria-hidden="true">&times;</span></button>
+      <div class="giftbox__body">
+        <span class="giftbox__side giftbox__side--l" aria-hidden="true"></span>
+        <span class="giftbox__side giftbox__side--r" aria-hidden="true"></span>
+        <div class="giftbox__panel">
+          <h3 class="giftbox__t">${esc(C.newsletter.title)}</h3>
+          <p class="giftbox__b">${esc(C.newsletter.body)}</p>
+          <form class="giftbox__f"><input type="email" required placeholder="${esc(C.newsletter.placeholder)}" aria-label="${esc(C.newsletter.placeholder)}"><button type="submit">${esc(C.newsletter.submit)}</button></form>
+          <p class="giftbox__err" role="alert" hidden></p>
+          <p class="giftbox__legal">${esc(C.newsletter.legal)}</p>
+        </div>
+      </div>
+    </div>`;
   document.body.appendChild(m);
   const close=()=>{ m.classList.remove('is-open'); sessionStorage.setItem('sh-nl','1'); };
-  $('.modal__x',m).onclick=close; $('.modal__scrim',m).onclick=close;
-  $('form',m).onsubmit=e=>{e.preventDefault(); $('.modal__body',m).innerHTML=`<h3>${esc(C.newsletter.thanks)}</h3>`; sessionStorage.setItem('sh-nl','1');};
+  $('.giftbox__x',m).onclick=close; $('.modal__scrim',m).onclick=close;
+  addEventListener('keydown',e=>{ if(e.key==='Escape' && m.classList.contains('is-open')) close(); });
+  const form=$('form',m), inp=$('.giftbox__f input',m), btn=$('.giftbox__f button',m), err=$('.giftbox__err',m);
+  const showThanks=()=>{
+    $('.giftbox__panel',m).innerHTML=`<p class="giftbox__thanks">${esc(C.newsletter.thanks)}</p>
+      <p class="giftbox__code"><span>${esc(C.newsletter.codeLabel)}</span><b>${esc(C.newsletter.code)}</b></p>
+      <p class="giftbox__codenote">${esc(C.newsletter.codeNote)}</p>`;
+    sessionStorage.setItem('sh-nl','1');
+  };
+  form.onsubmit=async e=>{
+    e.preventDefault();
+    const email=(inp.value||'').trim(); if(!email) return;
+    const cfg=window.SH_CONFIG||{}, label=btn.textContent;
+    err.hidden=true; btn.disabled=true; btn.textContent=C.newsletter.sending;
+    let ok=false;
+    try{
+      const r=await fetch(cfg.signupUrl,{ method:'POST',
+        headers:{ 'apikey':cfg.signupKey, 'Authorization':'Bearer '+cfg.signupKey,
+                  'Content-Type':'application/json', 'Prefer':'return=minimal' },
+        body:JSON.stringify({ email:email, locale:document.documentElement.lang||'en', source:'site-popup' }) });
+      ok = r.ok || r.status===409;   /* 409 = already on the list, still a success for the visitor */
+    }catch(_){}
+    if(ok){ showThanks(); return; }
+    btn.disabled=false; btn.textContent=label; err.textContent=C.newsletter.error; err.hidden=false;
+  };
   setTimeout(()=>m.classList.add('is-open'), 25000);
 }
 
