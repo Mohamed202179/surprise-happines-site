@@ -29,6 +29,7 @@ window.SH_COPY.ar = {
   },
 
   card: { quick:"أضف بسرعة", colours:"ألوان", included:"بالكارت", new:"جديد", best:"الأكثر طلباً" },
+  colours: { Blush:"بمبي", Ivory:"عاجي", Gold:"ذهبي", Rose:"وردي" },
 
   announcement: [
     "توصيل في نفس اليوم بالقاهرة والجيزة",

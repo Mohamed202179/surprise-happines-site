@@ -244,6 +244,7 @@ function product(){
   const P2=C.product;
   const waHref=`https://wa.me/${C.contact.whatsapp}?text=${encodeURIComponent(P2.waMsg.replace('{name}',c.name).replace('{price}',money(p.price)))}`;
   const papers=[['blush','paper--blush'],['ivory','paper--ivory'],['black','paper--black']];
+  const fmtNum=n=>window.SH.LANG==='ar'?String(n).replace(/[0-9]/g,d=>'٠١٢٣٤٥٦٧٨٩'[+d]):String(n);
 
   $('#app').innerHTML=`
   <section class="pdp"><div class="pdp__in">
@@ -254,7 +255,7 @@ function product(){
       <div class="crumbs"><a href="index.html">${esc(C.a11y.home)}</a><span>/</span><a href="collection.html?c=${esc(p.cats[0])}">${esc(catLabel)}</a><span>/</span><span>${esc(c.name)}</span></div>
       <h1 class="pdp__title">${esc(c.name)}</h1><p class="pdp__desc">${esc(c.desc)}</p><p class="pdp__price">${money(p.price)}</p>
       <div class="pdp__label">${esc(P2.colour)}</div>
-      <div class="swatches">${p.colours.map((col,i)=>`<button class="swatch${i===0?' is-on':''}" data-col="${esc(col)}"><img src="${img(p.img)}" alt=""><span>${esc(col)}</span></button>`).join('')}</div>
+      <div class="swatches">${p.colours.map((col,i)=>`<button class="swatch${i===0?' is-on':''}" data-col="${esc(col)}"><img src="${img(p.img)}" alt=""><span>${esc(window.SH.colourName(col))}</span></button>`).join('')}</div>
       <div class="pdp__local">
         <div class="pdp__local-item">${ICON.cash}<div><h4>${esc(P2.codTitle)}</h4><p>${esc(P2.codNote)}</p></div></div>
         <div class="pdp__local-item">${ICON.truck}<div><h4>${esc(P2.sameDayTitle)}</h4><p>${esc(P2.sameDayNote)}</p></div></div>
@@ -286,7 +287,7 @@ function product(){
           <input id="c-to" maxlength="24" placeholder="${esc(P2.cardToPlaceholder)}" autocomplete="off"></label>
         <label class="cstep"><span class="cstep__label">${esc(P2.cardMsg)}</span>
           <textarea id="c-msg" maxlength="140" rows="3" placeholder="${esc(P2.cardMsgPlaceholder)}"></textarea>
-          <span class="cstep__count"><em id="c-count">0</em>/140</span></label>
+          <span class="cstep__count"><em id="c-count">0</em>/${fmtNum(140)}</span></label>
         <label class="cstep"><span class="cstep__label">${esc(P2.cardFrom)}</span>
           <input id="c-from" maxlength="24" placeholder="${esc(P2.cardFromPlaceholder)}" autocomplete="off"></label>
       </div>
@@ -321,7 +322,7 @@ function product(){
     pvMsg.textContent = cardState.msg || P2.cardEmpty;
     pvMsg.classList.toggle('is-empty', !cardState.msg);
     pvFrom.textContent = cardState.from ? `${P2.cardFrom}: ${cardState.from}` : `${P2.cardFrom}: —`;
-    if(cnt) cnt.textContent = cardState.msg.length;
+    if(cnt) cnt.textContent = fmtNum(cardState.msg.length);
   };
   $$('.paperpick__b').forEach(b=>b.onclick=()=>{ $$('.paperpick__b').forEach(x=>x.classList.remove('is-on')); b.classList.add('is-on'); cardState.paper=b.dataset.paper; paint(); });
   $('#c-to').oninput=e=>{ cardState.to=e.target.value; paint(); };

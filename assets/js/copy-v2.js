@@ -21,6 +21,7 @@
     desc:"Gifts, jewellery and candles, wrapped in ribbon and tagged by hand. Delivered across Egypt."
   };
   en.card = { quick:"Quick shop", colours:"colours", included:"Card included", new:"New in", best:"Bestseller" };
+  en.colours = { Blush:"Blush", Ivory:"Ivory", Gold:"Gold", Rose:"Rose" };
   en.header.whatsapp = "WhatsApp";
   en.header.language = "Language";
 
