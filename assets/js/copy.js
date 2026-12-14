@@ -27,6 +27,8 @@ window.SH_COPY = {
       home: "Home"
     },
 
+    intro: { skip: "Skip" },
+
     announcement: [
       "Free delivery, on every order",
       "Ribbon, tissue and a tag in our ink",
