@@ -1056,7 +1056,7 @@ html.intro-on,html.intro-on body{overflow:hidden}
     linear-gradient(155deg, rgba(255,255,255,.18), rgba(0,0,0,.07));
   background-size:26px 26px, 100% 100%;
   will-change:transform;
-  transition:transform .85s cubic-bezier(.72,0,.2,1)}
+  transition:transform .8s cubic-bezier(.6,0,.3,1)}
 .intro__sheet--l{left:0;transform-origin:100% 50%}
 .intro__sheet--r{right:0;transform-origin:0% 50%}
 /* the paper bends into the ribbon: a soft crease either side of the seam */
