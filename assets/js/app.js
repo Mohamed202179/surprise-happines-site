@@ -48,7 +48,7 @@ function renderHeader(){
       <span><i class="flag"></i><span class="h-left__country">${esc(C.header.country)}</span></span>
       <span class="h-left__stores">${esc(C.header.stores)}</span>
     </div>
-    <a class="h-brand" href="index.html" aria-label="${esc(C.brand.wordmark)}">${MARK}<span class="h-brand__word">${esc(C.brand.wordmark)}</span></a>
+    <a class="h-brand" href="index.html" aria-label="${esc(C.brand.wordmark)}"><img class="h-brand__logo" src="assets/img/logo-mark.png" alt="" aria-hidden="true"><span class="h-brand__word">${esc(C.brand.wordmark)}</span></a>
     <div class="h-right">
       <span class="txt">${esc(C.header.account)}</span>
       <button class="icon-btn burger" aria-label="${esc(C.a11y.openMenu)}">${ICON.menu}</button>

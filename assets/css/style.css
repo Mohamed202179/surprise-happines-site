@@ -44,6 +44,7 @@ h1,h2,h3,h4,h5,p{margin:0}
 .h-brand{grid-area:brand;display:flex;flex-direction:column;align-items:center;gap:9px;padding:20px 0 14px}
 .h-brand__mark{width:36px;height:36px}
 .h-brand__word{font-family:var(--mono);font-size:33px;line-height:1;letter-spacing:-.015em;white-space:nowrap}
+.h-brand__logo{display:block;height:46px;width:auto}
 .h-right{grid-area:right;display:flex;align-items:center;justify-content:flex-end;gap:16px;font-size:12px;letter-spacing:.04em}
 .h-nav{grid-area:nav;justify-self:center;padding-bottom:15px}
 .h-nav ul{display:flex;gap:36px}
@@ -60,6 +61,7 @@ body.is-scrolled .h-left{display:none}
 body.is-scrolled .h-brand{padding:0;flex-direction:row;gap:10px;justify-self:start}
 body.is-scrolled .h-brand__mark{width:23px;height:23px}
 body.is-scrolled .h-brand__word{font-size:18px}
+body.is-scrolled .h-brand__logo{height:26px}
 body.is-scrolled .h-nav{padding-bottom:0}
 body.is-scrolled .h-right .txt{display:none}
 .mega{position:fixed;left:0;right:0;top:var(--hh);background:var(--paper);border-top:1px solid var(--line);opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .28s var(--ease),transform .28s var(--ease),visibility .28s;z-index:55}
@@ -295,6 +297,7 @@ body.is-scrolled .h-right .txt{display:none}
   .h-nav{display:none}
   .h-brand{padding:12px 0 14px}
   .h-brand__word{font-size:16px}
+  .h-brand__logo{height:34px}
   .h-brand__mark{width:22px;height:22px}
   .h-right{gap:4px}
   .h-right .icon-btn{width:26px;height:26px}
