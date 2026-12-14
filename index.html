@@ -10,9 +10,60 @@
 <link rel="icon" type="image/png" sizes="64x64" href="assets/img/favicon-64.png">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/img/favicon-180.png">
 <link rel="stylesheet" href="assets/css/style.css">
+<script>
+/* Opening sequence gate. Runs before paint: sets language/direction early and
+   decides whether the gift layer is shown. No JS, no storage or reduced motion
+   means the site opens straight away with no layer. */
+(function(){try{
+  var q=new URLSearchParams(location.search).get('lang');
+  var l=(q==='ar'||q==='en')?q:(localStorage.getItem('sh-lang')==='ar'?'ar':'en');
+  document.documentElement.lang=l;
+  document.documentElement.dir=(l==='ar')?'rtl':'ltr';
+  if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var seen=false; try{ seen=!!sessionStorage.getItem('sh-intro'); }catch(e){}
+  if(seen) return;
+  document.documentElement.classList.add('intro-on');
+  setTimeout(function(){ if(!window.__introReady){ document.documentElement.classList.remove('intro-on'); } },8000);
+}catch(e){}})();
+</script>
 </head>
 <body data-page="home">
 <a class="skip" href="#app">Skip to content</a>
+<div class="intro" id="intro" aria-hidden="true">
+  <div class="intro__stage">
+    <div class="intro__art"><svg class="intro__svg" viewBox="0 0 512 512" role="presentation" aria-hidden="true">
+      <rect x="41" y="184" width="444" height="292" rx="16" fill="#0A0A0A"/>
+      <g class="intro__box">
+        <rect x="34" y="176" width="444" height="292" rx="16" fill="#FDA4C4" stroke="#0A0A0A" stroke-width="18"/>
+        <g fill="#FD207D">
+          <circle cx="96" cy="266" r="24"/><circle cx="186" cy="248" r="19"/><circle cx="272" cy="270" r="22"/>
+          <circle cx="366" cy="246" r="18"/><circle cx="428" cy="284" r="21"/>
+          <circle cx="78" cy="332" r="21"/><circle cx="168" cy="354" r="23"/><circle cx="258" cy="326" r="17"/>
+          <circle cx="352" cy="346" r="22"/><circle cx="432" cy="336" r="19"/>
+          <circle cx="112" cy="434" r="20"/><circle cx="208" cy="428" r="17"/><circle cx="302" cy="438" r="21"/>
+          <circle cx="398" cy="428" r="19"/>
+        </g>
+      </g>
+      <g class="intro__lid">
+        <rect x="10" y="124" width="492" height="76" rx="14" fill="#FD207D" stroke="#0A0A0A" stroke-width="18"/>
+      </g>
+      <g class="intro__ribbon">
+        <path d="M246 156 C206 88 118 58 88 92 C60 124 124 176 246 156 Z" fill="#FD207D" stroke="#0A0A0A" stroke-width="17" stroke-linejoin="round"/>
+        <path d="M266 156 C306 88 394 58 424 92 C452 124 388 176 266 156 Z" fill="#FD207D" stroke="#0A0A0A" stroke-width="17" stroke-linejoin="round"/>
+        <rect x="230" y="112" width="52" height="74" rx="13" fill="#FD207D" stroke="#0A0A0A" stroke-width="17"/>
+        <g class="intro__tag">
+          <path d="M262 182 L330 300" stroke="#0A0A0A" stroke-width="10"/>
+          <circle cx="330" cy="306" r="14" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="10"/>
+          <path d="M330 324 L396 352 L396 454 L264 454 L264 352 Z" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="15" stroke-linejoin="round"/>
+          <path d="M330 426 C330 426 297 407 297 387 C297 372 316 366 330 384 C344 366 363 372 363 387 C363 407 330 426 330 426 Z" fill="#FD207D" stroke="#0A0A0A" stroke-width="9" stroke-linejoin="round"/>
+        </g>
+      </g>
+    </svg></div>
+    <div class="intro__word">surprise_happines</div>
+    <div class="intro__hint" id="intro-hint"></div>
+  </div>
+  <div class="intro__hearts" id="intro-hearts"></div>
+</div>
 <main id="app"></main>
 <script src="assets/js/placeholders.js"></script>
 <script src="assets/js/copy.js"></script>
@@ -21,5 +72,6 @@
 <script src="assets/js/data.js"></script>
 <script src="assets/js/app.js"></script>
 <script src="assets/js/pages.js"></script>
+<script src="assets/js/intro.js"></script>
 </body>
 </html>

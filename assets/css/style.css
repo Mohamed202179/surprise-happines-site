@@ -1033,3 +1033,78 @@ html[lang="ar"] .sigcard__to,html[lang="ar"] .sigcard__from{font-family:'Aref Ru
 .pdp__in{align-items:start}
 .pdp__stage{align-self:start;aspect-ratio:1/1}
 .pdp__stage img{height:100%}
+
+/* ============================================================
+   Opening sequence — the logo arrives as a gift.
+   Layer is display:none unless html.intro-on (set before paint).
+   ============================================================ */
+.intro{display:none}
+html.intro-on .intro{display:flex}
+/* overlay layer must not inherit the homepage section's dot rule */
+#intro::before{content:none}
+.intro{position:fixed;inset:0;z-index:200;flex-direction:column;align-items:center;justify-content:center;
+  background:#FDF4F5;overflow:hidden;touch-action:none;cursor:grab;
+  -webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;
+  transition:opacity .7s ease,transform .7s ease}
+.intro:active{cursor:grabbing}
+.intro__stage{display:flex;flex-direction:column;align-items:center;transition:transform .5s ease}
+.intro__art{position:relative;overflow:hidden;line-height:0;border-radius:4px}
+.intro__svg{width:clamp(196px,56vw,308px);height:auto;display:block;overflow:hidden;clip-path:inset(0)}
+.intro__word{margin-top:clamp(12px,2.6vh,24px);font-family:var(--serif);font-weight:700;
+  font-size:clamp(23px,6.2vw,44px);letter-spacing:-.025em;line-height:1;color:var(--ink)}
+.intro__hint{margin-top:clamp(16px,3.2vh,30px);font:700 10.5px/1.2 var(--mono);letter-spacing:.2em;
+  text-transform:uppercase;color:var(--ink2);text-align:center;max-width:80vw;opacity:0;
+  transition:opacity .45s ease}
+.intro.is-ready .intro__hint{opacity:1}
+.intro__hint::after{content:"";display:block;width:1px;height:24px;margin:11px auto 0;background:var(--ink);
+  transform-origin:top;animation:hintPulse 1.7s ease-in-out infinite}
+@keyframes hintPulse{0%,100%{transform:scaleY(.35);opacity:.35}50%{transform:scaleY(1);opacity:1}}
+html[lang="ar"] .intro__hint{font-family:'Cairo',system-ui,sans-serif;font-weight:700;font-size:12px;letter-spacing:0}
+html[lang="ar"] .intro__word{letter-spacing:0}
+
+/* the box parts move on their own */
+.intro__lid,.intro__ribbon,.intro__tag{transform-box:view-box}
+.intro__ribbon{transform-origin:256px 150px;will-change:transform}
+.intro__lid{transform-origin:256px 196px}
+.intro__tag{transform-origin:256px 176px}
+.intro.is-pulling .intro__hint{opacity:0}
+.intro.is-nudge .intro__ribbon{animation:nudgeBow 1.1s ease-in-out infinite}
+@keyframes nudgeBow{0%,100%{transform:translate(0,0) rotate(0)}30%{transform:translate(0,-9px) rotate(-2deg)}65%{transform:translate(0,-3px) rotate(1.5deg)}}
+
+.intro.is-open .intro__ribbon{animation:ribbonAway .62s cubic-bezier(.4,0,.7,1) forwards}
+@keyframes ribbonAway{
+  from{transform:translate(var(--rx,0px),var(--ry,0px)) rotate(var(--rr,0deg))}
+  to{transform:translate(calc(var(--rx,0px) + 34px),-400px) rotate(-19deg);opacity:0}}
+.intro.is-open .intro__tag{animation:tagSwing 1.25s ease-in-out .04s both}
+@keyframes tagSwing{0%{transform:rotate(0)}18%{transform:rotate(19deg)}42%{transform:rotate(-15deg)}68%{transform:rotate(8deg)}100%{transform:rotate(-3deg)}}
+.intro.is-open .intro__lid{animation:lidLift .95s cubic-bezier(.22,.9,.3,1.18) .1s forwards}
+@keyframes lidLift{
+  0%{transform:translateY(0) rotate(0)}
+  30%{transform:translateY(-66px) rotate(-6deg)}
+  50%{transform:translateY(-46px) rotate(-9deg)}
+  70%{transform:translateY(-62px) rotate(-7deg)}
+  100%{transform:translateY(-104px) rotate(-12deg);opacity:0}}
+.intro.is-open .intro__box{animation:boxPop .8s cubic-bezier(.3,1.3,.5,1) .06s both}
+@keyframes boxPop{0%{transform:none}35%{transform:scale(1.035,.955)}70%{transform:scale(.99,1.02)}100%{transform:none}}
+.intro.is-open .intro__word,.intro.is-open .intro__hint{opacity:0;transition:opacity .3s ease}
+.intro.is-open .intro__stage{transform:translateY(-10px) scale(1.02)}
+
+/* hearts out of the box */
+.intro__hearts{position:absolute;left:50%;top:50%;width:0;height:0;pointer-events:none;z-index:3}
+.intro__hearts i{position:absolute;left:0;top:0;width:16px;height:16px;opacity:0;
+  background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 22'%3E%3Cpath d='M12 21C12 21 1 14 1 7.4 1 3.6 4 1 7.2 1 9.3 1 11 2.2 12 3.9 13 2.2 14.7 1 16.8 1 20 1 23 3.6 23 7.4 23 14 12 21 12 21Z' fill='%23FD207D' stroke='%230A0A0A' stroke-width='2'/%3E%3C/svg%3E")}
+.intro.is-open .intro__hearts i{animation:heartUp var(--d,1.15s) cubic-bezier(.2,.7,.4,1) var(--dl,0s) forwards}
+@keyframes heartUp{
+  0%{opacity:0;transform:translate(0,0) scale(.4) rotate(0)}
+  14%{opacity:1}
+  100%{opacity:0;transform:translate(var(--tx,0),var(--ty,-170px)) scale(1) rotate(var(--tr,20deg))}}
+.intro.is-leaving{opacity:0;transform:translateY(-2.5%) scale(1.04);pointer-events:none}
+.intro.is-gone{display:none}
+
+@media(max-width:760px){
+  .intro__art .intro__svg{width:clamp(186px,60vw,262px)}
+  .intro__word{font-size:clamp(22px,7.4vw,32px)}
+}
+@media(prefers-reduced-motion:reduce){
+  .intro{display:none!important}
+}
