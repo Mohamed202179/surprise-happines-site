@@ -1058,9 +1058,12 @@ html.intro-on .intro{display:flex}
   text-transform:uppercase;color:var(--ink2);text-align:center;max-width:80vw;opacity:0;
   transition:opacity .45s ease}
 .intro.is-ready .intro__hint{opacity:1}
-.intro__hint::after{content:"";display:block;width:1px;height:22px;margin:10px auto 0;background:var(--ink);
-  transform-origin:top;animation:hintPulse 1.7s ease-in-out infinite}
-@keyframes hintPulse{0%,100%{transform:scaleY(.32);opacity:.3}50%{transform:scaleY(1);opacity:1}}
+.intro__hint::after{content:"";display:block;width:9px;height:9px;margin:13px auto 0;
+  border-right:1.7px solid var(--ink);border-bottom:1.7px solid var(--ink);
+  animation:hintPull 1.9s cubic-bezier(.4,0,.3,1) infinite}
+@keyframes hintPull{0%,100%{transform:rotate(45deg) translate(0,0);opacity:.4}
+  50%{transform:rotate(45deg) translate(2px,2px);opacity:1}}
+@media (prefers-reduced-motion:reduce){.intro__hint::after{animation:none;opacity:.7}}
 html[lang="ar"] .intro__hint{font-family:'Cairo',system-ui,sans-serif;font-weight:700;font-size:12px;letter-spacing:0}
 html[lang="ar"] .intro__word{letter-spacing:0}
 .intro.is-pulling .intro__hint{opacity:0}
