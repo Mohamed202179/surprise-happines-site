@@ -1101,25 +1101,25 @@ html.intro-on #app{position:relative;z-index:950;height:100vh;overflow:hidden}
    paper. The fold stops at the seam, so the sticker rides off on that sheet. */
 .intro__flap{position:absolute;inset:0;pointer-events:none;opacity:0;
   clip-path:inset(0 12% 0 88%);
-  filter:drop-shadow(-5px 3px 6px rgba(120,55,80,.3))}
+  filter:drop-shadow(-3px 2px 5px rgba(120,55,80,.16))}
 .intro.is-peel .intro__flap{opacity:1;animation:flapCut .7s cubic-bezier(.45,.05,.55,.95) both}
 @keyframes flapCut{0%{clip-path:inset(0 12% 0 88%)}100%{clip-path:inset(0 50% 0 12%)}}
 .intro__flapin{position:absolute;inset:0;transform:scaleX(0);transform-origin:88% 50%}
 .intro.is-peel .intro__flapin{animation:flapFold .7s cubic-bezier(.45,.05,.55,.95) both}
-@keyframes flapFold{0%{transform:scaleX(0);transform-origin:88% 50%}100%{transform:scaleX(-.46);transform-origin:50% 50%}}
+@keyframes flapFold{0%{transform:scaleX(0);transform-origin:88% 50%}100%{transform:scaleX(-.34);transform-origin:50% 50%}}
 .intro__boxsvg--back{filter:url(#iBack)}
 
 .intro__roll{position:absolute;top:26%;height:65%;width:5%;left:88%;
   transform:translateX(-100%);border-radius:50%/5%;
-  background:linear-gradient(90deg,#D9A0B4 0%,#FBEAF1 16%,#FFFFFF 38%,#FFFDFE 58%,#F6D6E1 82%,#C88CA2 100%);
-  box-shadow:-7px 1px 9px -3px rgba(120,55,80,.3),5px 2px 10px -4px rgba(120,55,80,.16),
-    inset 0 5px 7px -6px rgba(120,55,80,.45),inset 0 -7px 9px -7px rgba(120,55,80,.45);
+  background:linear-gradient(90deg,#E7BCCD 0%,#FBEEF4 16%,#FFFFFF 38%,#FFFDFE 58%,#F9E5EE 82%,#E0B6C9 100%);
+  box-shadow:-5px 1px 8px -3px rgba(120,55,80,.2),4px 2px 9px -4px rgba(120,55,80,.11),
+    inset 0 4px 6px -6px rgba(120,55,80,.3),inset 0 -6px 8px -7px rgba(120,55,80,.3);
   opacity:0;transition:opacity .1s linear;pointer-events:none}
 .intro.is-peel .intro__roll{opacity:1;
   animation:rollTravel .7s cubic-bezier(.45,.05,.55,.95) both,
             rollGrow .7s cubic-bezier(.45,.05,.55,.95) both}
 @keyframes rollTravel{0%{left:88%}100%{left:50%}}
-@keyframes rollGrow{0%{width:5%}100%{width:8%}}
+@keyframes rollGrow{0%{width:5%}100%{width:6.5%}}
 
 /* the sticker never leaves the paper: when the sheets part it rides off on the
    sheet it is folded onto, still stuck there */
