@@ -101,7 +101,7 @@ function newsletter(){
     if(ok){ showThanks(); return; }
     btn.disabled=false; btn.textContent=label; err.textContent=C.newsletter.error; err.hidden=false;
   };
-  setTimeout(()=>m.classList.add('is-open'), 25000);
+  setTimeout(()=>m.classList.add('is-open'), 15000);
 }
 
 function scrollHeader(){
