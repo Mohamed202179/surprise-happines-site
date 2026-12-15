@@ -1,8 +1,9 @@
 /* Opening sequence: the gift box is a sticker on the wrapping paper.
-   The paper covers the shop. The sticker's top-right corner lifts, the whole
-   box peels off the paper and lifts away, the paper underneath is still whole,
-   then it splits down the middle and the two sheets open away from each other
-   and the shop is simply there. No zoom, no fade: the page was under the paper
+   The paper covers the shop. The sticker's side lifts and folds back as far as
+   the middle seam and stays there, the paper underneath is still whole, then it
+   splits down the middle and the two sheets open away from each other, the
+   sticker riding off on the sheet it is folded onto, and the shop is simply
+   there. No zoom, no fade: the page was under the paper
    the whole time.
    It plays by itself, once per session; a tap or Esc opens the page straight
    away. The layer only exists when the head gate added .intro-on, so no JS, no
@@ -47,12 +48,11 @@
   /* the clock starts with the script, not with the first paint: a slow first
      paint must not push the whole sequence back */
   el.classList.add('is-ready');                  /* paper on, sticker stuck flat */
-  at(240,  ()=> el.classList.add('is-peel'));    /* the right edge lifts and the sticker rolls off */
-  at(960, ()=> el.classList.add('is-off'));     /* the rolled sticker lifts away; paper is whole */
-  at(1180, ()=> el.classList.add('is-part'));    /* the two sheets open away from each other */
-  at(980,  ()=> skip.classList.add('is-on'));
-  at(1830, ()=> el.classList.add('is-clear'));   /* page is usable */
-  at(2060, finish);
+  at(240,  ()=> el.classList.add('is-peel'));    /* the side lifts and folds back to the seam */
+  at(1100, ()=> el.classList.add('is-part'));    /* the two sheets open away from each other */
+  at(900,  ()=> skip.classList.add('is-on'));
+  at(1760, ()=> el.classList.add('is-clear'));   /* page is usable */
+  at(1980, finish);
 
   /* nobody is trapped: any tap, click or Esc opens the page at once */
   el.addEventListener('pointerdown', e=>{

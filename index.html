@@ -39,6 +39,9 @@
     <div class="intro__cut">
     <svg class="intro__boxsvg" viewBox="0 0 400 448" role="presentation" aria-hidden="true">
       <defs>
+        <filter id="iBack" x="-20%" y="-20%" width="140%" height="140%">
+          <feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 .985  0 0 0 0 .992  0 0 0 1 0"/>
+        </filter>
         <pattern id="iDots" width="27" height="27" patternUnits="userSpaceOnUse">
           <circle cx="13.5" cy="13.5" r="5.4" fill="#FD207D"/>
         </pattern>
@@ -46,6 +49,7 @@
           <stop offset="0" stop-color="#FF63A9"/><stop offset=".55" stop-color="#FD207D"/><stop offset="1" stop-color="#D80B66"/>
         </linearGradient>
       </defs>
+      <g id="iBoxG">
       <g class="intro__body">
         <rect x="74" y="180" width="252" height="222" rx="9" fill="#FDA4C4" stroke="#0A0A0A" stroke-width="12"/>
         <rect x="74" y="180" width="252" height="222" rx="9" fill="url(#iDots)"/>
@@ -82,7 +86,13 @@
         <path d="M244 200 L244 238" stroke="#FFFFFF" stroke-opacity=".3" stroke-width="7" stroke-linecap="round"/>
       </g>
       </g>
+      </g>
     </svg>
+    </div>
+    <div class="intro__flap" aria-hidden="true">
+      <div class="intro__flapin">
+        <svg class="intro__boxsvg intro__boxsvg--back" viewBox="0 0 400 448" role="presentation" aria-hidden="true"><use href="#iBoxG"/></svg>
+      </div>
     </div>
     <div class="intro__roll" aria-hidden="true"></div>
   </div>
