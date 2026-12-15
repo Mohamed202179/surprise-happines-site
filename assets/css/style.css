@@ -36,7 +36,7 @@ h1,h2,h3,h4,h5,p{margin:0}
 .ann__item.is-on{opacity:1}
 .ann__close{position:absolute;right:12px;top:0;height:34px;width:26px;color:#F8EDEF;opacity:.75;font-size:14px}
 .ann__close:hover{opacity:1}
-.site-header{position:fixed;top:0;left:0;right:0;z-index:60;background:var(--ground);border-bottom:1px solid transparent;transition:background .4s var(--ease),border-color .4s var(--ease)}
+.site-header{position:fixed;top:0;left:0;right:0;z-index:60;background:var(--ground);border-bottom:1px solid transparent;transition:background .4s var(--ease),border-color .4s var(--ease),opacity .5s var(--ease)}
 .site-header.is-clear{background:transparent}
 .header-main{display:grid;grid-template-columns:1fr auto 1fr;grid-template-areas:"left brand right" "nav nav nav";align-items:center;gap:0 20px;padding:0 var(--pad);max-width:var(--max);margin:0 auto;transition:height .35s var(--ease)}
 .h-left{grid-area:left;display:flex;align-items:center;gap:20px;font-size:12px;letter-spacing:.04em;color:var(--ink2)}
@@ -1045,6 +1045,8 @@ html[lang="ar"] .sigcard__to,html[lang="ar"] .sigcard__from{font-family:'Aref Ru
 .intro{display:none}
 html.intro-on .intro{display:block}
 html.intro-on,html.intro-on body{overflow:hidden}
+/* the header arrives with the page, it does not pop in over it */
+html.intro-on .site-header{opacity:0}
 #intro::before{content:none}
 
 /* the ground behind the box, under the page. It has to sit outside .intro so
