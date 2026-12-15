@@ -119,7 +119,7 @@ function home(){
     <div class="hero__slide is-on">
       <div class="hero__fill" aria-hidden="true"><video class="hero__fillv" src="assets/video/hero-shop.mp4" muted loop playsinline preload="none" tabindex="-1" poster="${img('hero-shop-poster')}"></video></div>
       <video class="hero__clip" src="assets/video/hero-shop.mp4" poster="${img('hero-shop-poster')}" muted loop playsinline autoplay preload="metadata" aria-hidden="true" tabindex="-1"></video>
-      <button class="hero__play" type="button" hidden><i aria-hidden="true"></i><span>${esc((C.home.hero.play)||'شغّل الفيديو')}</span></button>
+      <button class="hero__play" type="button" aria-label="${esc((C.home.hero.play)||'شغّل الفيديو')}" hidden><i aria-hidden="true"></i></button>
     </div>
     <div class="hero__content"><div class="hero__copy">
       <span class="hero__eyebrow">${esc(H.hero.eyebrow)}</span>
