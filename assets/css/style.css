@@ -1062,13 +1062,24 @@ html.intro-on #app{position:relative;z-index:950;height:100vh;overflow:hidden;
   animation:cardRise 1.42s cubic-bezier(.42,0,.2,1) .62s both}
 @keyframes cardRise{
   0%{transform:translateY(calc(-1*var(--lift,0px))) scale(.05);opacity:0;
-     border-radius:12px;outline:3px solid #0A0A0A;outline-offset:0}
+     border-radius:12px;outline:3px solid #0A0A0A;outline-offset:0;
+     box-shadow:0 30px 70px -34px rgba(16,14,16,.5)}
   10%{opacity:1}
   46%{transform:translateY(calc(-1*var(--lift,0px))) scale(var(--card-s,.4));opacity:1;
-     border-radius:8px;outline:3px solid #0A0A0A;outline-offset:0}
-  74%{transform:translateY(calc(-1*var(--lift,0px)*.12)) scale(.9);border-radius:2px;outline-color:rgba(10,10,10,0)}
-  88%{transform:translateY(0) scale(1.004);border-radius:0;outline-color:rgba(10,10,10,0)}
-  100%{transform:translateY(0) scale(1);border-radius:0;outline-color:rgba(10,10,10,0)}}
+     border-radius:8px;outline:3px solid #0A0A0A;outline-offset:0;
+     box-shadow:0 30px 70px -34px rgba(16,14,16,.5)}
+  46%{outline-color:rgba(10,10,10,1);box-shadow:0 30px 70px -34px rgba(16,14,16,.5)}
+  50%{outline-color:rgba(10,10,10,0);box-shadow:0 0 0 0 rgba(16,14,16,0)}
+  74%{transform:translateY(calc(-1*var(--lift,0px)*.12)) scale(.9);border-radius:2px;
+     outline-color:rgba(10,10,10,0);box-shadow:0 0 0 0 rgba(16,14,16,0)}
+  88%{transform:translateY(0) scale(1.004);border-radius:0;
+     outline-color:rgba(10,10,10,0);box-shadow:0 0 0 0 rgba(16,14,16,0)}
+  100%{transform:translateY(0) scale(1);border-radius:0;
+     outline-color:rgba(10,10,10,0);box-shadow:0 0 0 0 rgba(16,14,16,0)}}
+
+/* once the page is wider than the box's mouth it is out of the box, so it
+   passes in front of the box's front wall instead of behind it */
+html.intro-on .intro.is-out ~ #app{z-index:1010}
 
 /* the box: his own object — pale dotted body, hot pink lid, the bow on top */
 .intro{position:fixed;inset:0;z-index:1000;overflow:hidden;
@@ -1086,7 +1097,7 @@ html.intro-on #app{position:relative;z-index:950;height:100vh;overflow:hidden;
   30%{transform:translateY(-3px) rotate(1deg)}
   100%{transform:translate(34px,-215px) rotate(15deg);opacity:0}}
 .intro.is-rise .intro__body{animation:bodySettle .46s cubic-bezier(.3,0,.4,1) both,
-  bodyOut .26s ease .70s both}
+  bodyOut .24s ease .80s both}
 @keyframes bodySettle{
   0%{transform:scaleY(1)}
   28%{transform:scaleY(.982)}
@@ -1094,7 +1105,7 @@ html.intro-on #app{position:relative;z-index:950;height:100vh;overflow:hidden;
   100%{transform:scaleY(1)}}
 @keyframes bodyOut{
   0%{opacity:1;transform:translateY(0) scale(1)}
-  100%{opacity:0;transform:translateY(26px) scale(.86)}}
+  100%{opacity:0;transform:translateY(30px) scale(.9)}}
 
 /* 2. the box is gone: nothing of the layer may frame the page */
 .intro.is-clear .intro__box{opacity:0;transition:opacity .26s ease}

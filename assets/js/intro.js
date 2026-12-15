@@ -31,13 +31,31 @@
   function measure(){
     const r = box.getBoundingClientRect();
     const vw = window.innerWidth, vh = window.innerHeight;
-    const s = Math.min(.44, (r.width * .95) / vw);
-    const bottom = r.top + r.height * .68;      /* well inside the box body, so its bottom edge never shows above the box */
+    /* the box's front wall stays in front of the page: the page has to start
+       narrower than the box's mouth, so it comes out through the opening
+       instead of hanging over it */
+    const rb = box.querySelector('.intro__body').getBoundingClientRect();
+    /* small screens: the page fits the mouth. wide screens: the page is wider
+       than the box, so it has to start tall enough to show above the rim. */
+    const s = Math.min(.44, Math.max((rb.width * .72) / vw, (rb.height * 1.15) / vh));
+    /* and its bottom edge is seated just inside the mouth, hidden behind it */
+    const bottom = rb.bottom;
     el.style.setProperty('--card-s', s.toFixed(4));
     html.style.setProperty('--card-s', s.toFixed(4));
     html.style.setProperty('--lift', Math.round(vh - bottom) + 'px');
+    return rb.width;
   }
-  measure();
+  const mouthW = measure();
+
+  /* the page is in front of the box's front wall only once it is wider than
+     the mouth: before that it is still coming out of the opening */
+  const app = document.getElementById('app');
+  function watchOut(){
+    if(done || !app) return;
+    if(app.getBoundingClientRect().width >= mouthW - 1){ el.classList.add('is-out'); return; }
+    requestAnimationFrame(watchOut);
+  }
+  requestAnimationFrame(watchOut);
 
   let done = false;
   const timers = [];
