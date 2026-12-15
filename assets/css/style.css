@@ -1227,3 +1227,70 @@ html[lang="ar"] .giftbox__code span{font-family:'Cairo',system-ui,sans-serif;let
   html[lang="ar"] .giftbox__f input,html[lang="ar"] .giftbox__f button{font-size:14.5px}
   html[lang="ar"] .giftbox__legal{font-size:11px}
 }
+
+/* ==========================================================================
+   Banner system · direction 1 · deep plum, photo-led
+   The banner surfaces only: hero, occasion tiles, price band, category banner.
+   Content below the banners keeps the light ground.
+   ========================================================================== */
+:root{--plum:#2B0F1C;--plum2:#3E1626;--plum3:#4E1C30}
+
+/* ---- hero ---- */
+.hero{background:var(--plum);min-height:100svh;height:auto;max-height:none;display:flex;align-items:flex-end;isolation:isolate}
+.hero__slide img{filter:saturate(.92) contrast(1.04) brightness(.92)}
+.hero__slide::after{background:linear-gradient(180deg,rgba(43,15,28,.42) 0%,rgba(43,15,28,.12) 30%,rgba(43,15,28,.72) 74%,rgba(43,15,28,.94) 100%)}
+.hero__content{position:relative;inset:auto;display:block;align-items:flex-start;justify-content:flex-end;text-align:start;
+  max-width:1395px;width:100%;margin:0 auto;padding:calc(var(--hh) + 40px) var(--pad) clamp(44px,6vw,84px);z-index:2}
+.hero__copy{max-width:660px}
+.hero__eyebrow{display:inline-flex;align-items:center;gap:12px;font:700 10.5px/1 var(--mono);letter-spacing:.24em;
+  text-transform:uppercase;color:var(--pale);margin-bottom:18px}
+.hero__eyebrow::before{content:"";width:42px;height:1px;background:currentColor;opacity:.75}
+.hero__title{font-family:var(--serif);font-weight:900;font-size:clamp(40px,5.4vw,76px);line-height:1;
+  letter-spacing:-.02em;color:#fff;margin-bottom:20px;text-wrap:balance}
+.hero__sub{font-size:16px;font-weight:400;line-height:1.75;color:rgba(255,255,255,.8);max-width:460px;margin-bottom:30px}
+.hero__cta{display:flex;gap:12px;flex-wrap:wrap;justify-content:flex-start;margin-bottom:22px}
+.hero__cta .btn{min-width:0;padding:15px 30px;border-radius:var(--pill);font:700 14px/1 var(--sans);border:0;box-shadow:none}
+.hero__cta .btn--dark{background:#fff;color:var(--plum)}
+.hero__cta .btn--dark:hover{background:var(--pale)}
+.hero__cta .btn--ghost{background:transparent;border:1.5px solid rgba(255,255,255,.55);color:#fff}
+.hero__cta .btn--ghost:hover{border-color:#fff;background:rgba(255,255,255,.1)}
+.hero__cta .btn svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.6}
+.hero__chips{display:flex;gap:10px;flex-wrap:wrap}
+.hero__chips .chip{background:transparent;border:1px solid rgba(255,255,255,.3);color:rgba(255,255,255,.82);
+  font:600 11.5px/1 var(--sans);letter-spacing:.04em;padding:8px 14px;border-radius:var(--pill);display:inline-flex;align-items:center;gap:7px}
+.hero__chips .chip svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.6}
+
+/* ---- occasion tiles ---- */
+.occ__tile{background:var(--plum);border:0;border-radius:0;overflow:hidden}
+.occ__tile::after{background:linear-gradient(180deg,rgba(43,15,28,.28) 0%,rgba(43,15,28,.1) 42%,rgba(43,15,28,.82) 100%)}
+.occ__meta{background:transparent}
+.occ__name{color:#fff;font-family:var(--serif);font-weight:900}
+.occ__tile:hover{box-shadow:none;transform:none}
+.occ__tile:hover img{transform:scale(1.03)}
+
+/* ---- price band ---- */
+.pcard{background:var(--plum);color:#fff;border:0;border-radius:0}
+.pcard--pink{background:var(--plum3)}
+.pcard__label{color:#fff}
+.pcard__arrow{color:var(--pale)}
+.pcard:hover{background:var(--plum3)}
+.pcard--pink:hover{background:var(--plum2)}
+
+/* ---- category / occasion banner (collection) ---- */
+.plp-banner{background:var(--plum)}
+.plp-banner::after{background:linear-gradient(180deg,rgba(43,15,28,.35) 0%,rgba(43,15,28,.55) 55%,rgba(43,15,28,.9) 100%)}
+.plp-banner__in{padding-bottom:30px}
+.plp-banner .eyebrow{color:var(--pale);display:inline-flex;align-items:center;gap:10px}
+.plp-banner .eyebrow::before{content:"";width:36px;height:1px;background:currentColor;opacity:.8}
+.plp-banner h1{color:#fff;font-weight:900;margin-top:12px}
+.plp-banner p{color:rgba(255,255,255,.78)}
+
+@media(max-width:760px){
+  .hero{min-height:88svh}
+  .hero__content{padding:calc(var(--hh) + 26px) 18px 44px}
+  .hero__title{font-size:clamp(34px,9.6vw,44px)}
+  .hero__sub{font-size:14.5px;margin-bottom:22px}
+  .hero__cta{flex-direction:column;align-items:stretch;max-width:280px}
+  .hero__cta .btn{width:100%}
+  .plp-banner{height:300px}
+}

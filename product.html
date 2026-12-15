@@ -9,6 +9,16 @@
 <link rel="icon" type="image/png" sizes="64x64" href="assets/img/favicon-64.png">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/img/favicon-180.png">
 <link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/dir2.css">
+<script>
+/* theme gate: ?theme=2 shows the cream banner direction, remembered for the session */
+try{
+  var qs=new URLSearchParams(location.search), tq=qs.get('theme'), lq=qs.get('lang');
+  if(tq==='2') sessionStorage.setItem('sh-theme','2'); else if(tq==='1') sessionStorage.removeItem('sh-theme');
+  if(sessionStorage.getItem('sh-theme')==='2') document.documentElement.classList.add('theme-2');
+  if(lq==='ar'||lq==='en'){document.documentElement.lang=lq;document.documentElement.dir=(lq==='ar')?'rtl':'ltr';}
+}catch(e){}
+</script>
 </head>
 <body data-page="product">
 <a class="skip" href="#app">Skip to content</a>

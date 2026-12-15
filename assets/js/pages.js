@@ -116,10 +116,10 @@ function home(){
 
   const hero = `<section class="hero">
     <div class="hero__slide is-on"><picture>
-      <source media="(max-width:760px)" srcset="${img('hero-2-m')}">
+      <source media="(max-width:760px)" srcset="${img('hero-1-m')}">
       <img src="${img('hero-1')}" alt=""></picture></div>
-    <div class="hero__content"><div class="hero__panel">
-      <div class="hero__eyebrow">${esc(H.hero.eyebrow)}</div>
+    <div class="hero__content"><div class="hero__copy">
+      <span class="hero__eyebrow">${esc(H.hero.eyebrow)}</span>
       <h1 class="hero__title">${esc(H.hero.title)}</h1>
       <p class="hero__sub">${esc(H.hero.sub)}</p>
       <div class="hero__cta">
