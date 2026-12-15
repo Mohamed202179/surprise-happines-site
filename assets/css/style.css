@@ -1377,6 +1377,7 @@ html[lang="ar"] .giftbox__code span{font-family:'Cairo',system-ui,sans-serif;let
   .hero__clip{left:50%;right:auto;transform:translateX(-50%);width:min(calc(100svh*.547),560px);box-shadow:0 0 0 1px rgba(43,15,28,.18)}
   .hero--video .hero__copy{max-width:min(calc(100svh*.547),540px);margin-left:auto;margin-right:auto;text-align:center}
   .hero--video .hero__eyebrow,.hero--video .hero__sub{text-align:center}
+  .hero--video .hero__sub{max-width:calc(min(100svh*.547,560px) - 44px)}
   .hero--video .hero__cta,.hero--video .hero__chips{justify-content:center}
 }
 @media(prefers-reduced-motion:reduce){
