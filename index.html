@@ -29,18 +29,29 @@
 </head>
 <body data-page="home">
 <a class="skip" href="#app">Skip to content</a>
+<div class="intro__veil" id="intro-veil" aria-hidden="true"></div>
 <div class="intro" id="intro">
-  <div class="intro__wrap" aria-hidden="true">
-    <div class="intro__sheet intro__sheet--l">
-      <span class="intro__band intro__band--v" aria-hidden="true"></span>
-      <span class="intro__band intro__band--h" aria-hidden="true"></span>
-    </div>
-    <div class="intro__sheet intro__sheet--r">
-      <span class="intro__band intro__band--v" aria-hidden="true"></span>
-      <span class="intro__band intro__band--h" aria-hidden="true"></span>
-    </div>
-    <div class="intro__bow" id="intro-bow">
-      <svg class="intro__bow-svg" viewBox="70 118 380 196" role="presentation" aria-hidden="true">
+  <div class="intro__box" id="intro-box">
+    <svg class="intro__boxsvg" viewBox="0 0 400 448" role="presentation" aria-hidden="true">
+      <defs>
+        <pattern id="iDots" width="27" height="27" patternUnits="userSpaceOnUse">
+          <circle cx="13.5" cy="13.5" r="5.4" fill="#FD207D"/>
+        </pattern>
+        <linearGradient id="iLid" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#FF63A9"/><stop offset=".55" stop-color="#FD207D"/><stop offset="1" stop-color="#D80B66"/>
+        </linearGradient>
+      </defs>
+      <g class="intro__body">
+        <rect x="74" y="180" width="252" height="222" rx="9" fill="#FDA4C4" stroke="#0A0A0A" stroke-width="12"/>
+        <rect x="74" y="180" width="252" height="222" rx="9" fill="url(#iDots)"/>
+        <rect x="176" y="180" width="48" height="222" fill="#FD207D"/>
+        <rect x="176" y="180" width="48" height="222" fill="none" stroke="#0A0A0A" stroke-width="11"/>
+        <path d="M74 268 H326" stroke="#0A0A0A" stroke-opacity=".16" stroke-width="7"/>
+      </g>
+      <g class="intro__lid">
+        <rect x="58" y="128" width="284" height="64" rx="11" fill="url(#iLid)" stroke="#0A0A0A" stroke-width="12"/>
+        <rect x="176" y="128" width="48" height="64" fill="#FF8CC0" opacity=".5"/>
+        <g class="intro__bowg" transform="translate(200 132) scale(.46) translate(-260 -215)">
         <defs>
           <linearGradient id="iBow" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0" stop-color="#FF5CA6"/><stop offset=".5" stop-color="#FD207D"/><stop offset="1" stop-color="#CF0C60"/>
@@ -64,12 +75,10 @@
         <path d="M288 188 C320 158 362 150 382 166" fill="none" stroke="#FFFFFF" stroke-opacity=".34" stroke-width="9" stroke-linecap="round"/>
         <rect x="236" y="190" width="48" height="58" rx="14" fill="url(#iBow)" stroke="#0A0A0A" stroke-width="13"/>
         <path d="M244 200 L244 238" stroke="#FFFFFF" stroke-opacity=".3" stroke-width="7" stroke-linecap="round"/>
-      </svg>
-      <span class="intro__string" aria-hidden="true"></span>
-      <span class="intro__tag"><span class="intro__word">surprise_happines</span></span>
-    </div>
+      </g>
+      </g>
+    </svg>
   </div>
-  <div class="intro__hearts" id="intro-hearts" aria-hidden="true"></div>
   <button class="intro__skip" id="intro-skip" type="button"></button>
 </div>
 <main id="app"></main>

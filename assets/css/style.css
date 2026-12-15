@@ -1034,110 +1034,74 @@ html[lang="ar"] .sigcard__to,html[lang="ar"] .sigcard__from{font-family:'Aref Ru
 .pdp__stage{align-self:start;aspect-ratio:1/1}
 .pdp__stage img{height:100%}
 
-/* ============================================================
-   Opening sequence — the page arrives as a wrapped gift.
-   Two sheets of his dotted paper meet at a hot-pink ribbon; the
-   ribbon pulls itself free, the bow lifts off with the tag, and the
-   two sheets are pulled apart to show the shop. Plays by itself,
-   once per session. See assets/js/intro.js.
+/* ==========================================================================
+   Opening sequence — the gift box opens and the shop comes out of it.
+   His box sits closed on the ground; the lid and bow lift off, and the page
+   itself rises out of the box, growing until it fills the screen. The page is
+   the real page (not a picture of it): #app is scaled down and lifted so its
+   bottom sits inside the box, then grows to full size. Plays by itself, once
+   per session. See assets/js/intro.js.
    ============================================================ */
 .intro{display:none}
 html.intro-on .intro{display:block}
 html.intro-on,html.intro-on body{overflow:hidden}
-/* the overlay must not inherit the homepage section's dot rule */
 #intro::before{content:none}
-.intro{position:fixed;inset:0;z-index:200;overflow:hidden;
+
+/* the ground behind the box, under the page. It has to sit outside .intro so
+   the page card can rise above it while the box stays above the card. */
+.intro__veil{display:none;position:fixed;inset:0;z-index:900;background:var(--ground);
+  animation:veilOut .3s ease 1.96s both}
+html.intro-on .intro__veil{display:block}
+@keyframes veilOut{to{opacity:0}}
+
+/* the shop itself is the card that comes out of the box */
+html.intro-on #nlmodal{display:none!important}
+html.intro-on #app{position:relative;z-index:950;height:100vh;overflow:hidden;
+  transform-origin:50% 100%;will-change:transform;
+  box-shadow:0 30px 70px -34px rgba(16,14,16,.5);
+  animation:cardRise 1.42s cubic-bezier(.42,0,.2,1) .62s both}
+@keyframes cardRise{
+  0%{transform:translateY(calc(-1*var(--lift,0px))) scale(.05);opacity:0;
+     border-radius:12px;outline:3px solid #0A0A0A;outline-offset:0}
+  10%{opacity:1}
+  46%{transform:translateY(calc(-1*var(--lift,0px))) scale(var(--card-s,.4));opacity:1;
+     border-radius:8px;outline:3px solid #0A0A0A;outline-offset:0}
+  74%{transform:translateY(calc(-1*var(--lift,0px)*.12)) scale(.9);border-radius:2px;outline-color:rgba(10,10,10,0)}
+  88%{transform:translateY(0) scale(1.004);border-radius:0;outline-color:rgba(10,10,10,0)}
+  100%{transform:translateY(0) scale(1);border-radius:0;outline-color:rgba(10,10,10,0)}}
+
+/* the box: his own object — pale dotted body, hot pink lid, the bow on top */
+.intro{position:fixed;inset:0;z-index:1000;overflow:hidden;
   -webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
-.intro__wrap{position:absolute;inset:0}
-.intro__sheet{position:absolute;top:0;bottom:0;width:50%;overflow:hidden;
-  background-color:#FDA4C4;
-  background-image:
-    radial-gradient(circle at 50% 50%, #FD207D 5.2px, rgba(253,32,125,0) 5.9px),
-    linear-gradient(155deg, rgba(255,255,255,.18), rgba(0,0,0,.07));
-  background-size:26px 26px, 100% 100%;
-  will-change:transform;
-  transition:transform .8s cubic-bezier(.6,0,.3,1)}
-.intro__sheet--l{left:0;transform-origin:100% 50%}
-.intro__sheet--r{right:0;transform-origin:0% 50%}
-/* the paper bends into the ribbon: a soft crease either side of the seam */
-.intro__sheet::after{content:"";position:absolute;top:0;bottom:0;width:46px;pointer-events:none}
-.intro__sheet--l::after{right:0;background:linear-gradient(90deg,rgba(0,0,0,0),rgba(0,0,0,.13))}
-.intro__sheet--r::after{left:0;background:linear-gradient(270deg,rgba(0,0,0,0),rgba(0,0,0,.13))}
+.intro__box{position:absolute;z-index:2;left:50%;top:50%;width:clamp(238px,30vw,420px);
+  transform:translate(-50%,-50%)}
+.intro__boxsvg{display:block;width:100%;height:auto;overflow:visible}
+.intro__lid,.intro__body{transform-box:fill-box;transform-origin:50% 100%}
 
-/* the ribbon: one half carried by each sheet, so it splits down the seam */
-.intro__band{position:absolute;z-index:2;background:#FD207D}
-.intro__band--v{top:0;bottom:0;width:calc(var(--band)/2);
-  transition:transform .2s ease}
-.intro__sheet--l .intro__band--v{background-image:linear-gradient(90deg,#C60A5D,#FD207D 52%,#FF7AB4)}
-.intro__sheet--r .intro__band--v{background-image:linear-gradient(90deg,#FF7AB4,#FD207D 48%,#C60A5D)}
-.intro__sheet--l .intro__band--v{right:0;border-left:3px solid #0A0A0A}
-.intro__sheet--r .intro__band--v{left:0;border-right:3px solid #0A0A0A}
-.intro__band--h{left:0;right:0;top:50%;height:var(--band);transform:translateY(-50%);
-  background-image:linear-gradient(180deg,#FF63A9,#FD207D 42%,#D80B66);
-  border-top:3px solid #0A0A0A;border-bottom:3px solid #0A0A0A}
-:root{--band:clamp(46px,4.4vw,64px)}
+/* 1. the lid and the bow come off, and the box settles when they go */
+.intro.is-lift .intro__lid{animation:lidOff .66s cubic-bezier(.36,0,.6,.35) both}
+@keyframes lidOff{
+  0%{transform:none;opacity:1}
+  14%{transform:translateY(-13px) rotate(-1.6deg)}
+  30%{transform:translateY(-3px) rotate(1deg)}
+  100%{transform:translate(34px,-215px) rotate(15deg);opacity:0}}
+.intro.is-rise .intro__body{animation:bodySettle .46s cubic-bezier(.3,0,.4,1) both,
+  bodyOut .26s ease .70s both}
+@keyframes bodySettle{
+  0%{transform:scaleY(1)}
+  28%{transform:scaleY(.982)}
+  62%{transform:scaleY(1.008)}
+  100%{transform:scaleY(1)}}
+@keyframes bodyOut{
+  0%{opacity:1;transform:translateY(0) scale(1)}
+  100%{opacity:0;transform:translateY(26px) scale(.86)}}
 
-/* the bow sits on the cross, the tag hangs from it */
-.intro__bow{position:absolute;left:50%;top:50%;width:clamp(200px,26vw,380px);
-  transform:translate(-50%,-50%);will-change:transform,opacity}
-/* size follows the screen so the bow reads on a laptop too */
-.intro__bow-svg{display:block;width:100%;height:auto;overflow:visible}
-.intro__string{position:absolute;left:50%;top:calc(100% - 6px);width:2.5px;height:20px;
-  background:#0A0A0A;transform-origin:top center;transform:translateX(-50%) rotate(4deg)}
-.intro__tag{position:absolute;left:50%;top:calc(100% + 12px);
-  display:flex;align-items:center;justify-content:center;
-  width:clamp(205px,18vw,262px);height:clamp(44px,3.4vw,56px);
-  background:#FFFFFF;border:2.5px solid #0A0A0A;border-radius:3px;
-  transform-origin:50% -14px;transform:translateX(-50%) rotate(-3deg)}
-.intro__word{font-family:var(--serif);font-weight:700;letter-spacing:-.01em;
-  font-size:clamp(16px,1.45vw,25px);line-height:1;color:#0A0A0A;
-  transform:rotate(3deg)}
-
-/* 1. the ribbon tightens and lifts on its own */
-.intro.is-ready .intro__bow{animation:bowTug .7s cubic-bezier(.45,.05,.4,1) .06s both}
-.intro.is-ready .intro__tag{animation:tagSwing .7s cubic-bezier(.45,.05,.4,1) .06s both}
-@keyframes bowTug{
-  0%{transform:translate(-50%,-50%)}
-  26%{transform:translate(-50%,calc(-50% - 10px)) rotate(-1.1deg)}
-  52%{transform:translate(-50%,-50%) rotate(.9deg)}
-  74%{transform:translate(-50%,calc(-50% - 6px)) rotate(-.4deg)}
-  100%{transform:translate(-50%,-50%)}}
-@keyframes tagSwing{
-  0%{transform:translateX(-50%) rotate(-3deg)}
-  26%{transform:translateX(-50%) rotate(2.2deg)}
-  52%{transform:translateX(-50%) rotate(-4.4deg)}
-  74%{transform:translateX(-50%) rotate(1.4deg)}
-  100%{transform:translateX(-50%) rotate(-3deg)}}
-
-/* 2. it lets go: the bow and tag lift away, the band splits at the seam */
-.intro.is-pull .intro__bow{animation:bowFly .4s cubic-bezier(.42,0,.72,.35) both}
-.intro.is-pull .intro__tag{animation:tagFly .42s cubic-bezier(.42,0,.72,.35) both}
-@keyframes bowFly{
-  0%{transform:translate(-50%,-50%);opacity:1}
-  24%{transform:translate(-50%,calc(-50% - 34px)) rotate(2deg);opacity:1}
-  70%{opacity:.55}
-  100%{transform:translate(-50%,calc(-50% - 70vh)) rotate(12deg);opacity:0}}
-@keyframes tagFly{
-  0%{transform:translateX(-50%) rotate(-3deg);opacity:1}
-  24%{transform:translateX(-50%) rotate(-9deg) translateY(-26px);opacity:1}
-  70%{opacity:.5}
-  100%{transform:translateX(-50%) rotate(-15deg) translateY(-62vh);opacity:0}}
-.intro.is-pull .intro__sheet--l .intro__band--v{transform:translateX(-3px)}
-.intro.is-pull .intro__sheet--r .intro__band--v{transform:translateX(3px)}
-
-/* 3. the two sheets are pulled apart */
-.intro.is-open .intro__sheet--l{transform:translateX(-110%) rotate(-1.2deg) scale(1.035)}
-.intro.is-open .intro__sheet--r{transform:translateX(110%) rotate(1.2deg) scale(1.035)}
-
-/* hearts out of the seam as it opens */
-.intro__hearts{position:absolute;left:50%;top:50%;width:0;height:0;pointer-events:none;z-index:3}
-.intro__hearts i{position:absolute;left:0;top:0;width:16px;height:16px;opacity:0;
-  background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 22'%3E%3Cpath d='M12 21C12 21 1 14 1 7.4 1 3.6 4 1 7.2 1 9.3 1 11 2.2 12 3.9 13 2.2 14.7 1 16.8 1 20 1 23 3.6 23 7.4 23 14 12 21 12 21Z' fill='%23FD207D' stroke='%230A0A0A' stroke-width='2'/%3E%3C/svg%3E")}
-.intro.is-open .intro__hearts i{animation:heartUp var(--d,1.05s) cubic-bezier(.2,.7,.4,1) var(--dl,0s) forwards}
-@keyframes heartUp{
-  0%{opacity:0;transform:translate(0,0) scale(.35) rotate(0)}
-  16%{opacity:1}
-  100%{opacity:0;transform:translate(var(--tx,0),var(--ty,-170px)) scale(1) rotate(var(--tr,20deg))}}
+/* 2. the box is gone: nothing of the layer may frame the page */
+.intro.is-clear .intro__box{opacity:0;transition:opacity .26s ease}
+.intro.is-clear{pointer-events:none}
+.intro.is-skip .intro__box{opacity:0;transition:opacity .2s ease}
+.intro.is-skip .intro__skip{opacity:0;transition:opacity .2s ease}
+.intro.is-gone{display:none}
 
 /* one quiet way out */
 .intro__skip{position:absolute;left:50%;bottom:clamp(22px,5vh,44px);transform:translateX(-50%);
@@ -1148,17 +1112,6 @@ html.intro-on,html.intro-on body{overflow:hidden}
 .intro__skip.is-on{opacity:.55;pointer-events:auto}
 .intro__skip.is-on:hover{opacity:1}
 html[lang="ar"] .intro__skip{font-family:'Cairo',system-ui,sans-serif;font-size:12.5px;letter-spacing:0}
-.intro.is-clear .intro__sheet{visibility:hidden}
-.intro.is-clear{pointer-events:none}
-.intro.is-skip .intro__sheet{transition:opacity .26s ease;opacity:0}
-.intro.is-skip .intro__bow,.intro.is-skip .intro__skip{opacity:0;transition:opacity .2s ease}
-.intro.is-gone{display:none}
-@media(max-width:760px){
-  .intro__sheet{background-size:22px 22px, 100% 100%}
-  .intro__sheet{background-image:
-    radial-gradient(circle at 50% 50%, #FD207D 4.4px, rgba(253,32,125,0) 5px),
-    linear-gradient(155deg, rgba(255,255,255,.18), rgba(0,0,0,.07))}
-}
 @media(prefers-reduced-motion:reduce){
   .intro{display:none!important}
 }

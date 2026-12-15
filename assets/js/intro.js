@@ -1,10 +1,11 @@
-/* Opening sequence: the page arrives as a wrapped gift.
-   Two sheets of his dotted paper meet at a hot-pink ribbon. The ribbon pulls
-   itself free, the bow lifts away with the tag, and the two sheets are pulled
-   apart to show the shop. It plays by itself, once per session; a tap or Esc
-   opens the page straight away. The layer only exists when the head gate added
-   .intro-on, so no JS, no sessionStorage or prefers-reduced-motion means the
-   site opens directly with no layer. */
+/* Opening sequence: the gift box opens and the shop comes out of it.
+   The box sits closed on the ground. The lid and bow lift off, the box settles,
+   and the page itself rises out of the box, growing until it fills the screen.
+   The page is the real page: #app is scaled down and lifted so its bottom sits
+   inside the box, then grows to full size (see cardRise in style.css).
+   It plays by itself, once per session; a tap or Esc opens the page straight
+   away. The layer only exists when the head gate added .intro-on, so no JS, no
+   sessionStorage or prefers-reduced-motion means the site opens directly. */
 (function(){
   const el = document.getElementById('intro');
   const html = document.documentElement;
@@ -15,7 +16,7 @@
   const T = C.intro || {};
   const ar = html.lang === 'ar';
   const skip = document.getElementById('intro-skip');
-  const hearts = document.getElementById('intro-hearts');
+  const box = document.getElementById('intro-box');
 
   const skipLabel = T.skip || (ar ? 'تخطي' : 'Skip');
   skip.textContent = skipLabel;
@@ -23,6 +24,20 @@
 
   /* remember the visit straight away, so a reload never replays it */
   try{ sessionStorage.setItem('sh-intro','1'); }catch(e){}
+
+  /* where the box is on this screen decides how small the page starts and how
+     far up it has to sit: measure it, never hard-code it, so 390 and 1440 both
+     line up and the card's bottom is always inside the box body */
+  function measure(){
+    const r = box.getBoundingClientRect();
+    const vw = window.innerWidth, vh = window.innerHeight;
+    const s = Math.min(.44, (r.width * .95) / vw);
+    const bottom = r.top + r.height * .52;      /* inside the box body */
+    el.style.setProperty('--card-s', s.toFixed(4));
+    html.style.setProperty('--card-s', s.toFixed(4));
+    html.style.setProperty('--lift', Math.round(vh - bottom) + 'px');
+  }
+  measure();
 
   let done = false;
   const timers = [];
@@ -34,39 +49,25 @@
     timers.forEach(clearTimeout);
     el.classList.add('is-gone');
     html.classList.remove('intro-on');
+    /* drop the intro's hold on the page so nothing is left transformed */
+    const app = document.getElementById('app');
+    if(app){ app.style.animation = 'none'; app.style.height = ''; app.style.overflow = ''; app.style.transform = 'none'; app.style.outline = 'none'; }
   }
 
   function skipNow(){
     if(done) return;
     el.classList.add('is-skip');
-    setTimeout(finish, 240);
-  }
-
-  /* a handful of hearts out of the seam as it opens */
-  function spawnHearts(){
-    if(!hearts || hearts.childElementCount) return;
-    for(let i=0;i<10;i++){
-      const h = document.createElement('i');
-      const ang = (-90 + (Math.random()*120 - 60)) * Math.PI/180;
-      const dist = 90 + Math.random()*130;
-      h.style.setProperty('--tx', Math.round(Math.cos(ang)*dist)+'px');
-      h.style.setProperty('--ty', Math.round(Math.sin(ang)*dist)+'px');
-      h.style.setProperty('--tr', Math.round(Math.random()*80-40)+'deg');
-      h.style.setProperty('--dl', (Math.random()*0.22).toFixed(2)+'s');
-      h.style.setProperty('--d', (0.9+Math.random()*0.45).toFixed(2)+'s');
-      h.style.width = h.style.height = (9+Math.round(Math.random()*10))+'px';
-      hearts.appendChild(h);
-    }
+    setTimeout(finish, 220);
   }
 
   /* the clock starts with the script, not with the first paint: a slow first
      paint must not push the whole sequence back */
-  el.classList.add('is-ready');              /* 1. the ribbon tightens on its own */
-  at(620, ()=> el.classList.add('is-pull')); /* 2. it lets go, the bow lifts away */
-  at(900, ()=>{ el.classList.add('is-open'); spawnHearts(); });  /* 3. the sheets part */
-  at(1040, ()=> skip.classList.add('is-on'));
-  at(1720, ()=> el.classList.add('is-clear'));   /* sheets gone: page is usable */
-  at(2140, finish);
+  el.classList.add('is-ready');                 /* the box sits closed */
+  at(200, ()=> el.classList.add('is-lift'));    /* the lid and bow come off */
+  at(640, ()=> el.classList.add('is-rise'));    /* the page starts coming out */
+  at(900, ()=> skip.classList.add('is-on'));
+  at(1980, ()=> el.classList.add('is-clear'));  /* box gone: page is usable */
+  at(2320, finish);
 
   /* nobody is trapped: any tap, click or Esc opens the page at once */
   el.addEventListener('pointerdown', e=>{
