@@ -1093,7 +1093,7 @@ html.intro-on #app{position:relative;z-index:950;height:100vh;overflow:hidden}
    The cut is the wipe; the roll sits on the cut and travels with it. */
 .intro__cut{display:block;clip-path:inset(0 12% 0 0)}
 .intro.is-peel .intro__cut{animation:peelWipe .7s cubic-bezier(.45,.05,.55,.95) both}
-@keyframes peelWipe{0%{clip-path:inset(0 12% 0 0)}100%{clip-path:inset(0 87% 0 0)}}
+@keyframes peelWipe{0%{clip-path:inset(0 12% 0 0)}100%{clip-path:inset(0 84% 0 0)}}
 
 .intro__roll{position:absolute;top:26%;height:65%;width:5%;left:88%;
   transform:translateX(-50%);border-radius:50%/5%;
@@ -1105,8 +1105,8 @@ html.intro-on #app{position:relative;z-index:950;height:100vh;overflow:hidden}
   animation:rollTravel .7s cubic-bezier(.45,.05,.55,.95) both,
             rollGrow .7s cubic-bezier(.45,.05,.55,.95) both,
             rollLift .7s cubic-bezier(.45,.05,.55,.95) both}
-@keyframes rollLift{0%,84%{opacity:1;transform:translate(-50%,0) scale(1)}
-  100%{opacity:0;transform:translate(-50%,-10%) scale(.9)}}
+@keyframes rollLift{0%,93%{opacity:1;transform:translate(-50%,0) scale(1)}
+  100%{opacity:0;transform:translate(-50%,-14%) scale(.86)}}
 @keyframes rollTravel{0%{left:88%}100%{left:13%}}
 @keyframes rollGrow{0%{width:5%}100%{width:9.5%}}
 
