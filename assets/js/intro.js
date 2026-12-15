@@ -39,23 +39,30 @@
        than the box, so it has to start tall enough to show above the rim. */
     const s = Math.min(.44, Math.max((rb.width * .72) / vw, (rb.height * 1.15) / vh));
     /* and its bottom edge is seated just inside the mouth, hidden behind it */
-    /* the body's outline is drawn centred on its edge, so half of it hangs
-       below the bbox: seat the page that much lower so the box's bottom rim
-       never shows under it */
-    const bottom = rb.bottom + 7 * (r.width / 400);
+    /* just inside the mouth's bottom edge, so nothing of the page's bottom
+       edge ever peeks out under the box's front wall */
+    const bottom = rb.bottom - 3;
     el.style.setProperty('--card-s', s.toFixed(4));
     html.style.setProperty('--card-s', s.toFixed(4));
     html.style.setProperty('--lift', Math.round(vh - bottom) + 'px');
-    return rb.width;
+    return { w: rb.width, h: rb.height, lift: Math.round(vh - bottom), rim: 6 * (r.width / 400) };
   }
-  const mouthW = measure();
+  const mouth = measure();
 
-  /* the page is in front of the box's front wall only once it is wider than
-     the mouth: before that it is still coming out of the opening */
+  /* the page is in front of the box's front wall only once it is out: wider
+     than the mouth and risen clear of the rim. Before that it is still inside
+     the opening, and the box's front wall is in front of it. */
   const app = document.getElementById('app');
   function watchOut(){
     if(done || !app) return;
-    if(app.getBoundingClientRect().width >= mouthW - 1){ el.classList.add('is-out'); return; }
+    const r = app.getBoundingClientRect();
+    if(r.width >= mouth.w - 1 && r.height >= mouth.h + 8){
+      el.classList.add('is-out');
+      /* the page is in front now, so its bottom has to sit under the box's
+         bottom rim instead of just above it */
+      html.style.setProperty('--lift', (mouth.lift - mouth.rim - 4) + 'px');
+      return;
+    }
     requestAnimationFrame(watchOut);
   }
   requestAnimationFrame(watchOut);

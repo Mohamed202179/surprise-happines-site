@@ -1070,7 +1070,8 @@ html.intro-on #app{position:relative;z-index:950;height:100vh;overflow:hidden;
   46%{transform:translateY(calc(-1*var(--lift,0px))) scale(var(--card-s,.4));opacity:1;
      border-radius:8px;outline:3px solid #0A0A0A;outline-offset:0;
      box-shadow:0 30px 70px -34px rgba(16,14,16,.5)}
-  46%{outline-color:rgba(10,10,10,1);box-shadow:0 30px 70px -34px rgba(16,14,16,.5)}
+  36%{box-shadow:0 30px 70px -34px rgba(16,14,16,.5)}
+  40%{box-shadow:0 0 0 0 rgba(16,14,16,0)}
   50%{outline-color:rgba(10,10,10,0);box-shadow:0 0 0 0 rgba(16,14,16,0)}
   74%{transform:translateY(calc(-1*var(--lift,0px)*.12)) scale(.9);border-radius:2px;
      outline-color:rgba(10,10,10,0);box-shadow:0 0 0 0 rgba(16,14,16,0)}
@@ -1086,7 +1087,7 @@ html.intro-on .intro.is-out ~ #app{z-index:1010}
 /* the box: his own object — pale dotted body, hot pink lid, the bow on top */
 .intro{position:fixed;inset:0;z-index:1000;overflow:hidden;
   -webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
-.intro__box{position:absolute;z-index:2;left:50%;top:50%;width:clamp(238px,36vw,540px);
+.intro__box{position:absolute;z-index:2;left:50%;top:50%;width:clamp(300px,44vw,700px);
   transform:translate(-50%,-50%)}
 .intro__boxsvg{display:block;width:100%;height:auto;overflow:visible}
 .intro__lid,.intro__body{transform-box:fill-box;transform-origin:50% 100%}
