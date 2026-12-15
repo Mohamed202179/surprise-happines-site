@@ -47,8 +47,8 @@
   /* the clock starts with the script, not with the first paint: a slow first
      paint must not push the whole sequence back */
   el.classList.add('is-ready');                  /* paper on, sticker stuck flat */
-  at(240,  ()=> el.classList.add('is-peel'));    /* the corner lifts, the sticker comes up */
-  at(720,  ()=> el.classList.add('is-off'));     /* it peels away; the paper is whole */
+  at(240,  ()=> el.classList.add('is-peel'));    /* the right edge lifts and the sticker rolls off */
+  at(960, ()=> el.classList.add('is-off'));     /* the rolled sticker lifts away; paper is whole */
   at(1180, ()=> el.classList.add('is-part'));    /* the two sheets open away from each other */
   at(980,  ()=> skip.classList.add('is-on'));
   at(1830, ()=> el.classList.add('is-clear'));   /* page is usable */

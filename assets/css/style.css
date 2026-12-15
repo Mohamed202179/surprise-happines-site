@@ -1087,37 +1087,31 @@ html.intro-on #app{position:relative;z-index:950;height:100vh;overflow:hidden}
   will-change:transform,filter}
 .intro__boxsvg{display:block;width:100%;height:auto;overflow:visible}
 
-/* the lifted corner: the sticker's top-right corner folded back on itself,
-   its own white face with the shadow it throws on the paper below */
-/* the sticker's own corner comes away first: a dog-ear cut out of the lid with
-   the sticker's white back folded over, and the shadow it throws on the lid */
-.intro__cut{display:block;
-  clip-path:polygon(0 0,100% 0,100% 0,100% 0,100% 100%,0 100%);
-  transition:clip-path .34s cubic-bezier(.3,.7,.3,1)}
-.intro.is-peel .intro__cut{clip-path:polygon(0 0,80% 27.2%,87% 36.5%,100% 36.5%,100% 100%,0 100%)}
-.intro__curl{position:absolute;left:76.5%;top:25.6%;width:12%;height:13%;
-  background:linear-gradient(200deg,#EFAFC7 0%,#FDE3ED 38%,#FFFFFF 78%);
-  clip-path:polygon(29% 12%,87% 84%,6% 47%);
-  filter:drop-shadow(-2px 4px 5px rgba(120,45,80,.42));
-  transform-origin:29% 12%;transform:scale(.55);opacity:0;
-  transition:transform .3s cubic-bezier(.2,.7,.3,1),opacity .1s linear}
-.intro.is-peel .intro__curl{transform:scale(1);opacity:1}
+/* the sticker comes off from its side: the right edge lifts, the lifted strip
+   curls over on itself with the sticker's white back showing and a roll shadow
+   under it, and the roll travels across the sticker until all of it is off.
+   The cut is the wipe; the roll sits on the cut and travels with it. */
+.intro__cut{display:block;clip-path:inset(0 12% 0 0)}
+.intro.is-peel .intro__cut{animation:peelWipe .7s cubic-bezier(.45,.05,.55,.95) both}
+@keyframes peelWipe{0%{clip-path:inset(0 12% 0 0)}100%{clip-path:inset(0 87% 0 0)}}
 
-/* 3. the peel: the corner comes up, the whole sticker lifts off the paper */
-.intro.is-peel .intro__box{animation:stickerLift .54s cubic-bezier(.3,.6,.3,1) both}
-@keyframes stickerLift{
-  0%{transform:translate(-50%,-50%) rotate(0deg) scale(1);
-     filter:drop-shadow(0 3px 2px rgba(150,80,105,.22))}
-  100%{transform:translate(-50%,-50%) translate(-.5%,-.7%) rotate(-.9deg) scale(1.004);
-     filter:drop-shadow(-6px 12px 10px rgba(150,80,105,.30))}}
-.intro.is-off .intro__box{animation:stickerOff .5s cubic-bezier(.45,.03,.55,1) both}
-@keyframes stickerOff{
-  0%{transform:translate(-50%,-50%) translate(-.5%,-.7%) rotate(-.9deg) scale(1.004);
-     filter:drop-shadow(-6px 12px 10px rgba(150,80,105,.30))}
-  100%{transform:translate(-50%,-50%) translate(64vw,-78vh) rotate(-17deg) scale(1.05);
-     filter:drop-shadow(-28px 48px 28px rgba(150,80,105,.14))}}
+.intro__roll{position:absolute;top:26%;height:65%;width:5%;left:88%;
+  transform:translateX(-50%);border-radius:50%/5%;
+  background:linear-gradient(90deg,#D9A0B4 0%,#FBEAF1 16%,#FFFFFF 38%,#FFFDFE 58%,#F6D6E1 82%,#C88CA2 100%);
+  box-shadow:-7px 1px 9px -3px rgba(120,55,80,.3),5px 2px 10px -4px rgba(120,55,80,.16),
+    inset 0 5px 7px -6px rgba(120,55,80,.45),inset 0 -5px 7px -6px rgba(120,55,80,.45);
+  opacity:0;transition:opacity .1s linear;pointer-events:none}
+.intro.is-peel .intro__roll{opacity:1;
+  animation:rollTravel .7s cubic-bezier(.45,.05,.55,.95) both,
+            rollGrow .7s cubic-bezier(.45,.05,.55,.95) both,
+            rollLift .7s cubic-bezier(.45,.05,.55,.95) both}
+@keyframes rollLift{0%,84%{opacity:1;transform:translate(-50%,0) scale(1)}
+  100%{opacity:0;transform:translate(-50%,-10%) scale(.9)}}
+@keyframes rollTravel{0%{left:88%}100%{left:13%}}
+@keyframes rollGrow{0%{width:5%}100%{width:9.5%}}
 
 /* 4. gone: nothing of the layer may frame the page */
+
 .intro.is-clear{pointer-events:none}
 .intro.is-skip .intro__box,.intro.is-skip .intro__sheets{opacity:0;transition:opacity .2s ease}
 .intro.is-skip .intro__skip{opacity:0;transition:opacity .2s ease}
