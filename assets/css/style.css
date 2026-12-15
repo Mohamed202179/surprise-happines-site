@@ -1086,7 +1086,7 @@ html.intro-on .intro.is-out ~ #app{z-index:1010}
 /* the box: his own object — pale dotted body, hot pink lid, the bow on top */
 .intro{position:fixed;inset:0;z-index:1000;overflow:hidden;
   -webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
-.intro__box{position:absolute;z-index:2;left:50%;top:50%;width:clamp(238px,30vw,420px);
+.intro__box{position:absolute;z-index:2;left:50%;top:50%;width:clamp(238px,36vw,540px);
   transform:translate(-50%,-50%)}
 .intro__boxsvg{display:block;width:100%;height:auto;overflow:visible}
 .intro__lid,.intro__body{transform-box:fill-box;transform-origin:50% 100%}

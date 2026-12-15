@@ -39,7 +39,10 @@
        than the box, so it has to start tall enough to show above the rim. */
     const s = Math.min(.44, Math.max((rb.width * .72) / vw, (rb.height * 1.15) / vh));
     /* and its bottom edge is seated just inside the mouth, hidden behind it */
-    const bottom = rb.bottom;
+    /* the body's outline is drawn centred on its edge, so half of it hangs
+       below the bbox: seat the page that much lower so the box's bottom rim
+       never shows under it */
+    const bottom = rb.bottom + 7 * (r.width / 400);
     el.style.setProperty('--card-s', s.toFixed(4));
     html.style.setProperty('--card-s', s.toFixed(4));
     html.style.setProperty('--lift', Math.round(vh - bottom) + 'px');
