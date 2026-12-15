@@ -1428,3 +1428,16 @@ html[lang="ar"] .mm-lbl{font-family:'Cairo',system-ui,sans-serif;font-weight:700
   color:var(--pink-d);border:0;border-top:1px solid var(--line2);border-radius:0;background:none;text-decoration:none}
 html[lang="ar"] .flt-opt{font-family:'Cairo',system-ui,sans-serif;font-weight:600}
 html[lang="ar"] .flt-opt.is-on{font-weight:800}
+
+/* desktop: the header owns the top band, the video panel sits below it */
+@media(min-width:761px){
+  body[data-page="home"] .site-header{background:var(--paper);border-bottom:1px solid var(--line2)}
+  body[data-page="home"] .hero__clip{top:var(--hh);bottom:0;height:auto;width:min(calc((100svh - var(--hh))*.547),560px)}
+  body[data-page="home"] .hero__fill{top:var(--hh)}
+  body[data-page="home"] .hero__slide::after{background:
+    linear-gradient(180deg,rgba(24,6,16,.52) 0%,rgba(24,6,16,.26) 26%,rgba(24,6,16,.24) 52%,rgba(24,6,16,.5) 76%,var(--ground) 100%),
+    linear-gradient(180deg,rgba(253,32,125,.22) 0%,rgba(253,32,125,.06) 40%,rgba(43,15,28,.14) 72%,rgba(43,15,28,.22) 100%)}
+  body[data-page="home"] .hero--video .hero__copy{max-width:min(calc((100svh - var(--hh))*.547),560px)}
+  body[data-page="home"] .hero--video .hero__sub{max-width:calc(min((100svh - var(--hh))*.547,560px) - 40px)}
+}
+@media(min-width:761px){body[data-page="home"] .hero--video .hero__slide{background:var(--paper)}}
