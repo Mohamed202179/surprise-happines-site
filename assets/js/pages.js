@@ -117,8 +117,9 @@ function home(){
 
   const hero = `<section class="hero hero--video">
     <div class="hero__slide is-on">
-      <div class="hero__fill" aria-hidden="true"><video class="hero__fillv" muted loop playsinline preload="none" tabindex="-1" poster="${img('hero-shop-poster')}"></video></div>
+      <div class="hero__fill" aria-hidden="true"><video class="hero__fillv" src="assets/video/hero-shop.mp4" muted loop playsinline preload="none" tabindex="-1" poster="${img('hero-shop-poster')}"></video></div>
       <video class="hero__clip" src="assets/video/hero-shop.mp4" poster="${img('hero-shop-poster')}" muted loop playsinline autoplay preload="metadata" aria-hidden="true" tabindex="-1"></video>
+      <button class="hero__play" type="button" hidden><i aria-hidden="true"></i><span>${esc((C.home.hero.play)||'شغّل الفيديو')}</span></button>
     </div>
     <div class="hero__content"><div class="hero__copy">
       <span class="hero__eyebrow">${esc(H.hero.eyebrow)}</span>
@@ -462,25 +463,33 @@ function search(){
 }
 
 
-/* the shop clip in the hero: muted autoplay, poster still under reduced motion */
+/* the shop clip in the hero: muted autoplay, poster still under reduced motion,
+   and a tap-to-play fallback for browsers that refuse autoplay */
 function heroVideo(){
   const v=document.querySelector('.hero__clip'); if(!v) return;
-  v.muted=true;
-  const pr=v.play(); if(pr&&pr.catch) pr.catch(()=>{});
-  if(window.matchMedia&&window.matchMedia('(min-width:761px)').matches){
-    const f=document.querySelector('.hero__fillv');
-    if(f){ f.src=v.getAttribute('src'); f.muted=true; const q=f.play(); if(q&&q.catch) q.catch(()=>{}); }
-  }
+  const btn=document.querySelector('.hero__play');
+  const fill=document.querySelector('.hero__fillv');
+  const show=()=>{ if(btn) btn.hidden=false; };
+  const hide=()=>{ if(btn) btn.hidden=true; };
+  const start=(el)=>{ if(!el) return;
+    el.muted=true; el.defaultMuted=true; el.setAttribute('muted',''); el.playsInline=true;
+    try{ const pr=el.play(); if(pr&&pr.catch) pr.catch(()=>{}); }catch(e){}
+  };
+  const attempt=()=>{
+    v.muted=true; v.defaultMuted=true; v.setAttribute('muted','');
+    let pr;
+    try{ pr=v.play(); }catch(e){ show(); return; }
+    if(pr&&pr.then){ pr.then(()=>{ hide(); start(fill); }).catch(()=>{ show(); }); }
+    else { hide(); start(fill); }
+  };
+  attempt();
+  if(btn) btn.addEventListener('click',e=>{ e.preventDefault(); e.stopPropagation(); attempt(); });
+  /* the first gesture anywhere unlocks playback (iOS Low Power Mode) */
+  ['pointerdown','touchstart','click','keydown'].forEach(ev=>
+    document.addEventListener(ev,()=>{ if(v.paused) attempt(); },{passive:true}));
+  /* keep trying quietly while the page is visible */
+  document.addEventListener('visibilitychange',()=>{ if(!document.hidden&&v.paused) attempt(); });
 }
-
-/* dropdowns close on an outside tap or Esc */
-document.addEventListener('click',e=>{
-  if(e.target.closest && e.target.closest('.flt-wrap')) return;
-  if(window.__fltClose) window.__fltClose();
-});
-document.addEventListener('keydown',e=>{
-  if(e.key==='Escape' && window.__fltClose) window.__fltClose();
-});
 
 /* ---------- boot ---------- */
 document.addEventListener('DOMContentLoaded',()=>{
