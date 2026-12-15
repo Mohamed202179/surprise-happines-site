@@ -1309,7 +1309,7 @@ html[lang="ar"] .giftbox__code span{font-family:'Cairo',system-ui,sans-serif;let
 }
 /* rtl: the tracked-out mono label breaks Arabic letter joining and clips */
 [dir="rtl"] .mmenu__panel h4,[dir="rtl"] .mmenu__top span{letter-spacing:0;font-family:var(--sans);font-size:11.5px}
-[dir="rtl"] .mmenu__panel h4,[dir="rtl"] .mmenu__top span{letter-spacing:0!important;font-family:var(--sans)!important;font-size:11.5px!important;text-transform:none!important}
+[dir="rtl"] .mmenu__panel h4,[dir="rtl"] .mmenu__top span{letter-spacing:0!important;font-family:'Cairo',system-ui,sans-serif!important;font-size:11.5px!important;text-transform:none!important}
 /* one section column: keep the mega compact instead of stretching four empty columns */
 .mega__in{grid-template-columns:minmax(0,300px) 290px!important;justify-content:center!important;gap:56px!important}
 @media(max-width:900px){.mega__in{grid-template-columns:minmax(0,1fr) 240px!important;gap:28px!important}}
@@ -1362,3 +1362,39 @@ html[lang="ar"] .giftbox__code span{font-family:'Cairo',system-ui,sans-serif;let
 .flt-chips{display:flex;flex-wrap:wrap;gap:7px}
 .flt-chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 12px;font:500 12.5px/1 var(--sans);color:var(--ink2)}
 .flt-chip.is-on{background:var(--pink);border-color:var(--pink);color:#fff;font-weight:700}
+
+/* ---- hero: the shop clip ---- */
+.hero--video .hero__slide{background:#2B0F1C}
+.hero__clip{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
+.hero__fill{position:absolute;inset:0;overflow:hidden;display:none}
+.hero__fillv{width:100%;height:100%;object-fit:cover;filter:blur(52px) saturate(1.15) brightness(.55);transform:scale(1.25)}
+.hero--video .hero__slide::after{background:
+  linear-gradient(180deg,rgba(24,6,16,.78) 0%,rgba(24,6,16,.46) 20%,rgba(24,6,16,.34) 46%,rgba(24,6,16,.58) 74%,var(--ground) 100%),
+  linear-gradient(180deg,rgba(253,32,125,.26) 0%,rgba(253,32,125,.08) 38%,rgba(43,15,28,.12) 70%,rgba(43,15,28,.2) 100%)}
+.hero--video .hero__fill::after{content:"";position:absolute;inset:0;background:rgba(43,15,28,.35)}
+@media(min-width:761px){
+  .hero__fill{display:block}
+  .hero__clip{left:50%;right:auto;transform:translateX(-50%);width:min(calc(100svh*.547),560px);box-shadow:0 0 0 1px rgba(43,15,28,.18)}
+  .hero--video .hero__copy{max-width:min(calc(100svh*.547),540px);margin-left:auto;margin-right:auto;text-align:center}
+  .hero--video .hero__eyebrow,.hero--video .hero__sub{text-align:center}
+  .hero--video .hero__cta,.hero--video .hero__chips{justify-content:center}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero__clip,.hero__fill{display:none}
+  .hero--video .hero__slide{background:#2B0F1C url('../img/hero-shop-poster.jpg') center/cover no-repeat}
+}
+
+/* Arabic type is locked to Cairo: no Latin-only family may carry Arabic text */
+html[lang="ar"] .card__name{font-family:'Cairo',system-ui,sans-serif;letter-spacing:0}
+html[lang="ar"] .pdp__price{font-family:'Cairo',sans-serif;font-weight:800;letter-spacing:0}
+
+/* Arabic type locked to Cairo across every component; the wordmark and the
+   handwritten signature card keep their own faces. */
+html[lang="ar"] body,html[lang="ar"] body *{font-family:'Cairo',system-ui,sans-serif;letter-spacing:0}
+html[lang="ar"] .h-brand__word{font-family:var(--mono);letter-spacing:-.015em}
+html[lang="ar"] .sigcard__msg,html[lang="ar"] .sigcard__to,html[lang="ar"] .sigcard__from{font-family:'Aref Ruqaa','Cairo',serif;letter-spacing:0}
+
+.mm-lbl{font:700 10px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--pink-d)}
+.mm-lbl--pad{display:block;padding:14px 16px 6px}
+.mm-lbl--h4{display:block;margin-bottom:6px}
+html[lang="ar"] .mm-lbl{font-family:'Cairo',system-ui,sans-serif;font-weight:700;letter-spacing:0;text-transform:none;font-size:11px}

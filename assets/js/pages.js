@@ -7,10 +7,10 @@ const q = new URLSearchParams(location.search);
 function mobileMenu(){
   const rows = C.nav.map((n,i)=>`<button class="mmenu__row" data-i="${i}">${esc(n.label)}${ICON.chev}</button>`).join('');
   const d=document.createElement('div'); d.className='mmenu'; d.id='mmenu';
-  d.innerHTML=`<div class="mmenu__top"><span style="font:700 10px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--pink-d)">${esc(C.header.menu)}</span>
+  d.innerHTML=`<div class="mmenu__top"><span class="mm-lbl">${esc(C.header.menu)}</span>
     <button class="js-mclose" aria-label="${esc(C.a11y.closeMenu)}">${ICON.close.replace('<svg','<svg style="width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.3"')}</button></div>
     <div class="mmenu__body">${rows}
-      <div class="mmenu__cats"><span style="font:700 9.5px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--pink-d);display:block;padding:14px 16px 6px">${esc(C.collection.filterType)}</span>${['gifts','bags','accessories','perfumes','flowers','mugs','boxes'].map(k=>`<a href="collection.html?c=${k}" style="display:block;padding:11px 16px;font-size:14.5px;color:var(--ink)">${esc(C.collection.titles[k])}</a>`).join('')}</div>
+      <div class="mmenu__cats"><span class="mm-lbl mm-lbl--pad">${esc(C.collection.filterType)}</span>${['gifts','bags','accessories','perfumes','flowers','mugs','boxes'].map(k=>`<a href="collection.html?c=${k}" style="display:block;padding:11px 16px;font-size:14.5px;color:var(--ink)">${esc(C.collection.titles[k])}</a>`).join('')}</div>
       <div class="mmenu__group">
         <a href="#">${ICON.heart}${esc(C.header.wishlist)}</a>
         <a href="#">${ICON.user}${esc(C.header.account)}</a>
@@ -25,7 +25,7 @@ function mobileMenu(){
     if(!n.mega){ location.href=n.href; return; }
     panel.innerHTML=`<div class="mmenu__top"><button class="js-back" aria-label="${esc(C.a11y.back)}">${ICON.arrowL.replace('<svg','<svg style="width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.3"')}</button><h4>${esc(n.label)}</h4><span style="width:18px"></span></div>
       <div class="mmenu__back"><a href="${n.href}">${esc(C.a11y.discoverAll||'Discover all')}</a></div>
-      <div style="padding:6px 0">${n.mega.columns.map(c=>`<div style="padding:14px 16px 4px"><h4 style="font:700 9.5px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--pink-d);margin-bottom:6px">${esc(c.title)}</h4>${c.links.map(l=>`<a href="${l.href}" style="display:block;padding:9px 0;font-size:14px;color:var(--ink2)">${esc(l.label)}</a>`).join('')}</div>`).join('')}</div>
+      <div style="padding:6px 0">${n.mega.columns.map(c=>`<div style="padding:14px 16px 4px"><h4 class="mm-lbl mm-lbl--h4">${esc(c.title)}</h4>${c.links.map(l=>`<a href="${l.href}" style="display:block;padding:9px 0;font-size:14px;color:var(--ink2)">${esc(l.label)}</a>`).join('')}</div>`).join('')}</div>
       <div class="mmenu__promo"><a href="${n.mega.promo.href}"><img src="${img(n.mega.promo.img)}" alt=""><h5>${esc(n.mega.promo.title)}</h5><p style="font-size:12.5px;color:var(--muted)">${esc(n.mega.promo.text)}</p></a></div>`;
     panel.classList.add('is-on');
     $('.js-back',panel).onclick=()=>panel.classList.remove('is-on');
@@ -115,10 +115,11 @@ function home(){
   const H = C.home;
   const wa = `https://wa.me/${C.contact.whatsapp}?text=${encodeURIComponent(C.contact.waText)}`;
 
-  const hero = `<section class="hero">
-    <div class="hero__slide is-on"><picture>
-      <source media="(max-width:760px)" srcset="${img('hero-1-m')}">
-      <img src="${img('hero-1')}" alt=""></picture></div>
+  const hero = `<section class="hero hero--video">
+    <div class="hero__slide is-on">
+      <div class="hero__fill" aria-hidden="true"><video class="hero__fillv" muted loop playsinline preload="none" tabindex="-1" poster="${img('hero-shop-poster')}"></video></div>
+      <video class="hero__clip" src="assets/video/hero-shop.mp4" poster="${img('hero-shop-poster')}" muted loop playsinline autoplay preload="metadata" aria-hidden="true" tabindex="-1"></video>
+    </div>
     <div class="hero__content"><div class="hero__copy">
       <span class="hero__eyebrow">${esc(H.hero.eyebrow)}</span>
       <h1 class="hero__title">${esc(H.hero.title)}</h1>
@@ -465,11 +466,24 @@ function search(){
   wireCards();
 }
 
+
+/* the shop clip in the hero: muted autoplay, poster still under reduced motion */
+function heroVideo(){
+  const v=document.querySelector('.hero__clip'); if(!v) return;
+  v.muted=true;
+  const pr=v.play(); if(pr&&pr.catch) pr.catch(()=>{});
+  if(window.matchMedia&&window.matchMedia('(min-width:761px)').matches){
+    const f=document.querySelector('.hero__fillv');
+    if(f){ f.src=v.getAttribute('src'); f.muted=true; const q=f.play(); if(q&&q.catch) q.catch(()=>{}); }
+  }
+}
+
 /* ---------- boot ---------- */
 document.addEventListener('DOMContentLoaded',()=>{
   window.SH.renderHeader(); window.SH.renderFooter(); window.SH.renderDrawer();
   mobileMenu(); newsletter(); scrollHeader();
   const page=document.body.dataset.page;
   ({home,collection,product,search}[page]||(()=>{}))();
+  heroVideo();
 });
 })();
