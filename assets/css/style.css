@@ -1448,3 +1448,11 @@ html[lang="ar"] .flt-opt.is-on{font-weight:800}
   border:1.5px solid var(--ink);box-shadow:3px 3px 0 var(--ink)}
 .hero__play[hidden]{display:none}
 .hero__play i{width:0;height:0;margin-left:3px;border-left:12px solid var(--pink);border-top:7px solid transparent;border-bottom:7px solid transparent}
+
+/* rail arrows: never push the page wider than the viewport */
+@media(max-width:1400px){
+  .rail__nav--prev{left:2px}
+  .rail__nav--next{right:2px}
+  [dir="rtl"] .rail__nav--prev{left:auto;right:2px}
+  [dir="rtl"] .rail__nav--next{right:auto;left:2px}
+}
