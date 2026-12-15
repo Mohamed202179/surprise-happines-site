@@ -1,6 +1,10 @@
 /* Product data. Names and descriptions live in copy.js under products/productDetail.
    occ = the occasions this piece is actually bought for; the collection page filters on it. */
-window.SH_PRODUCTS = [
+/* Catalog is intentionally empty while the shop is being set up.
+   The original records are kept below so they can be restored by swapping
+   the two assignments back. */
+window.SH_PRODUCTS = [];
+window.SH_PRODUCTS_ARCHIVE = [
   { id: "petal-candle",  img: "p-candle",  price: 1450, colours: ["Blush","Ivory"], cats: ["gifts"], occ: ["birthday","thanks","home"], badge: "bestseller", tone: "blush" },
   { id: "rose-pendant",  img: "p-pendant", price: 2900, colours: ["Gold","Rose"],  cats: ["accessories"], occ: ["birthday","wedding"], tone: "gold" },
   { id: "heart-dish",    img: "p-dish",    price: 950,  colours: ["Blush","Ivory"], cats: ["gifts"], occ: ["thanks","wedding","home"], badge: "bestseller", tone: "blush" },

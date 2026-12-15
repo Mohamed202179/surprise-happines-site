@@ -1456,3 +1456,8 @@ html[lang="ar"] .flt-opt.is-on{font-weight:800}
   [dir="rtl"] .rail__nav--prev{left:auto;right:2px}
   [dir="rtl"] .rail__nav--next{right:auto;left:2px}
 }
+
+/* empty catalog: a quiet line where a row of products would be */
+.rail__empty{padding:6px 0 30px}
+.rail__empty .eyebrow{display:block;margin-bottom:6px}
+.rail__empty p{margin:0;color:var(--ink2);font-size:14px;max-width:520px}

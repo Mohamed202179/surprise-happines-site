@@ -159,11 +159,16 @@ function home(){
     </div>
   </section>`;
 
-  const rail = (title,link,ids)=>`<section class="rail">
+  const rail = (title,link,ids)=>{
+    const list = ids.map(id=>byId(id)).filter(Boolean);
+    return `<section class="rail">
     <div class="rail__head"><h2>${esc(title)}</h2><a class="link-u" href="collection.html?c=gifts">${esc(link)}</a></div>
-    <div class="rail__track">${ids.map(id=>card(byId(id))).join('')}</div>
+    ${list.length ? `<div class="rail__track">${list.map(p=>card(p)).join('')}</div>
     <button class="rail__nav rail__nav--prev" aria-label="${esc(C.a11y.previous)}">${ICON.arrowL}</button>
-    <button class="rail__nav rail__nav--next" aria-label="${esc(C.a11y.next)}">${ICON.arrowR}</button></section>`;
+    <button class="rail__nav rail__nav--next" aria-label="${esc(C.a11y.next)}">${ICON.arrowR}</button>`
+    : `<div class="rail__empty"><span class="eyebrow">${esc(C.collection.emptyCatTitle||'')}</span><p>${esc(C.collection.emptyCatBody||'')}</p></div>`}
+    </section>`;
+  };
 
   const sig = `<section class="sig" id="card">
     <div class="sig__in">
@@ -206,9 +211,10 @@ function home(){
     + rail(H.railTwo.title, H.railTwo.link, window.SH_RAILS.two)
     + local;
 
-  $$('.rail').forEach(r=>{ const t=$('.rail__track',r); const step=()=>t.clientWidth/2;
-    $('.rail__nav--next',r).onclick=()=>t.scrollBy({left:(document.dir==='rtl'?-step():step()),behavior:'smooth'});
-    $('.rail__nav--prev',r).onclick=()=>t.scrollBy({left:(document.dir==='rtl'?step():-step()),behavior:'smooth'}); });
+  $$('.rail').forEach(r=>{ const t=$('.rail__track',r), nx=$('.rail__nav--next',r), pv=$('.rail__nav--prev',r);
+    if(!t||!nx||!pv) return; const step=()=>t.clientWidth/2;
+    nx.onclick=()=>t.scrollBy({left:(document.dir==='rtl'?-step():step()),behavior:'smooth'});
+    pv.onclick=()=>t.scrollBy({left:(document.dir==='rtl'?step():-step()),behavior:'smooth'}); });
   wireCards();
 }
 
@@ -261,10 +267,16 @@ function collection(){
     const typeChips = chip(Cc.allTypes, !TYPES.includes(typeSel),'cat','all') + TYPES.map(k=>chip(Cc.titles[k], typeSel===k,'cat',k)).join('');
     const bannerImg = state.occ ? occBanner(state.occ) : catBanner(state.cat);
 
-    const catEmpty = state.cat && state.cat!=='all' && !state.occ && !state.price
+    const catalogEmpty = !window.SH_PRODUCTS.length;
+    const catEmpty = !catalogEmpty && state.cat && state.cat!=='all' && !state.occ && !state.price
       && !window.SH_PRODUCTS.some(p=>(p.cats||[]).includes(state.cat));
     const results = items.length
       ? `<section class="grid-products" id="grid">${items.map(p=>card(p)).join('')}</section>`
+      : catalogEmpty
+      ? `<section class="plp-empty"><div class="plp-empty__in">
+           <span class="eyebrow">${esc(Cc.breadcrumb[1]||'')}</span>
+           <h2>${esc(Cc.emptyCatTitle||Cc.emptyTitle)}</h2><p>${esc(Cc.emptyCatBody||Cc.emptyBody)}</p>
+           <a class="btn btn--dark" href="https://wa.me/${esc(C.contact.whatsapp)}" target="_blank" rel="noopener">${esc(C.contact.whatsappLabel)}</a></div></section>`
       : catEmpty
       ? `<section class="plp-empty"><div class="plp-empty__in">
            <span class="eyebrow">${esc(Cc.titles[state.cat]||'')}</span>
@@ -318,8 +330,21 @@ function collection(){
 
 /* ---------- product ---------- */
 function product(){
-  const id=q.get('p')||'petal-candle';
-  const p=byId(id)||P[0], c=C.products[p.id], d=C.productDetail[p.id]||{};
+  const id=q.get('p')||'';
+  const p=byId(id);
+  if(!p){
+    const Cc2=C.collection;
+    $('#app').innerHTML=`<section class="plp-banner"><img src="${img('cat-gifts')}" alt="">
+      <div class="plp-banner__in"><div class="crumbs"><a href="index.html">${esc(C.a11y.home)}</a><span>/</span><span>${esc(Cc2.title)}</span></div>
+      <h1>${esc(Cc2.emptyCatTitle||Cc2.emptyTitle)}</h1></div></section>
+      <section class="plp-empty"><div class="plp-empty__in">
+        <span class="eyebrow">${esc(Cc2.breadcrumb[1]||'')}</span>
+        <h2>${esc(Cc2.emptyCatTitle||Cc2.emptyTitle)}</h2><p>${esc(Cc2.emptyCatBody||Cc2.emptyBody)}</p>
+        <a class="btn btn--dark" href="collection.html">${esc(Cc2.allTypes)}</a></div></section>`;
+    document.title=`${Cc2.title} — ${C.brand.wordmark}`;
+    return;
+  }
+  const c=C.products[p.id], d=C.productDetail[p.id]||{};
   const others=P.filter(x=>x.id!==p.id).slice(0,6);
   const catLabel=C.collection.titles[p.cats[0]]||C.collection.titles.gifts;
   const P2=C.product;
