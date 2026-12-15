@@ -1,0 +1,18 @@
+@font-face{font-family:'Amiri SW';src:url('../fonts/amiri-ar-400.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Amiri SW';src:url('../fonts/amiri-ar-700.woff2') format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'Alexandria SW';src:url('../fonts/alexandria-ar.woff2') format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:'Noto Arabic SW';src:url('../fonts/noto-ar.woff2') format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:'Lalezar SW';src:url('../fonts/lalezar-ar.woff2') format('woff2');font-weight:400;font-display:swap}
+
+html[data-font="cairo"] body,html[data-font="cairo"] body *{font-family:'Cairo',system-ui,sans-serif !important}
+html[data-font="amiri"] body,html[data-font="amiri"] body *{font-family:'Amiri SW',system-ui,sans-serif !important}
+html[data-font="alexandria"] body,html[data-font="alexandria"] body *{font-family:'Alexandria SW',system-ui,sans-serif !important}
+html[data-font="noto"] body,html[data-font="noto"] body *{font-family:'Noto Arabic SW',system-ui,sans-serif !important}
+html[data-font="lalezar"] body,html[data-font="lalezar"] body *{font-family:'Lalezar SW',system-ui,sans-serif !important}
+
+.fs-bar{position:fixed;z-index:9999;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:6px;padding:7px 8px;border-radius:999px;background:rgba(24,6,16,.94);box-shadow:0 10px 30px rgba(0,0,0,.35);backdrop-filter:blur(8px);overflow-x:auto;-webkit-overflow-scrolling:touch}
+.fs-bar__lbl{flex:0 0 auto;color:#FDA4C4;font-size:10.5px;letter-spacing:.06em;padding:0 4px 0 2px;opacity:.85}
+.fs-chip{flex:0 0 auto;border:1px solid rgba(253,164,196,.35);background:transparent;color:#fff;border-radius:999px;padding:7px 11px;font-size:12.5px;line-height:1;white-space:nowrap}
+.fs-chip[aria-pressed="true"]{background:#FD207D;border-color:#FD207D;color:#fff}
+@media(min-width:760px){.fs-bar{left:50%;right:auto;transform:translateX(-50%);bottom:16px;padding:8px 12px}}
+html[data-font] body{padding-bottom:76px}
