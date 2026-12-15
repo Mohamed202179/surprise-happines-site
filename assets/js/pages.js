@@ -240,6 +240,13 @@ function collection(){
     return 'collection.html?'+ps.toString();
   };
   const chip = (label,on,kind,key)=>`<button class="plp-chip${on?' is-on':''}" data-k="${kind}" data-v="${esc(key)}">${esc(label)}</button>`;
+  const CHK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
+  const fltGroup = (g,label,value,has,opts,key) => `<div class="flt-wrap" data-g="${g}">
+        <button class="flt-btn${has?' has':''}${openGroup===g?' is-open':''}" data-g="${g}" aria-expanded="${openGroup===g?'true':'false'}" aria-haspopup="listbox"><em>${esc(label)}</em><span>${esc(value)}</span><i class="flt-cv" aria-hidden="true"></i></button>
+        <div class="flt-menu${openGroup===g?' is-open':''}" role="listbox">${opts.map(([v,t])=>{
+          const on = (g==='type') ? (v==='all' ? !TYPES.includes(state.cat) : state.cat===v)
+                   : (g==='occ' ? state.occ===v : state.price===v);
+          return `<button class="flt-opt${on?' is-on':''}" role="option" aria-selected="${on?'true':'false'}" data-k="${key}" data-v="${esc(v)}"><span>${esc(t)}</span>${CHK}</button>`}).join('')}<button class="flt-reset" data-r="${g}">${esc(Cc.clearOne||'مسح')}</button></div></div>`;
 
   function render(){
     let items = window.SH.filterProducts(state);
@@ -275,25 +282,11 @@ function collection(){
       </div></section>
     ${catEmpty ? '' : `<section class="plp-filters flt-C">
       <div class="flt-btns">
-        <button class="flt-btn${state.occ?' has':''}${openGroup==='occ'?' is-open':''}" data-g="occ"><em>${esc(Cc.filterOccasion)}</em><span>${esc(state.occ?Cc.occHeading[state.occ]:Cc.allOccasions)}</span></button>
-        <button class="flt-btn${state.price?' has':''}${openGroup==='price'?' is-open':''}" data-g="price"><em>${esc(Cc.filterPrice)}</em><span>${esc(state.price?Cc.priceHeading[state.price]:Cc.allPrices)}</span></button>
-        <button class="flt-btn${TYPES.includes(state.cat)?' has':''}${openGroup==='type'?' is-open':''}" data-g="type"><em>${esc(Cc.filterType)}</em><span>${esc(Cc.titles[state.cat]||Cc.allTypes)}</span></button>
+        ${fltGroup('occ', Cc.filterOccasion, state.occ?Cc.occHeading[state.occ]:Cc.allOccasions, !!state.occ, [['',Cc.allOccasions],...window.SH.OCCASIONS.map(k=>[k,Cc.occHeading[k]])], 'occ')}
+        ${fltGroup('price', Cc.filterPrice, state.price?Cc.priceHeading[state.price]:Cc.allPrices, !!state.price, [['',Cc.allPrices],...window.SH.PRICE_BANDS.map(k=>[k,Cc.priceHeading[k]])], 'price')}
+        ${fltGroup('type', Cc.filterType, Cc.titles[state.cat]||Cc.allTypes, TYPES.includes(state.cat), [['all',Cc.allTypes],...TYPES.map(k=>[k,Cc.titles[k]])], 'cat')}
       </div>
-    </section>
-    <div class="flt-panels">
-      <div class="flt-panel${openGroup==='occ'?' is-open':''}" data-p="occ"><div class="flt-panel__in">
-        <div class="flt-panel__top"><span>${esc(Cc.filterOccasion)}</span><button class="flt-reset" data-r="occ">${esc(Cc.clearOne||"مسح")}</button></div>
-        <div class="flt-chips"><button class="flt-chip${!state.occ?' is-on':''}" data-k="occ" data-v="">${esc(Cc.allOccasions)}</button>${window.SH.OCCASIONS.map(k=>`<button class="flt-chip${state.occ===k?' is-on':''}" data-k="occ" data-v="${k}">${esc(Cc.occHeading[k])}</button>`).join('')}</div>
-      </div></div>
-      <div class="flt-panel${openGroup==='price'?' is-open':''}" data-p="price"><div class="flt-panel__in">
-        <div class="flt-panel__top"><span>${esc(Cc.filterPrice)}</span><button class="flt-reset" data-r="price">${esc(Cc.clearOne||"مسح")}</button></div>
-        <div class="flt-chips"><button class="flt-chip${!state.price?' is-on':''}" data-k="price" data-v="">${esc(Cc.allPrices)}</button>${window.SH.PRICE_BANDS.map(k=>`<button class="flt-chip${state.price===k?' is-on':''}" data-k="price" data-v="${k}">${esc(Cc.priceHeading[k])}</button>`).join('')}</div>
-      </div></div>
-      <div class="flt-panel${openGroup==='type'?' is-open':''}" data-p="type"><div class="flt-panel__in">
-        <div class="flt-panel__top"><span>${esc(Cc.filterType)}</span><button class="flt-reset" data-r="type">${esc(Cc.clearOne||"مسح")}</button></div>
-        <div class="flt-chips"><button class="flt-chip${!TYPES.includes(state.cat)?' is-on':''}" data-k="cat" data-v="all">${esc(Cc.allTypes)}</button>${TYPES.map(k=>`<button class="flt-chip${state.cat===k?' is-on':''}" data-k="cat" data-v="${k}">${esc(Cc.titles[k])}</button>`).join('')}</div>
-      </div></div>
-    </div>`}
+    </section>`}
     ${catEmpty ? '' : `<div class="resultsbar"><span><em id="rcount">${items.length}</em> ${esc(items.length===1?Cc.resultsOne:Cc.resultsMany)}</span>
       <label class="sortsel"><span>${esc(Cc.sortLabel)}</span>
         <select id="sortsel">${Cc.sortOptions.map((o,i)=>`<option value="${i}"${i===state.sort?' selected':''}>${esc(o)}</option>`).join('')}</select></label></div>`}
@@ -309,11 +302,13 @@ function collection(){
       render();
     });
     const cs=$('#sortsel'); if(cs) cs.onchange=()=>{ state.sort=+cs.value; render(); };
-    $$('.flt-btn').forEach(b=>b.onclick=()=>{ openGroup = openGroup===b.dataset.g ? '' : b.dataset.g; render(); });
-    $$('.flt-chip').forEach(c=>c.onclick=()=>{ const k=c.dataset.k, v=c.dataset.v;
-      if(k==='cat') state.cat=(v==='all'?'all':v); else state[k]=v; render(); });
-    $$('.flt-reset').forEach(r=>r.onclick=()=>{ const g=r.dataset.r;
-      if(g==='occ') state.occ=''; else if(g==='price') state.price=''; else state.cat='all'; render(); });
+    $$('.flt-btn').forEach(b=>b.onclick=e=>{ e.stopPropagation();
+      openGroup = openGroup===b.dataset.g ? '' : b.dataset.g; render(); });
+    $$('.flt-opt').forEach(o=>o.onclick=e=>{ e.stopPropagation(); const k=o.dataset.k, v=o.dataset.v;
+      if(k==='cat') state.cat=(v==='all'?'all':v); else state[k]=v; openGroup=''; render(); });
+    $$('.flt-reset').forEach(r=>r.onclick=e=>{ e.stopPropagation(); const g=r.dataset.r;
+      if(g==='occ') state.occ=''; else if(g==='price') state.price=''; else state.cat='all'; openGroup=''; render(); });
+    window.__fltClose = ()=>{ if(openGroup){ openGroup=''; render(); } };
     const cl=$('#clearall'); if(cl) cl.onclick=()=>{ state.occ=''; state.price=''; state.cat='all'; render(); };
     wireCards();
   }
@@ -477,6 +472,15 @@ function heroVideo(){
     if(f){ f.src=v.getAttribute('src'); f.muted=true; const q=f.play(); if(q&&q.catch) q.catch(()=>{}); }
   }
 }
+
+/* dropdowns close on an outside tap or Esc */
+document.addEventListener('click',e=>{
+  if(e.target.closest && e.target.closest('.flt-wrap')) return;
+  if(window.__fltClose) window.__fltClose();
+});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape' && window.__fltClose) window.__fltClose();
+});
 
 /* ---------- boot ---------- */
 document.addEventListener('DOMContentLoaded',()=>{
