@@ -1064,22 +1064,35 @@ html.intro-on #app{position:relative;z-index:950;height:100vh;overflow:hidden}
 
 /* 1. the wrapping paper: two sheets, whole and together while the sticker is
    on them, split down the middle when they open */
-.intro__sheets{position:absolute;inset:0;z-index:1;pointer-events:none}
+.intro__sheets{position:absolute;inset:0;z-index:1;pointer-events:none;
+  perspective:1000px;perspective-origin:50% 50%}
 .intro__sheet{position:absolute;top:0;bottom:0;width:50.4%;
   background-color:var(--ground);background-image:var(--dots);background-size:26px 26px;
   will-change:transform}
-.intro__sheet--l{left:0;transform-origin:0 50%}
-.intro__sheet--r{right:0;transform-origin:100% 50%}
+.intro__sheet--l{left:0;transform-origin:100% 50%}
+.intro__sheet--r{right:0;transform-origin:0 50%}
 /* the paper is one sheet until it parts: the cut edge and the shadow along it
    only exist once the two halves start to open */
 .intro__sheet::after{content:"";position:absolute;top:0;bottom:0;width:2px;background:rgba(255,255,255,.85);opacity:0}
 .intro__sheet--l::after{right:0}
 .intro__sheet--r::after{left:0}
 .intro.is-part .intro__sheet::after{opacity:1;transition:opacity .12s linear}
-.intro.is-part .intro__sheet--l{animation:sheetL .64s cubic-bezier(.55,.02,.2,1) both;box-shadow:10px 0 16px -12px rgba(120,60,80,.35)}
-.intro.is-part .intro__sheet--r{animation:sheetR .64s cubic-bezier(.55,.02,.2,1) both;box-shadow:-10px 0 16px -12px rgba(120,60,80,.35)}
-@keyframes sheetL{0%{transform:none}100%{transform:translateX(-104%) rotate(-1.5deg)}}
-@keyframes sheetR{0%{transform:none}100%{transform:translateX(104%) rotate(1.5deg)}}
+.intro__sheet::before{content:"";position:absolute;inset:0;opacity:0;transition:opacity .32s ease}
+.intro__sheet--l::before{background:linear-gradient(to left,rgba(110,50,75,.17),rgba(110,50,75,0) 16%)}
+.intro__sheet--r::before{background:linear-gradient(to right,rgba(110,50,75,.17),rgba(110,50,75,0) 16%)}
+.intro.is-part .intro__sheet::before{opacity:1}
+.intro.is-part .intro__sheet--l{animation:sheetL 1.25s linear both;box-shadow:10px 0 16px -12px rgba(120,60,80,.35),-20px 0 34px -16px rgba(120,55,80,.3)}
+.intro.is-part .intro__sheet--r{animation:sheetR 1.25s linear both;box-shadow:-10px 0 16px -12px rgba(120,60,80,.35),20px 0 34px -16px rgba(120,55,80,.3)}
+@keyframes sheetL{
+  0%{transform:none;animation-timing-function:cubic-bezier(.2,.7,.3,1)}
+  52%{transform:rotateY(34deg);animation-timing-function:linear}
+  68%{transform:rotateY(34deg);animation-timing-function:cubic-bezier(.5,0,.9,.55)}
+  100%{transform:rotateY(90deg)}}
+@keyframes sheetR{
+  0%{transform:none;animation-timing-function:cubic-bezier(.2,.7,.3,1)}
+  52%{transform:rotateY(-34deg);animation-timing-function:linear}
+  68%{transform:rotateY(-34deg);animation-timing-function:cubic-bezier(.5,0,.9,.55)}
+  100%{transform:rotateY(-90deg)}}
 
 /* 2. the sticker: his own box, stuck flat on the paper with a tight shadow */
 .intro__box{position:absolute;z-index:2;left:50%;top:50%;width:clamp(300px,44vw,700px);
@@ -1123,9 +1136,12 @@ html.intro-on #app{position:relative;z-index:950;height:100vh;overflow:hidden}
 
 /* the sticker never leaves the paper: when the sheets part it rides off on the
    sheet it is folded onto, still stuck there */
-.intro.is-part .intro__box{animation:stickerRide .64s cubic-bezier(.55,.02,.2,1) both}
-@keyframes stickerRide{0%{transform:translate(-50%,-50%)}
-  100%{transform:translate(calc(-50% - 52vw),-50%) rotate(-1.5deg)}}
+.intro.is-part .intro__box{animation:stickerBook 1.25s linear both}
+@keyframes stickerBook{
+  0%{transform:translate(-50%,-50%) perspective(1600px) rotateY(0deg);animation-timing-function:cubic-bezier(.2,.7,.3,1)}
+  52%{transform:translate(-50%,-50%) perspective(1600px) rotateY(34deg);animation-timing-function:linear}
+  68%{transform:translate(-50%,-50%) perspective(1600px) rotateY(34deg);animation-timing-function:cubic-bezier(.5,0,.9,.55)}
+  100%{transform:translate(-50%,-50%) perspective(1600px) rotateY(90deg)}}
 
 /* 4. gone: nothing of the layer may frame the page */
 

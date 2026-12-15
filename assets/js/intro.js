@@ -49,10 +49,10 @@
      paint must not push the whole sequence back */
   el.classList.add('is-ready');                  /* paper on, sticker stuck flat */
   at(240,  ()=> el.classList.add('is-peel'));    /* the side lifts and folds back to the seam */
-  at(1100, ()=> el.classList.add('is-part'));    /* the two sheets open away from each other */
+  at(1100, ()=> el.classList.add('is-part'));    /* the two sheets crack open like a book, a small tilt */
   at(900,  ()=> skip.classList.add('is-on'));
-  at(1760, ()=> el.classList.add('is-clear'));   /* page is usable */
-  at(1980, finish);
+  at(2330, ()=> el.classList.add('is-clear'));   /* the paper is off the page */
+  at(2400, finish);
 
   /* nobody is trapped: any tap, click or Esc opens the page at once */
   el.addEventListener('pointerdown', e=>{
