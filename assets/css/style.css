@@ -1035,12 +1035,11 @@ html[lang="ar"] .sigcard__to,html[lang="ar"] .sigcard__from{font-family:'Aref Ru
 .pdp__stage img{height:100%}
 
 /* ==========================================================================
-   Opening sequence — the gift box opens and the shop comes out of it.
-   His box sits closed on the ground; the lid and bow lift off, and the page
-   itself rises out of the box, growing until it fills the screen. The page is
-   the real page (not a picture of it): #app is scaled down and lifted so its
-   bottom sits inside the box, then grows to full size. Plays by itself, once
-   per session. See assets/js/intro.js.
+   Opening sequence — the gift box is a sticker on the wrapping paper.
+   The wrapping paper covers the shop. The box peels off from its top-right
+   corner and lifts away; the paper underneath is still whole, then it splits
+   down the middle and the two sheets open away from each other, and the shop
+   is simply there. Plays by itself, once per session. See assets/js/intro.js.
    ============================================================ */
 .intro{display:none}
 html.intro-on .intro{display:block}
@@ -1049,71 +1048,78 @@ html.intro-on,html.intro-on body{overflow:hidden}
 html.intro-on .site-header{opacity:0}
 #intro::before{content:none}
 
-/* the ground behind the box, under the page. It has to sit outside .intro so
-   the page card can rise above it while the box stays above the card. */
+/* the ground behind the paper, under the page */
 .intro__veil{display:none;position:fixed;inset:0;z-index:900;background:var(--ground);
-  animation:veilOut .3s ease 1.96s both}
+  animation:veilOut .3s ease 1.6s both}
 html.intro-on .intro__veil{display:block}
 @keyframes veilOut{to{opacity:0}}
 
-/* the shop itself is the card that comes out of the box */
+/* the shop itself sits under the paper, at full size, ready */
 html.intro-on #nlmodal{display:none!important}
-html.intro-on #app{position:relative;z-index:950;height:100vh;overflow:hidden;
-  transform-origin:50% 100%;will-change:transform;
-  box-shadow:0 30px 70px -34px rgba(16,14,16,.5);
-  animation:cardRise 1.42s cubic-bezier(.42,0,.2,1) .62s both}
-@keyframes cardRise{
-  0%{transform:translateY(calc(-1*var(--lift,0px))) scale(.05);opacity:0;
-     border-radius:12px;outline:3px solid #0A0A0A;outline-offset:0;
-     box-shadow:0 30px 70px -34px rgba(16,14,16,.5)}
-  10%{opacity:1}
-  46%{transform:translateY(calc(-1*var(--lift,0px))) scale(var(--card-s,.4));opacity:1;
-     border-radius:8px;outline:3px solid #0A0A0A;outline-offset:0;
-     box-shadow:0 30px 70px -34px rgba(16,14,16,.5)}
-  36%{box-shadow:0 30px 70px -34px rgba(16,14,16,.5)}
-  40%{box-shadow:0 0 0 0 rgba(16,14,16,0)}
-  50%{outline-color:rgba(10,10,10,0);box-shadow:0 0 0 0 rgba(16,14,16,0)}
-  74%{transform:translateY(calc(-1*var(--lift,0px)*.12)) scale(.9);border-radius:2px;
-     outline-color:rgba(10,10,10,0);box-shadow:0 0 0 0 rgba(16,14,16,0)}
-  88%{transform:translateY(0) scale(1.004);border-radius:0;
-     outline-color:rgba(10,10,10,0);box-shadow:0 0 0 0 rgba(16,14,16,0)}
-  100%{transform:translateY(0) scale(1);border-radius:0;
-     outline-color:rgba(10,10,10,0);box-shadow:0 0 0 0 rgba(16,14,16,0)}}
+html.intro-on #app{position:relative;z-index:950;height:100vh;overflow:hidden}
 
-/* once the page is wider than the box's mouth it is out of the box, so it
-   passes in front of the box's front wall instead of behind it */
-html.intro-on .intro.is-out ~ #app{z-index:1010}
-
-/* the box: his own object — pale dotted body, hot pink lid, the bow on top */
 .intro{position:fixed;inset:0;z-index:1000;overflow:hidden;
   -webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+
+/* 1. the wrapping paper: two sheets, whole and together while the sticker is
+   on them, split down the middle when they open */
+.intro__sheets{position:absolute;inset:0;z-index:1;pointer-events:none}
+.intro__sheet{position:absolute;top:0;bottom:0;width:50.4%;
+  background-color:var(--ground);background-image:var(--dots);background-size:26px 26px;
+  will-change:transform}
+.intro__sheet--l{left:0;transform-origin:0 50%}
+.intro__sheet--r{right:0;transform-origin:100% 50%}
+/* the paper is one sheet until it parts: the cut edge and the shadow along it
+   only exist once the two halves start to open */
+.intro__sheet::after{content:"";position:absolute;top:0;bottom:0;width:2px;background:rgba(255,255,255,.85);opacity:0}
+.intro__sheet--l::after{right:0}
+.intro__sheet--r::after{left:0}
+.intro.is-part .intro__sheet::after{opacity:1;transition:opacity .12s linear}
+.intro.is-part .intro__sheet--l{animation:sheetL .64s cubic-bezier(.55,.02,.2,1) both;box-shadow:10px 0 16px -12px rgba(120,60,80,.35)}
+.intro.is-part .intro__sheet--r{animation:sheetR .64s cubic-bezier(.55,.02,.2,1) both;box-shadow:-10px 0 16px -12px rgba(120,60,80,.35)}
+@keyframes sheetL{0%{transform:none}100%{transform:translateX(-104%) rotate(-1.5deg)}}
+@keyframes sheetR{0%{transform:none}100%{transform:translateX(104%) rotate(1.5deg)}}
+
+/* 2. the sticker: his own box, stuck flat on the paper with a tight shadow */
 .intro__box{position:absolute;z-index:2;left:50%;top:50%;width:clamp(300px,44vw,700px);
-  transform:translate(-50%,-50%)}
+  transform:translate(-50%,-50%);
+  filter:drop-shadow(0 3px 2px rgba(150,80,105,.22));
+  will-change:transform,filter}
 .intro__boxsvg{display:block;width:100%;height:auto;overflow:visible}
-.intro__lid,.intro__body{transform-box:fill-box;transform-origin:50% 100%}
 
-/* 1. the lid and the bow come off, and the box settles when they go */
-.intro.is-lift .intro__lid{animation:lidOff .66s cubic-bezier(.36,0,.6,.35) both}
-@keyframes lidOff{
-  0%{transform:none;opacity:1}
-  14%{transform:translateY(-13px) rotate(-1.6deg)}
-  30%{transform:translateY(-3px) rotate(1deg)}
-  100%{transform:translate(34px,-215px) rotate(15deg);opacity:0}}
-.intro.is-rise .intro__body{animation:bodySettle .46s cubic-bezier(.3,0,.4,1) both,
-  bodyOut .24s ease .80s both}
-@keyframes bodySettle{
-  0%{transform:scaleY(1)}
-  28%{transform:scaleY(.982)}
-  62%{transform:scaleY(1.008)}
-  100%{transform:scaleY(1)}}
-@keyframes bodyOut{
-  0%{opacity:1;transform:translateY(0) scale(1)}
-  100%{opacity:0;transform:translateY(30px) scale(.9)}}
+/* the lifted corner: the sticker's top-right corner folded back on itself,
+   its own white face with the shadow it throws on the paper below */
+/* the sticker's own corner comes away first: a dog-ear cut out of the lid with
+   the sticker's white back folded over, and the shadow it throws on the lid */
+.intro__cut{display:block;
+  clip-path:polygon(0 0,100% 0,100% 0,100% 0,100% 100%,0 100%);
+  transition:clip-path .34s cubic-bezier(.3,.7,.3,1)}
+.intro.is-peel .intro__cut{clip-path:polygon(0 0,80% 27.2%,87% 36.5%,100% 36.5%,100% 100%,0 100%)}
+.intro__curl{position:absolute;left:76.5%;top:25.6%;width:12%;height:13%;
+  background:linear-gradient(200deg,#EFAFC7 0%,#FDE3ED 38%,#FFFFFF 78%);
+  clip-path:polygon(29% 12%,87% 84%,6% 47%);
+  filter:drop-shadow(-2px 4px 5px rgba(120,45,80,.42));
+  transform-origin:29% 12%;transform:scale(.55);opacity:0;
+  transition:transform .3s cubic-bezier(.2,.7,.3,1),opacity .1s linear}
+.intro.is-peel .intro__curl{transform:scale(1);opacity:1}
 
-/* 2. the box is gone: nothing of the layer may frame the page */
-.intro.is-clear .intro__box{opacity:0;transition:opacity .26s ease}
+/* 3. the peel: the corner comes up, the whole sticker lifts off the paper */
+.intro.is-peel .intro__box{animation:stickerLift .54s cubic-bezier(.3,.6,.3,1) both}
+@keyframes stickerLift{
+  0%{transform:translate(-50%,-50%) rotate(0deg) scale(1);
+     filter:drop-shadow(0 3px 2px rgba(150,80,105,.22))}
+  100%{transform:translate(-50%,-50%) translate(-.5%,-.7%) rotate(-.9deg) scale(1.004);
+     filter:drop-shadow(-6px 12px 10px rgba(150,80,105,.30))}}
+.intro.is-off .intro__box{animation:stickerOff .5s cubic-bezier(.45,.03,.55,1) both}
+@keyframes stickerOff{
+  0%{transform:translate(-50%,-50%) translate(-.5%,-.7%) rotate(-.9deg) scale(1.004);
+     filter:drop-shadow(-6px 12px 10px rgba(150,80,105,.30))}
+  100%{transform:translate(-50%,-50%) translate(64vw,-78vh) rotate(-17deg) scale(1.05);
+     filter:drop-shadow(-28px 48px 28px rgba(150,80,105,.14))}}
+
+/* 4. gone: nothing of the layer may frame the page */
 .intro.is-clear{pointer-events:none}
-.intro.is-skip .intro__box{opacity:0;transition:opacity .2s ease}
+.intro.is-skip .intro__box,.intro.is-skip .intro__sheets{opacity:0;transition:opacity .2s ease}
 .intro.is-skip .intro__skip{opacity:0;transition:opacity .2s ease}
 .intro.is-gone{display:none}
 
