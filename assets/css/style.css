@@ -1299,3 +1299,66 @@ html[lang="ar"] .giftbox__code span{font-family:'Cairo',system-ui,sans-serif;let
   .hero__cta .btn{width:100%}
   .plp-banner{height:300px}
 }
+
+/* phones: stack the filter groups so every section is visible without sideways scrolling */
+@media(max-width:760px){
+  .plp-filters{flex-wrap:wrap!important;gap:2px 18px!important;padding:10px 16px 14px!important;overflow:visible!important}
+  .plp-fgroup{flex:1 1 100%!important;flex-direction:row!important;align-items:flex-start!important;gap:12px!important;padding:7px 0!important;flex-wrap:nowrap!important}
+  .plp-flabel{flex:0 0 46px;padding-top:7px}
+  .plp-chips{flex-wrap:wrap!important;display:flex;gap:6px}
+}
+/* rtl: the tracked-out mono label breaks Arabic letter joining and clips */
+[dir="rtl"] .mmenu__panel h4,[dir="rtl"] .mmenu__top span{letter-spacing:0;font-family:var(--sans);font-size:11.5px}
+[dir="rtl"] .mmenu__panel h4,[dir="rtl"] .mmenu__top span{letter-spacing:0!important;font-family:var(--sans)!important;font-size:11.5px!important;text-transform:none!important}
+/* one section column: keep the mega compact instead of stretching four empty columns */
+.mega__in{grid-template-columns:minmax(0,300px) 290px!important;justify-content:center!important;gap:56px!important}
+@media(max-width:900px){.mega__in{grid-template-columns:minmax(0,1fr) 240px!important;gap:28px!important}}
+
+/* ============ lighter filter bar, treatments A and B (phones) ============ */
+.plp-filters.flt-A,.plp-filters.flt-B{display:block!important;flex-wrap:nowrap!important;overflow:visible!important;padding:11px 16px 13px!important}
+.plp-filters .fg-type{display:block!important;width:100%!important;padding:0!important;gap:0!important}
+.plp-filters .fg-type .plp-flabel{display:none!important}
+.plp-filters .plp-chips{display:flex!important;flex-wrap:wrap!important;gap:6px!important;align-items:center}
+.plp-filters .plp-chip{font:400 12.5px/1 var(--sans)!important;padding:7px 11px!important;border:1px solid rgba(255,255,255,.22)!important;border-radius:999px!important;color:rgba(255,255,255,.72)!important}
+.plp-filters .plp-chip.is-on{background:var(--pink)!important;border-color:var(--pink)!important;color:#fff!important;font-weight:700!important}
+.flt-A .flt-row{display:flex;gap:8px;margin-top:9px}
+.flt-A .flt-sel{flex:1 1 0;display:flex;align-items:center;gap:7px;border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:6px 12px;position:relative;min-width:0}
+.flt-A .flt-sel span{font-size:11px;color:rgba(255,255,255,.55);white-space:nowrap}
+.flt-A .flt-sel select{appearance:none;-webkit-appearance:none;background:transparent;border:0;color:#fff;font:600 12.5px/1.2 var(--sans);width:100%;min-width:0;padding:0 0 0 12px;text-overflow:ellipsis}
+[dir="rtl"] .flt-A .flt-sel select{padding:0 12px 0 0}
+.flt-A .flt-sel::after{content:"";position:absolute;left:10px;top:50%;width:8px;height:8px;margin-top:-6px;border-right:1.6px solid rgba(255,255,255,.7);border-bottom:1.6px solid rgba(255,255,255,.7);transform:rotate(45deg)}
+[dir="rtl"] .flt-A .flt-sel::after{left:auto;right:10px}
+.flt-B .flt-row{display:flex;margin-top:9px}
+.flt-B .flt-open{display:inline-flex;align-items:center;gap:7px;border:1px solid rgba(255,255,255,.28);border-radius:999px;background:transparent;color:#fff;font:600 12.5px/1 var(--sans);padding:9px 14px}
+.flt-B .flt-open em{font-style:normal;background:var(--pink);color:#fff;border-radius:999px;min-width:17px;height:17px;display:inline-grid;place-items:center;font-size:10.5px;font-weight:700}
+.flt-sheet{position:fixed;inset:0;background:rgba(16,14,16,.45);display:none;z-index:70;align-items:flex-end}
+.flt-sheet.is-open{display:flex}
+.flt-sheet__in{background:var(--paper);width:100%;border-radius:18px 18px 0 0;padding:14px 16px 22px;max-height:70vh;overflow:auto}
+.flt-sheet__top{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.flt-sheet__top span{font:700 9.5px/1 var(--mono);letter-spacing:.16em;color:var(--pink-d);text-transform:uppercase}
+.flt-sheet__top button{border:0;background:none;color:var(--muted);font:600 12px/1 var(--sans);text-decoration:underline}
+.flt-sheet .plp-fgroup{display:block!important;padding:10px 0 4px!important}
+.flt-sheet .plp-flabel{display:block!important;color:var(--muted)!important;margin-bottom:8px}
+.flt-sheet .plp-chip{border-color:var(--line)!important;color:var(--ink2)!important}
+.flt-sheet .plp-chip.is-on{background:var(--pink)!important;border-color:var(--pink)!important;color:#fff!important}
+
+/* ============ three buttons, each opens its own options (phones) ============ */
+.plp-filters.flt-C{display:block!important;padding:10px 16px!important;overflow:visible!important;flex-wrap:nowrap!important}
+.flt-btns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.flt-btn{display:flex;flex-direction:column;gap:4px;align-items:flex-start;border:1px solid rgba(255,255,255,.24);border-radius:12px;background:transparent;color:#fff;padding:8px 10px;text-align:start;min-width:0}
+.flt-btn em{font-style:normal;font-size:9.5px;letter-spacing:.08em;color:rgba(255,255,255,.55)}
+.flt-btn span{font-size:12.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.flt-btn.has{border-color:var(--pink);background:rgba(253,32,125,.16)}
+.flt-btn.is-open{background:var(--paper);border-color:var(--paper)}
+.flt-btn.is-open em{color:var(--pink-d)}
+.flt-btn.is-open span{color:var(--ink)}
+.flt-panels{background:var(--paper);border-bottom:1px solid var(--line)}
+.flt-panel{display:none}
+.flt-panel.is-open{display:block}
+.flt-panel__in{padding:12px 16px 16px}
+.flt-panel__top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.flt-panel__top span{font:700 9.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--pink-d)}
+.flt-reset{border:0;background:none;color:var(--muted);font:600 12px/1 var(--sans);text-decoration:underline;padding:0}
+.flt-chips{display:flex;flex-wrap:wrap;gap:7px}
+.flt-chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 12px;font:500 12.5px/1 var(--sans);color:var(--ink2)}
+.flt-chip.is-on{background:var(--pink);border-color:var(--pink);color:#fff;font-weight:700}

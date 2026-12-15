@@ -10,6 +10,7 @@ function mobileMenu(){
   d.innerHTML=`<div class="mmenu__top"><span style="font:700 10px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--pink-d)">${esc(C.header.menu)}</span>
     <button class="js-mclose" aria-label="${esc(C.a11y.closeMenu)}">${ICON.close.replace('<svg','<svg style="width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.3"')}</button></div>
     <div class="mmenu__body">${rows}
+      <div class="mmenu__cats"><span style="font:700 9.5px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--pink-d);display:block;padding:14px 16px 6px">${esc(C.collection.filterType)}</span>${['gifts','bags','accessories','perfumes','flowers','mugs','boxes'].map(k=>`<a href="collection.html?c=${k}" style="display:block;padding:11px 16px;font-size:14.5px;color:var(--ink)">${esc(C.collection.titles[k])}</a>`).join('')}</div>
       <div class="mmenu__group">
         <a href="#">${ICON.heart}${esc(C.header.wishlist)}</a>
         <a href="#">${ICON.user}${esc(C.header.account)}</a>
@@ -213,12 +214,15 @@ function home(){
 function collection(){
   const Cc = C.collection;
   const BANDS=['under-500','under-1000','over-1000'];
-  let _c=q.get('c')||'gifts', _p=q.get('price')||'';
-  if(BANDS.includes(_c)){ _p=_p||_c; _c='gifts'; }
+  let _c=q.get('c')||'all', _p=q.get('price')||'';
+  if(BANDS.includes(_c)){ _p=_p||_c; _c='all'; }
   const state = { cat:_c, occ:q.get('occ')||'', price:_p, sort:0 };
-  const catBanner = k => ({jewellery:'cat-jewellery',home:'cat-candles',keepsakes:'cat-keepsakes',sets:'cat-sets',new:'cat-new','under-1000':'cat-gifts'}[k]||'cat-gifts');
+  const catBanner = k => ({accessories:'cat-jewellery',jewellery:'cat-jewellery',flowers:'cat-candles',home:'cat-candles',boxes:'cat-sets',sets:'cat-sets',mugs:'cat-gifts',bags:'cat-gifts',perfumes:'cat-gifts','under-1000':'cat-gifts'}[k]||'cat-gifts');
   const occBanner = k => ({birthday:'cat-gifts',wedding:'cat-sets',thanks:'cat-keepsakes',baby:'cat-new',home:'cat-candles'}[k]||'cat-gifts');
-  const TYPES = ['gifts','jewellery','home','keepsakes','sets','new'];
+  const FLT = new URLSearchParams(location.search).get('flt')||'C';
+  let openGroup = '';
+  const TYPES = ['gifts','bags','accessories','perfumes','flowers','mugs','boxes'];
+  const VISIBLE = TYPES.filter(k=>window.SH_PRODUCTS.some(p=>(p.cats||[]).includes(k)));
 
   const heading = () => state.occ ? (Cc.occHeading[state.occ]||Cc.title)
                      : state.price ? (Cc.priceHeading[state.price]||Cc.title)
@@ -244,11 +248,19 @@ function collection(){
 
     const occChips = chip(Cc.allOccasions, !state.occ,'occ','') + window.SH.OCCASIONS.map(k=>chip(Cc.occHeading[k], state.occ===k,'occ',k)).join('');
     const priceChips = chip(Cc.allPrices, !state.price,'price','') + window.SH.PRICE_BANDS.map(k=>chip(Cc.priceHeading[k], state.price===k,'price',k)).join('');
-    const typeChips = chip(Cc.allTypes, !TYPES.includes(state.cat),'cat','all') + TYPES.map(k=>chip(Cc.titles[k], state.cat===k,'cat',k)).join('');
+    const typeSel = (state.occ||state.price) ? 'all' : state.cat;
+    const typeChips = chip(Cc.allTypes, !TYPES.includes(typeSel),'cat','all') + TYPES.map(k=>chip(Cc.titles[k], typeSel===k,'cat',k)).join('');
     const bannerImg = state.occ ? occBanner(state.occ) : catBanner(state.cat);
 
+    const catEmpty = state.cat && state.cat!=='all' && !state.occ && !state.price
+      && !window.SH_PRODUCTS.some(p=>(p.cats||[]).includes(state.cat));
     const results = items.length
       ? `<section class="grid-products" id="grid">${items.map(p=>card(p)).join('')}</section>`
+      : catEmpty
+      ? `<section class="plp-empty"><div class="plp-empty__in">
+           <span class="eyebrow">${esc(Cc.titles[state.cat]||'')}</span>
+           <h2>${esc(new URLSearchParams(location.search).get('empty')==='old'?(Cc.emptyTitle):(Cc.emptyCatTitle||Cc.emptyTitle))}</h2><p>${esc(new URLSearchParams(location.search).get('empty')==='old'?(Cc.emptyBody):(Cc.emptyCatBody||Cc.emptyBody))}</p>
+           <a class="btn btn--dark" href="https://wa.me/${esc(C.contact.whatsapp)}" target="_blank" rel="noopener">${esc(C.contact.whatsappLabel)}</a></div></section>`
       : `<section class="plp-empty"><div class="plp-empty__in">
            <span class="eyebrow">${esc(Cc.filterOccasion)} · ${esc(Cc.filterPrice)}</span>
            <h2>${esc(Cc.emptyTitle)}</h2><p>${esc(Cc.emptyBody)}</p>
@@ -257,17 +269,33 @@ function collection(){
     $('#app').innerHTML = `
     <section class="plp-banner"><img src="${img(bannerImg)}" alt="">
       <div class="plp-banner__in">
-        <div class="crumbs"><a href="index.html">${esc(C.a11y.home)}</a><span>/</span><a href="collection.html?c=gifts">${esc(Cc.breadcrumb[1])}</a><span>/</span><span>${esc(heading())}</span></div>
+        <div class="crumbs"><a href="index.html">${esc(C.a11y.home)}</a><span>/</span>${(state.cat==='all'||(!state.occ&&!state.price&&state.cat==='gifts'))?'':`<a href="collection.html">${esc(Cc.breadcrumb[1])}</a><span>/</span>`}<span>${esc(heading())}</span></div>
         <h1>${esc(heading())}</h1><p>${esc(copyLine())}</p>
       </div></section>
-    <section class="plp-filters">
-      <div class="plp-fgroup"><span class="plp-flabel">${esc(Cc.filterOccasion)}</span><div class="plp-chips">${occChips}</div></div>
-      <div class="plp-fgroup"><span class="plp-flabel">${esc(Cc.filterPrice)}</span><div class="plp-chips">${priceChips}</div></div>
-      <div class="plp-fgroup"><span class="plp-flabel">${esc(Cc.filterType)}</span><div class="plp-chips">${typeChips}</div></div>
+    ${catEmpty ? '' : `<section class="plp-filters flt-C">
+      <div class="flt-btns">
+        <button class="flt-btn${state.occ?' has':''}${openGroup==='occ'?' is-open':''}" data-g="occ"><em>${esc(Cc.filterOccasion)}</em><span>${esc(state.occ?Cc.occHeading[state.occ]:Cc.allOccasions)}</span></button>
+        <button class="flt-btn${state.price?' has':''}${openGroup==='price'?' is-open':''}" data-g="price"><em>${esc(Cc.filterPrice)}</em><span>${esc(state.price?Cc.priceHeading[state.price]:Cc.allPrices)}</span></button>
+        <button class="flt-btn${TYPES.includes(state.cat)?' has':''}${openGroup==='type'?' is-open':''}" data-g="type"><em>${esc(Cc.filterType)}</em><span>${esc(Cc.titles[state.cat]||Cc.allTypes)}</span></button>
+      </div>
     </section>
-    <div class="resultsbar"><span><em id="rcount">${items.length}</em> ${esc(items.length===1?Cc.resultsOne:Cc.resultsMany)}</span>
+    <div class="flt-panels">
+      <div class="flt-panel${openGroup==='occ'?' is-open':''}" data-p="occ"><div class="flt-panel__in">
+        <div class="flt-panel__top"><span>${esc(Cc.filterOccasion)}</span><button class="flt-reset" data-r="occ">${esc(Cc.clearOne||"مسح")}</button></div>
+        <div class="flt-chips"><button class="flt-chip${!state.occ?' is-on':''}" data-k="occ" data-v="">${esc(Cc.allOccasions)}</button>${window.SH.OCCASIONS.map(k=>`<button class="flt-chip${state.occ===k?' is-on':''}" data-k="occ" data-v="${k}">${esc(Cc.occHeading[k])}</button>`).join('')}</div>
+      </div></div>
+      <div class="flt-panel${openGroup==='price'?' is-open':''}" data-p="price"><div class="flt-panel__in">
+        <div class="flt-panel__top"><span>${esc(Cc.filterPrice)}</span><button class="flt-reset" data-r="price">${esc(Cc.clearOne||"مسح")}</button></div>
+        <div class="flt-chips"><button class="flt-chip${!state.price?' is-on':''}" data-k="price" data-v="">${esc(Cc.allPrices)}</button>${window.SH.PRICE_BANDS.map(k=>`<button class="flt-chip${state.price===k?' is-on':''}" data-k="price" data-v="${k}">${esc(Cc.priceHeading[k])}</button>`).join('')}</div>
+      </div></div>
+      <div class="flt-panel${openGroup==='type'?' is-open':''}" data-p="type"><div class="flt-panel__in">
+        <div class="flt-panel__top"><span>${esc(Cc.filterType)}</span><button class="flt-reset" data-r="type">${esc(Cc.clearOne||"مسح")}</button></div>
+        <div class="flt-chips"><button class="flt-chip${!TYPES.includes(state.cat)?' is-on':''}" data-k="cat" data-v="all">${esc(Cc.allTypes)}</button>${TYPES.map(k=>`<button class="flt-chip${state.cat===k?' is-on':''}" data-k="cat" data-v="${k}">${esc(Cc.titles[k])}</button>`).join('')}</div>
+      </div></div>
+    </div>`}
+    ${catEmpty ? '' : `<div class="resultsbar"><span><em id="rcount">${items.length}</em> ${esc(items.length===1?Cc.resultsOne:Cc.resultsMany)}</span>
       <label class="sortsel"><span>${esc(Cc.sortLabel)}</span>
-        <select id="sortsel">${Cc.sortOptions.map((o,i)=>`<option value="${i}"${i===state.sort?' selected':''}>${esc(o)}</option>`).join('')}</select></label></div>
+        <select id="sortsel">${Cc.sortOptions.map((o,i)=>`<option value="${i}"${i===state.sort?' selected':''}>${esc(o)}</option>`).join('')}</select></label></div>`}
     ${results}`;
 
     try{ history.replaceState(null,'',shareUrl()); }catch(e){}
@@ -280,7 +308,12 @@ function collection(){
       render();
     });
     const cs=$('#sortsel'); if(cs) cs.onchange=()=>{ state.sort=+cs.value; render(); };
-    const cl=$('#clearall'); if(cl) cl.onclick=()=>{ state.occ=''; state.price=''; state.cat='gifts'; render(); };
+    $$('.flt-btn').forEach(b=>b.onclick=()=>{ openGroup = openGroup===b.dataset.g ? '' : b.dataset.g; render(); });
+    $$('.flt-chip').forEach(c=>c.onclick=()=>{ const k=c.dataset.k, v=c.dataset.v;
+      if(k==='cat') state.cat=(v==='all'?'all':v); else state[k]=v; render(); });
+    $$('.flt-reset').forEach(r=>r.onclick=()=>{ const g=r.dataset.r;
+      if(g==='occ') state.occ=''; else if(g==='price') state.price=''; else state.cat='all'; render(); });
+    const cl=$('#clearall'); if(cl) cl.onclick=()=>{ state.occ=''; state.price=''; state.cat='all'; render(); };
     wireCards();
   }
   render();

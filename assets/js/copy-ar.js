@@ -52,25 +52,21 @@ window.SH_COPY.ar = {
   },
 
   nav: [
-    { label:"عيد ميلاد", href:"collection.html?c=gifts&occ=birthday" },
-    { label:"فرح", href:"collection.html?c=gifts&occ=wedding" },
-    { label:"شكر", href:"collection.html?c=gifts&occ=thanks" },
-    { label:"مولود جديد", href:"collection.html?c=gifts&occ=baby" },
-    { label:"بيت جديد", href:"collection.html?c=gifts&occ=home" },
-    { label:"الأنواع", href:"collection.html?c=gifts", mega: {
+    { label:"عيد ميلاد", href:"collection.html?occ=birthday" },
+    { label:"فرح", href:"collection.html?occ=wedding" },
+    { label:"شكر", href:"collection.html?occ=thanks" },
+    { label:"مولود جديد", href:"collection.html?occ=baby" },
+    { label:"بيت جديد", href:"collection.html?occ=home" },
+    { label:"الأنواع", href:"collection.html", mega: {
         columns: [
-          { title:"مجوهرات", links:[
-            { label:"عقود", href:"collection.html?c=jewellery" },
-            { label:"حلقان", href:"collection.html?c=jewellery" },
-            { label:"أسورة وخواتم", href:"collection.html?c=jewellery" } ]},
-          { title:"البيت", links:[
-            { label:"شمع", href:"collection.html?c=home" },
-            { label:"بورسلين", href:"collection.html?c=home" },
-            { label:"صواني وأطباق", href:"collection.html?c=home" } ]},
-          { title:"تذكارات", links:[
-            { label:"علب هدايا", href:"collection.html?c=sets" },
-            { label:"كروت وورق", href:"collection.html?c=sets" },
-            { label:"حرير", href:"collection.html?c=jewellery" } ]}
+          { title:"الأقسام", links:[
+            { label:"هدايا", href:"collection.html?c=gifts" },
+            { label:"شنط", href:"collection.html?c=bags" },
+            { label:"أكسسوارات", href:"collection.html?c=accessories" },
+            { label:"عطور", href:"collection.html?c=perfumes" },
+            { label:"ورد", href:"collection.html?c=flowers" },
+            { label:"مجات", href:"collection.html?c=mugs" },
+            { label:"علب", href:"collection.html?c=boxes" } ]}
         ],
         promo: { title:"الكارت هو الهدية", text:"مكتوب بإيدينا، مربوط بالشريطة، وببلاش.", cta:"شوف بتوصل إزاي", href:"index.html#card", img:"edit-1" }
       } },
@@ -131,25 +127,28 @@ window.SH_COPY.ar = {
   footer: {
     columns:[
       { title:"بالمناسبة", links:[
-        { label:"عيد ميلاد", href:"collection.html?c=gifts&occ=birthday" },
-        { label:"فرح", href:"collection.html?c=gifts&occ=wedding" },
-        { label:"شكر", href:"collection.html?c=gifts&occ=thanks" },
-        { label:"مولود جديد", href:"collection.html?c=gifts&occ=baby" },
-        { label:"بيت جديد", href:"collection.html?c=gifts&occ=home" } ]},
+        { label:"عيد ميلاد", href:"collection.html?occ=birthday" },
+        { label:"فرح", href:"collection.html?occ=wedding" },
+        { label:"شكر", href:"collection.html?occ=thanks" },
+        { label:"مولود جديد", href:"collection.html?occ=baby" },
+        { label:"بيت جديد", href:"collection.html?occ=home" } ]},
       { title:"بالنوع", links:[
-        { label:"مجوهرات", href:"collection.html?c=jewellery" },
-        { label:"البيت والشمع", href:"collection.html?c=home" },
-        { label:"تذكارات", href:"collection.html?c=keepsakes" },
-        { label:"أطقم هدايا", href:"collection.html?c=sets" },
+        { label:"هدايا", href:"collection.html?c=gifts" },
+        { label:"شنط", href:"collection.html?c=bags" },
+        { label:"أكسسوارات", href:"collection.html?c=accessories" },
+        { label:"عطور", href:"collection.html?c=perfumes" },
+        { label:"ورد", href:"collection.html?c=flowers" },
+        { label:"مجات", href:"collection.html?c=mugs" },
+        { label:"علب", href:"collection.html?c=boxes" },
         { label:"تحت ١٠٠٠", href:"collection.html?price=under-1000" } ]},
       { title:"مساعدة", links:[
-        { label:"التوصيل والاسترجاع", href:"collection.html?c=keepsakes" },
-        { label:"الدفع عند الاستلام", href:"collection.html?c=keepsakes" },
-        { label:"العناية بالمنتج", href:"collection.html?c=home" },
-        { label:"تتبّع طلبك", href:"collection.html?c=keepsakes" } ]},
+        { label:"التوصيل والاسترجاع", href:"index.html#delivery" },
+        { label:"الدفع عند الاستلام", href:"index.html#delivery" },
+        { label:"العناية بالمنتج", href:"index.html#care" },
+        { label:"تتبّع طلبك", href:"index.html#delivery" } ]},
       { title:"زورونا", links:[
-        { label:"الاستوديو، الزمالك", href:"collection.html?c=keepsakes" },
-        { label:"مواعيد العمل", href:"collection.html?c=keepsakes" },
+        { label:"الاستوديو، الزمالك", href:"index.html#delivery" },
+        { label:"مواعيد العمل", href:"index.html#delivery" },
         { label:"هدايا الشركات", href:"collection.html?c=gifts" } ]}
     ],
     contactTitle:"كلّمنا",
@@ -221,7 +220,7 @@ window.SH_COPY.ar = {
   ar.collection = {
     breadcrumb:["الرئيسية","الهدايا"],
     title:"هدايا",
-    titles:{ gifts:"هدايا", jewellery:"مجوهرات", home:"البيت والشمع", keepsakes:"تذكارات", sets:"أطقم هدايا", new:"وصل حديثاً", "under-1000":"تحت ١٠٠٠ جنيه" },
+    titles:{ gifts:"هدايا", bags:"شنط", accessories:"أكسسوارات", perfumes:"عطور", flowers:"ورد", mugs:"مجات", boxes:"علب", "under-1000":"تحت ١٠٠٠ جنيه" },
     description:"حاجات صغيرة ومصنوعة كويس، لعيد ميلاد أو فرح أو شكر أو يوم محتاج هدية. كل طلب بيطلع مغلّف بالشريطة وبكارت مكتوب بإيدينا.",
     occHeading:{ birthday:"هدايا عيد ميلاد", wedding:"هدايا فرح", thanks:"هدايا شكر", baby:"هدايا مولود جديد", home:"هدايا بيت جديد" },
     occCopy:{
@@ -244,13 +243,16 @@ window.SH_COPY.ar = {
     filterPrice:"السعر",
     filterType:"النوع",
     clear:"شيل الفلاتر",
+    clearOne:"مسح",
     sortLabel:"ترتيب",
     sortOptions:["الأنسب","السعر من الأقل","السعر من الأعلى","الأحدث"],
     resultsOne:"هدية",
     resultsMany:"هدية",
     emptyTitle:"مفيش حاجة بالشكل ده",
     emptyBody:"مفيش قطعة بتجمع الفلترين مع بعض. شيل واحد وجرّب تاني.",
-    emptyCta:"شوف كل الهدايا"
+    emptyCta:"شوف كل الهدايا",
+    emptyCatTitle:"قريب",
+    emptyCatBody:"القسم ده لسه بنملاه. لو محتاج حاجة منه دلوقتي، كلّمنا على واتساب وإحنا نجهزهالك."
   };
 
   ar.product = Object.assign({}, ar.product, {

@@ -33,25 +33,21 @@
   ];
 
   en.nav = [
-    { label:"Birthday", href:"collection.html?c=gifts&occ=birthday" },
-    { label:"Wedding", href:"collection.html?c=gifts&occ=wedding" },
-    { label:"Thank you", href:"collection.html?c=gifts&occ=thanks" },
-    { label:"New baby", href:"collection.html?c=gifts&occ=baby" },
-    { label:"New home", href:"collection.html?c=gifts&occ=home" },
-    { label:"By type", href:"collection.html?c=gifts", mega: {
+    { label:"Birthday", href:"collection.html?occ=birthday" },
+    { label:"Wedding", href:"collection.html?occ=wedding" },
+    { label:"Thank you", href:"collection.html?occ=thanks" },
+    { label:"New baby", href:"collection.html?occ=baby" },
+    { label:"New home", href:"collection.html?occ=home" },
+    { label:"By type", href:"collection.html", mega: {
         columns: [
-          { title:"Jewellery", links:[
-            { label:"Necklaces", href:"collection.html?c=jewellery" },
-            { label:"Earrings", href:"collection.html?c=jewellery" },
-            { label:"Bracelets & rings", href:"collection.html?c=jewellery" } ]},
-          { title:"Home", links:[
-            { label:"Candles", href:"collection.html?c=home" },
-            { label:"Porcelain", href:"collection.html?c=home" },
-            { label:"Trays & dishes", href:"collection.html?c=home" } ]},
-          { title:"Keepsakes", links:[
-            { label:"Gift boxes", href:"collection.html?c=sets" },
-            { label:"Cards & paper", href:"collection.html?c=sets" },
-            { label:"Silk", href:"collection.html?c=jewellery" } ]}
+          { title:"Sections", links:[
+            { label:"Gifts", href:"collection.html?c=gifts" },
+            { label:"Bags", href:"collection.html?c=bags" },
+            { label:"Accessories", href:"collection.html?c=accessories" },
+            { label:"Perfumes", href:"collection.html?c=perfumes" },
+            { label:"Flowers", href:"collection.html?c=flowers" },
+            { label:"Mugs", href:"collection.html?c=mugs" },
+            { label:"Boxes", href:"collection.html?c=boxes" } ]}
         ],
         promo: { title:"The card is the gift", text:"Handwritten, tied to the ribbon, free.", cta:"See how it arrives", href:"index.html#card", img:"edit-1" }
       } },
@@ -111,25 +107,28 @@
 
   en.footer.columns = [
     { title:"By occasion", links:[
-      { label:"Birthday", href:"collection.html?c=gifts&occ=birthday" },
-      { label:"Wedding", href:"collection.html?c=gifts&occ=wedding" },
-      { label:"Thank you", href:"collection.html?c=gifts&occ=thanks" },
-      { label:"New baby", href:"collection.html?c=gifts&occ=baby" },
-      { label:"New home", href:"collection.html?c=gifts&occ=home" } ]},
+      { label:"Birthday", href:"collection.html?occ=birthday" },
+      { label:"Wedding", href:"collection.html?occ=wedding" },
+      { label:"Thank you", href:"collection.html?occ=thanks" },
+      { label:"New baby", href:"collection.html?occ=baby" },
+      { label:"New home", href:"collection.html?occ=home" } ]},
     { title:"By type", links:[
-      { label:"Jewellery", href:"collection.html?c=jewellery" },
-      { label:"Home & candles", href:"collection.html?c=home" },
-      { label:"Keepsakes", href:"collection.html?c=keepsakes" },
-      { label:"Gift sets", href:"collection.html?c=sets" },
+      { label:"Gifts", href:"collection.html?c=gifts" },
+      { label:"Bags", href:"collection.html?c=bags" },
+      { label:"Accessories", href:"collection.html?c=accessories" },
+      { label:"Perfumes", href:"collection.html?c=perfumes" },
+      { label:"Flowers", href:"collection.html?c=flowers" },
+      { label:"Mugs", href:"collection.html?c=mugs" },
+      { label:"Boxes", href:"collection.html?c=boxes" },
       { label:"Under 1,000", href:"collection.html?price=under-1000" } ]},
     { title:"Help", links:[
-      { label:"Delivery & returns", href:"collection.html?c=keepsakes" },
-      { label:"Cash on delivery", href:"collection.html?c=keepsakes" },
-      { label:"Care guide", href:"collection.html?c=home" },
-      { label:"Track your order", href:"collection.html?c=keepsakes" } ]},
+      { label:"Delivery & returns", href:"index.html#delivery" },
+      { label:"Cash on delivery", href:"index.html#delivery" },
+      { label:"Care guide", href:"index.html#care" },
+      { label:"Track your order", href:"index.html#delivery" } ]},
     { title:"Visit", links:[
-      { label:"The studio, Zamalek", href:"collection.html?c=keepsakes" },
-      { label:"Opening hours", href:"collection.html?c=keepsakes" },
+      { label:"The studio, Zamalek", href:"index.html#delivery" },
+      { label:"Opening hours", href:"index.html#delivery" },
       { label:"Corporate gifting", href:"collection.html?c=gifts" } ]}
   ];
   en.footer.contactNote = "We answer within a working day.";
@@ -147,7 +146,7 @@
   };
 
   /* ---- collection: the occasion leads, price is the second path, both in the URL ---- */
-  en.collection.titles = { gifts:"Gifts", jewellery:"Jewellery", home:"Home & candles", keepsakes:"Keepsakes", sets:"Gift sets", new:"New in", "under-1000":"Under 1,000 EGP" };
+  en.collection.titles = { gifts:"Gifts", bags:"Bags", accessories:"Accessories", perfumes:"Perfumes", flowers:"Flowers", mugs:"Mugs", boxes:"Boxes", "under-1000":"Under 1,000 EGP" };
   en.collection.occHeading = { birthday:"Birthday gifts", wedding:"Wedding gifts", thanks:"Thank-you gifts", baby:"New baby gifts", home:"New home gifts" };
   en.collection.occCopy = {
     birthday:"Something that feels like the day, not like a duty. Pick the price, we wrap it and write the card.",
@@ -165,10 +164,13 @@
   en.collection.allOccasions = "All occasions";
   en.collection.allPrices = "All prices";
   en.collection.allTypes = "All types";
+  en.collection.emptyCatTitle = "Coming soon";
+  en.collection.emptyCatBody = "We are still filling this section. Need something from it now? Message us on WhatsApp and we will sort it.";
   en.collection.filterOccasion = "Occasion";
   en.collection.filterPrice = "Price";
   en.collection.filterType = "Type";
   en.collection.clear = "Clear filters";
+  en.collection.clearOne = "Clear";
   en.collection.resultsOne = "gift";
   en.collection.resultsMany = "gifts";
   en.collection.emptyTitle = "Nothing in that combination";
