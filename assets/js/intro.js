@@ -32,7 +32,7 @@
     const r = box.getBoundingClientRect();
     const vw = window.innerWidth, vh = window.innerHeight;
     const s = Math.min(.44, (r.width * .95) / vw);
-    const bottom = r.top + r.height * .52;      /* inside the box body */
+    const bottom = r.top + r.height * .68;      /* well inside the box body, so its bottom edge never shows above the box */
     el.style.setProperty('--card-s', s.toFixed(4));
     html.style.setProperty('--card-s', s.toFixed(4));
     html.style.setProperty('--lift', Math.round(vh - bottom) + 'px');
