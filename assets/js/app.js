@@ -127,6 +127,14 @@ function renderHeader(){
 /* ---------------- footer ---------------- */
 function renderFooter(){
   const f = C.footer;
+  /* the social list lives in config.js: one line per network. A network with
+     no url yet shows as a label, not as a dead link. */
+  const socialLinks = ()=>((window.SH_CONFIG && window.SH_CONFIG.social) || []).map(s=>{
+    const label = (f.socialLabels || {})[s.key] || s.key;
+    return s.url
+      ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(label)}</a>`
+      : `<span>${esc(label)}</span>`;
+  }).join('');
   const cols = f.columns.map(c=>`<div class="foot"><h4>${esc(c.title)}</h4><ul>${c.links.map(l=>`<li><a href="${l.href}">${esc(l.label)}</a></li>`).join('')}</ul></div>`).join('');
   const el = document.createElement('footer');
   el.className='site-footer';
@@ -134,7 +142,7 @@ function renderFooter(){
     <div class="foot"><h4>${esc(f.contactTitle)}</h4><a class="foot__mail" href="mailto:${f.contactEmail}">${esc(f.contactEmail)}</a>
       <a class="foot__wa" href="https://wa.me/${esc(C.contact.whatsapp)}?text=${encodeURIComponent(C.contact.waText)}" target="_blank" rel="noopener">${ICON.wa}<span>${esc(C.contact.whatsappLabel)}</span></a>
       <p class="foot__note">${esc(C.contact.whatsappNote)}</p>
-      <div class="foot-social" style="margin-top:16px">${f.social.map(s=>`<a href="#">${esc(s)}</a>`).join('')}</div></div></div>
+      <div class="foot-social" style="margin-top:16px">${socialLinks()}</div></div></div>
   <div class="foot-bottom"><span>${esc(f.legal)}</span><span>${esc(f.currencyNote)}</span>
     <ul>${f.legalLinks.map(l=>`<li><a href="#">${esc(l)}</a></li>`).join('')}</ul></div>`;
   document.body.appendChild(el);

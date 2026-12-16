@@ -154,7 +154,7 @@ window.SH_COPY.ar = {
     contactTitle:"كلّمنا",
     contactEmail:"hello@your-domain.example",
     contactNote:"عنوان مؤقت — يتغيّر من assets/js/copy.js.",
-    social:[ "إنستجرام", "تيك توك", "بينترست" ],
+    socialLabels:{ instagram:"إنستجرام", tiktok:"تيك توك" },
     legal:"© ٢٠٢٦ surprise_happines. جميع الحقوق محفوظة.",
     legalLinks:[ "الشروط", "الخصوصية", "الكوكيز" ],
     currencyNote:"الأسعار بالجنيه المصري، شاملة الضريبة."

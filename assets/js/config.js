@@ -4,6 +4,16 @@
    table it points at accepts inserts from the site and nothing else.
    ========================================================================== */
 window.SH_CONFIG = {
+  /* ---- the shop's social links ----
+     One line per network, in the order they appear in the footer.
+     Add a line to add a network; delete a line to remove it everywhere.
+     url stays empty until the real handle is known: the label still shows,
+     but it is not a working link. */
+  social: [
+    { key: "instagram", url: "" },
+    { key: "tiktok", url: "" }
+  ],
+
   signupUrl: "https://knqtfsfwxfgbhseffwxo.supabase.co/rest/v1/newsletter_signups",
   signupKey: "sb_publishable_rFawM-2xYBz-mD_b1Lmocg_Ir4jk1Mk",
 

@@ -552,7 +552,7 @@ body.is-scrolled .h-brand__word{font-size:20px}
 .foot a:hover{color:var(--pink)}
 .foot__mail{color:#fff;border-bottom:1px solid var(--pink);font-weight:600}
 .foot__note{color:rgba(255,243,248,.5)}
-.foot-social a{color:var(--pale);font-weight:700;letter-spacing:.1em}
+.foot-social a,.foot-social span{color:var(--pale);font-weight:700;letter-spacing:.1em}
 .foot-bottom{max-width:var(--max);margin:40px auto 0;border-top:1px solid rgba(255,243,248,.18);color:rgba(255,243,248,.55)}
 .foot-bottom a{color:rgba(255,243,248,.7)}
 .foot-bottom a:hover{color:var(--pink)}
