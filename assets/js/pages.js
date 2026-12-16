@@ -338,6 +338,11 @@ function cartPage(){
   if(rows.length !== all.length) cart.write(rows);
   const sub = rows.reduce((a,it)=>a+byId(it.id).price*it.qty,0);
   const wa = SO.whatsapp();
+  const contact = SO.contact();
+  const pays = SO.payments();
+  const payLabels = O.payLabels || {};
+  let payKey = pays.length ? pays[0].key : "";
+  const payLabel = k => payLabels[k] || k;
 
   const itemRow = (it,i)=>{
     const p=byId(it.id), c=C.products[p.id]||{name:it.id};
@@ -385,6 +390,18 @@ function cartPage(){
         <div class="cart__sumrow cart__sumrow--muted"><span>${esc(O.delivery)}</span><span>${esc(O.deliveryTbd)}</span></div>
         <div class="cart__sumrow cart__sumrow--total"><span>${esc(O.total)}</span><b>${money(sub)}</b></div>
         <p class="cart__cod">${esc(O.cod)}</p>
+      </div>
+
+      <div class="pay" id="pay">
+        <h2 class="cart__h">${esc(O.payTitle)}</h2>
+        <div class="pay__list" role="radiogroup" aria-label="${esc(O.payTitle)}">
+          ${pays.map((p,i)=>`<label class="pay__opt${i===0?' is-on':''}">
+            <input type="radio" name="pay" value="${esc(p.key)}"${i===0?' checked':''}>
+            <span class="pay__mark" aria-hidden="true"></span>
+            <span class="pay__text">${esc(payLabel(p.key))}</span>
+          </label>`).join('')}
+        </div>
+        <p class="pay__hint" id="payhint"></p>
       </div>
 
       <form class="orderform" id="orderform" novalidate>
@@ -439,11 +456,30 @@ function cartPage(){
     if(val('gift')) lines.push(`${O.giftNote.replace(/\s*\(.*\)/,'')}: ${val('gift')}`);
     if(val('note')) lines.push(`${O.note.replace(/\s*\(.*\)/,'')}: ${val('note')}`);
     lines.push('');
-    lines.push(O.msgCod);
+    lines.push(`${O.msgPay}: ${payLabel(payKey)}`);
+    if(SO.needsTransfer(payKey)){
+      lines.push(`${O.msgPayTo}: ${contact}`);
+      lines.push(O.msgPayShot);
+    }
     return lines.join('\n');
   };
 
   const paintPreview=()=>{ if(pv) pv.textContent = buildMessage(); };
+
+  const paintPay=()=>{
+    $$('.pay__opt').forEach(l=>{
+      const inp=l.querySelector('input');
+      l.classList.toggle('is-on', !!inp && inp.checked);
+    });
+    const hint=$('#payhint');
+    if(hint) hint.innerHTML = SO.needsTransfer(payKey)
+      ? esc(String(O.payHintTransfer||'').replace('{n}','@@')).replace('@@', `<b>${esc(contact)}</b>`)
+      : esc(O.payHintCod||'');
+    paintPreview();
+  };
+  $$('.pay__opt input').forEach(inp=>inp.addEventListener('change',()=>{
+    if(inp.checked){ payKey=inp.value; paintPay(); }
+  }));
 
   const setErr=(k,msg)=>{ const e=form.querySelector(`.field__err[data-for="${k}"]`); if(e) e.textContent=msg||''; const inp=form.elements[k]; if(inp) inp.classList.toggle('is-bad', !!msg); };
 
@@ -473,7 +509,7 @@ function cartPage(){
     window.open(url,'_blank','noopener');
   });
 
-  paintPreview();
+  paintPay();
 }
 
 /* ---------- product ---------- */

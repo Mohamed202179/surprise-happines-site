@@ -20,6 +20,18 @@
       const raw = String(O.whatsapp || PH.whatsapp || "");
       return raw.replace(/\D/g,"");
     },
+    /* the number customers call, and transfer to on InstaPay / Vodafone Cash */
+    contact(){
+      return String(O.contact || "").replace(/\D/g,"");
+    },
+    /* the payment methods, straight from config, in the order they are listed */
+    payments(){
+      return Array.isArray(O.payments) ? O.payments.filter(p=>p && p.key) : [];
+    },
+    needsTransfer(key){
+      const p = (Array.isArray(O.payments)?O.payments:[]).find(x=>x && x.key===key);
+      return !!(p && p.transfer);
+    },
     governorates: GOVS,
     govName(key){ const g = GOVS.find(x=>x[0]===key); return g ? g[1] : ""; },
     fee(key){

@@ -10,11 +10,22 @@ window.SH_CONFIG = {
   /* ---- the order flow ----
      whatsapp: the shop's number, digits only, country code first (20 = Egypt).
                One edit here and every order message goes to the right place.
+     contact:  the number customers call, and the one they transfer to on
+               InstaPay or Vodafone Cash. Digits only.
+     payments: the payment methods the cart offers, in order. The first one is
+               selected by default. transfer:true means the order message also
+               carries the transfer number and asks for the screenshot.
      delivery: governorate key -> fee in EGP, e.g. { "cairo": 50, "giza": 50 }.
                Left empty on purpose: until the fees are set the cart says
                "التوصيل بيتحدد حسب المحافظة" and never invents a number. */
   order: {
     whatsapp: "201000534221",
+    contact: "01002843349",
+    payments: [
+      { key: "cod", transfer: false },
+      { key: "instapay", transfer: true },
+      { key: "vodafone", transfer: true }
+    ],
     delivery: {}
   }
 };

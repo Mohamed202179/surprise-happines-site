@@ -216,7 +216,11 @@
     title:"Bag", empty:"Your bag is empty.", emptyCta:"See the gifts",
     itemsHead:"In your bag", qty:"Qty", remove:"Remove", lineTotal:"Total",
     subtotal:"Subtotal", delivery:"Delivery", deliveryTbd:"Delivery is set by governorate",
-    total:"Total", cod:"Cash on delivery only — no online payment",
+    total:"Total", cod:"Cash on delivery, InstaPay or Vodafone Cash — no online payment",
+    payTitle:"Payment method",
+    payLabels:{ cod:"Cash on delivery", instapay:"InstaPay", vodafone:"Vodafone Cash" },
+    payHintCod:"You pay the courier when the order arrives.",
+    payHintTransfer:"Transfer to {n} and send the screenshot on the same WhatsApp so we can confirm the order.",
     formTitle:"Delivery details", formNote:"Add your details and we will confirm the order on WhatsApp.",
     name:"Name", namePh:"Full name", phone:"Mobile", phonePh:"01xxxxxxxxx",
     gov:"Governorate", govPh:"Choose your governorate",
@@ -229,8 +233,12 @@
     errPhone:"Add a valid Egyptian mobile — 11 digits starting 010, 011, 012 or 015",
     errGov:"Choose your governorate", errAddress:"Add the full address",
     msgTitle:"New order from the website", msgItems:"Order", msgCustomer:"Details",
-    msgTotal:"Total", msgCod:"Cash on delivery."
+    msgTotal:"Total", msgCod:"Cash on delivery.",
+    msgPay:"Payment method", msgPayTo:"Transfer to",
+    msgPayShot:"Send the transfer screenshot on this same WhatsApp so we can confirm the order."
   };
 
+
+  en.products["test-piece"] = { name:"Petal candle — test", desc:"Temporary product for testing the order flow" };
 
 })();
