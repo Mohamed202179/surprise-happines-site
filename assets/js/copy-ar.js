@@ -322,6 +322,7 @@ window.SH_COPY.ar = {
   };
 
   ar.bag.cardLine = "الكارت:";
+  ar.products["test-piece"] = { name:"شمعة بتلة — تجربة", desc:"منتج مؤقت لتجربة مسار الطلب" };
 
   /* ---- order flow ---- */
   ar.order = {

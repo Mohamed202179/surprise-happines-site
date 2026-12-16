@@ -211,6 +211,7 @@
   en.search.foundOne = "gift found";
   en.search.foundMany = "gifts found";
   en.bag.cardLine = "Card:";
+  en.products["test-piece"] = { name:"Petal candle — test", desc:"Temporary product for testing the order flow" };
 
   en.order = {
     title:"Bag", empty:"Your bag is empty.", emptyCta:"See the gifts",

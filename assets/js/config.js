@@ -14,7 +14,7 @@ window.SH_CONFIG = {
                Left empty on purpose: until the fees are set the cart says
                "التوصيل بيتحدد حسب المحافظة" and never invents a number. */
   order: {
-    whatsapp: "",
+    whatsapp: "201000534221",
     delivery: {}
   }
 };

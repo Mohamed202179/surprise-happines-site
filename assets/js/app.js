@@ -12,7 +12,10 @@ const C = window.SH_COPY[LANG] || window.SH_COPY.en;
 const PH = window.SH_PLACEHOLDERS || {};
 /* Colour names in the current language (data keeps them in English). */
 const colourName = c => (C.colours && C.colours[c]) || c;
-if(PH.whatsapp) C.contact.whatsapp = PH.whatsapp;
+/* one number for the whole site: config.js wins over the placeholder */
+if(window.SH_CONFIG && window.SH_CONFIG.order && window.SH_CONFIG.order.whatsapp)
+  C.contact.whatsapp = String(window.SH_CONFIG.order.whatsapp).replace(/\D/g,'');
+else if(PH.whatsapp) C.contact.whatsapp = PH.whatsapp;
 if(PH.email && C.footer) C.footer.contactEmail = PH.email;
 document.documentElement.lang = LANG;
 document.documentElement.dir = C.dir || 'ltr';
