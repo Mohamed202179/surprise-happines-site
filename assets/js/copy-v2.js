@@ -122,13 +122,13 @@
       { label:"Boxes", href:"collection.html?c=boxes" },
       { label:"Under 1,000", href:"collection.html?price=under-1000" } ]},
     { title:"Help", links:[
-      { label:"Delivery & returns", href:"index.html#delivery" },
-      { label:"Cash on delivery", href:"index.html#delivery" },
-      { label:"Care guide", href:"index.html#care" },
-      { label:"Track your order", href:"index.html#delivery" } ]},
+      { label:"Delivery & returns", href:"help.html" },
+      { label:"Cash on delivery", href:"help.html" },
+      { label:"Care guide", href:"help.html" },
+      { label:"Track your order", href:"account.html" } ]},
     { title:"Visit", links:[
-      { label:"The studio, Zamalek", href:"index.html#delivery" },
-      { label:"Opening hours", href:"index.html#delivery" },
+      { label:"Branches", href:"branches.html" },
+      { label:"Opening hours", href:"branches.html" },
       { label:"Corporate gifting", href:"collection.html?c=gifts" } ]}
   ];
   en.footer.contactNote = "We answer within a working day.";
@@ -141,6 +141,20 @@
       desc:"Shop by the occasion you are buying for, then by price. Every gift leaves wrapped in ribbon with a hand-written card." },
     product:{ title:"surprise_happines",
       desc:"Wrapped in ribbon, tagged by hand, with your card written in ink. Cash on delivery, " + SHIP_EN.toLowerCase() + "." },
+    branches:{
+      title:"Branches", eyebrow:"Come and see", lead:"A gift and accessories shop. Shipping to every governorate in Egypt, from Damietta.",
+      city:"Damietta, Egypt",
+      addressLabel:"Address", addressValue:"",
+      hoursLabel:"Opening hours", hoursValue:"",
+      pending:"We confirm it on WhatsApp",
+      call:"Call us", whatsapp:"Message us on WhatsApp", back:"See the gifts"
+    },
+    wishlist:{ title:"Wishlist — surprise_happines", desc:"The pieces you saved in this browser." },
+    account:{ title:"My details — surprise_happines", desc:"Your delivery details and orders, kept in this browser only." },
+    terms:{ title:"Terms — surprise_happines", desc:"Terms and conditions." },
+    privacy:{ title:"Privacy — surprise_happines", desc:"What we keep, and where." },
+    cookies:{ title:"Cookies — surprise_happines", desc:"What is stored in your browser, and how to clear it." },
+    help:{ title:"Help — surprise_happines", desc:"Payment, shipping to every governorate, and returns within 14 days." },
     cart:{ title:"Bag — surprise_happines",
       desc:"Your bag, with the whole order in one WhatsApp message. Cash on delivery, InstaPay or Vodafone Cash." },
     search:{ title:"Search — surprise_happines",
@@ -204,6 +218,44 @@
   en.product.deliveryTitle = "Delivery";
   en.product.deliveryNote = SHIP_EN;
 
+  en.pages = {
+    branches:{
+      title:"Branches", eyebrow:"Come and see", lead:"A gift and accessories shop. Shipping to every governorate in Egypt, from Damietta.",
+      city:"Damietta, Egypt",
+      addressLabel:"Address", addressNote:"The full address is on its way — message us on WhatsApp and we will send it and agree the handover.",
+      hoursLabel:"Opening hours", hoursNote:"Hours are being confirmed — message us on WhatsApp before you come and we will meet you.",
+      call:"Call us", whatsapp:"Message us on WhatsApp", back:"See the gifts"
+    },
+    wishlist:{
+      title:"Wishlist", eyebrow:"Kept for you", lead:"The pieces you saved in this browser. They live on this device, not on an account.",
+      empty:"Nothing saved yet.", emptyCta:"See the gifts",
+      remove:"Remove", add:"Add to bag", added:"Added to your bag"
+    },
+    account:{
+      title:"My details", eyebrow:"On this device", lead:"We keep your details in this browser only, so you do not type them every time. No account, no password.",
+      formTitle:"Delivery details", save:"Save details", saved:"Saved.",
+      ordersTitle:"Your orders from this browser", noOrders:"No saved orders yet. Your first order will appear here.",
+      reorder:"Order again", total:"Total", payment:"Payment method", clear:"Clear all orders", cleared:"Cleared."
+    },
+    help:{
+      title:"Help", eyebrow:"Delivery, payment and returns", lead:"Everything we say about delivery, payment and returns, in one place.",
+      payTitle:"Payment", payBody:"Cash on delivery, InstaPay, or Vodafone Cash to {n}. There is no online payment on the site.",
+      shipTitle:"Shipping", shipBody:"We ship to every governorate in Egypt. The delivery fee is set by governorate, and we confirm it with you on WhatsApp before the order goes out.",
+      backTitle:"Returns", backBody:"Returns and exchanges within 14 days, unworn and in its box. Opened candles and personalised pieces cannot be returned.",
+      careTitle:"Care", careBody:"Keep jewellery away from perfume, chlorine and water. Wipe porcelain by hand. Trim the wick 5 mm before each light, and never leave a candle burning alone.",
+      orderCta:"Order on WhatsApp", cartCta:"Go to the bag"
+    }
+  };
+
+  en.policy = {
+    terms:{ title:"Terms", eyebrow:"Terms and conditions", lead:"The terms we trade on.", empty:"The details will be written here.",
+      sections:[ {h:"Orders", body:""}, {h:"Payment", body:""}, {h:"Delivery", body:""}, {h:"Returns and exchanges", body:""} ] },
+    privacy:{ title:"Privacy", eyebrow:"Your privacy", lead:"What we keep, and where.", empty:"The details will be written here.",
+      sections:[ {h:"The data we keep", body:""}, {h:"Orders and WhatsApp", body:""}, {h:"Sharing data", body:""} ] },
+    cookies:{ title:"Cookies", eyebrow:"Cookies", lead:"What is stored in your browser, and how to clear it.", empty:"The details will be written here.",
+      sections:[ {h:"What we store in your browser", body:""}, {h:"How to clear it", body:""} ] }
+  };
+
   /* ---- search: by name, by occasion, by idea ---- */
   en.search.byOccasion = "Start from the occasion";
   en.search.byIdea = "Or from a gift idea";
@@ -244,5 +296,7 @@
 
 
 
+
+  en.products["test-piece"] = { name:"Petal candle — test", desc:"Temporary product for testing the order flow" };
 
 })();

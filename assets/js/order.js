@@ -5,14 +5,15 @@
   const O = CFG.order || {};
   const PH = window.SH_PLACEHOLDERS || {};
 
+  /* key, Arabic name, English name — the cart speaks the page's language */
   const GOVS = [
-    ["cairo","القاهرة"],["giza","الجيزة"],["alexandria","الإسكندرية"],["qalyubia","القليوبية"],
-    ["sharqia","الشرقية"],["dakahlia","الدقهلية"],["beheira","البحيرة"],["monufia","المنوفية"],
-    ["gharbia","الغربية"],["kafr-el-sheikh","كفر الشيخ"],["damietta","دمياط"],["port-said","بورسعيد"],
-    ["ismailia","الإسماعيلية"],["suez","السويس"],["north-sinai","شمال سيناء"],["south-sinai","جنوب سيناء"],
-    ["beni-suef","بني سويف"],["fayoum","الفيوم"],["minya","المنيا"],["assiut","أسيوط"],
-    ["sohag","سوهاج"],["qena","قنا"],["luxor","الأقصر"],["aswan","أسوان"],
-    ["red-sea","البحر الأحمر"],["new-valley","الوادي الجديد"],["matrouh","مطروح"]
+    ["cairo","القاهرة","Cairo"],["giza","الجيزة","Giza"],["alexandria","الإسكندرية","Alexandria"],["qalyubia","القليوبية","Qalyubia"],
+    ["sharqia","الشرقية","Sharqia"],["dakahlia","الدقهلية","Dakahlia"],["beheira","البحيرة","Beheira"],["monufia","المنوفية","Monufia"],
+    ["gharbia","الغربية","Gharbia"],["kafr-el-sheikh","كفر الشيخ","Kafr El-Sheikh"],["damietta","دمياط","Damietta"],["port-said","بورسعيد","Port Said"],
+    ["ismailia","الإسماعيلية","Ismailia"],["suez","السويس","Suez"],["north-sinai","شمال سيناء","North Sinai"],["south-sinai","جنوب سيناء","South Sinai"],
+    ["beni-suef","بني سويف","Beni Suef"],["fayoum","الفيوم","Fayoum"],["minya","المنيا","Minya"],["assiut","أسيوط","Assiut"],
+    ["sohag","سوهاج","Sohag"],["qena","قنا","Qena"],["luxor","الأقصر","Luxor"],["aswan","أسوان","Aswan"],
+    ["red-sea","البحر الأحمر","Red Sea"],["new-valley","الوادي الجديد","New Valley"],["matrouh","مطروح","Matrouh"]
   ];
 
   window.SH_ORDER = {
@@ -33,7 +34,7 @@
       return !!(p && p.transfer);
     },
     governorates: GOVS,
-    govName(key){ const g = GOVS.find(x=>x[0]===key); return g ? g[1] : ""; },
+    govName(key, lang){ const g = GOVS.find(x=>x[0]===key); return g ? (lang==='en'?g[2]:g[1]) : ""; },
     fee(key){
       const v = (O.delivery || {})[key];
       return (typeof v === "number" && v >= 0) ? v : null;

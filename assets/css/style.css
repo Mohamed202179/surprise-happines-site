@@ -1547,3 +1547,40 @@ html[lang="ar"] .flt-opt.is-on{font-weight:800}
   .h-brand__word{font-size:15px}
   .h-brand__logo{height:28px}
 }
+
+/* ---------- the simple pages: branches, wishlist, my details, help ---------- */
+.pgs{padding:26px var(--pad) 70px}
+.pgs__in{max-width:760px;margin:0 auto}
+.pgs__lead{margin:10px 0 22px;font-size:15px;line-height:1.7;color:var(--ink2)}
+.pgs__h{margin:32px 0 12px}
+.pgs__cta{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 8px}
+.pgs__back{margin-top:24px}
+.pgs__clear{margin-top:14px;display:inline-block}
+.pgcard{border:var(--bd);border-radius:16px;background:var(--paper);padding:16px 18px;margin-bottom:6px}
+.pgcard__row{display:flex;justify-content:space-between;gap:14px;align-items:baseline;padding:6px 0}
+.pgcard__k{font-size:12.5px;color:var(--ink2)}
+.pgcard__v{font-size:15px}
+.pgcard__note{margin:2px 0 10px;font-size:12.5px;line-height:1.6;color:var(--muted)}
+.pgsec{border-top:1px solid var(--line);padding:18px 0 4px}
+.pgsec h2{font-family:var(--serif);font-weight:800;font-size:18px;margin:0 0 8px}
+.pgsec p{margin:0;font-size:14px;line-height:1.75;color:var(--ink2)}
+.wlist{display:grid;gap:12px}
+.wrow{display:flex;gap:14px;border:var(--bd);border-radius:16px;background:var(--paper);padding:12px}
+.wrow__media{flex:0 0 auto;width:84px;height:84px;border-radius:12px;overflow:hidden;background:var(--ground)}
+.wrow__media img{width:100%;height:100%;object-fit:cover}
+.wrow__mid{flex:1;min-width:0;display:grid;gap:4px;align-content:start}
+.wrow__name{font-size:14.5px;font-weight:700}
+.wrow__price{font-size:13.5px;color:var(--ink2)}
+.wrow__acts{display:flex;gap:10px;align-items:center;margin-top:6px}
+.wrow__rm{font-size:12px;color:var(--muted);text-decoration:underline;padding:8px 4px}
+.btn--sm{height:36px;padding:0 16px;font-size:11.5px}
+.olist{display:grid;gap:10px}
+.orow{border:var(--bd);border-radius:16px;background:var(--paper);padding:14px 16px;display:grid;gap:6px}
+.orow--empty{color:var(--muted);font-size:13px}
+.orow__top{display:flex;justify-content:space-between;gap:12px;font-size:13.5px}
+.orow__items{font-size:12.5px;color:var(--ink2);line-height:1.6}
+.orow__meta{font-size:12px;color:var(--muted)}
+.pgform{max-width:520px}
+.pgform__ok{margin:0;font-size:12.5px;color:var(--pink-d);font-weight:700}
+.pgcard__v.is-empty{font-weight:500;color:var(--muted);font-size:13px}
+.pgs__empty{margin:0 0 18px;font-size:13.5px;color:var(--muted)}

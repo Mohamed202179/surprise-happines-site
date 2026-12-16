@@ -1,6 +1,6 @@
 /* Page renderers. All strings come from copy.js. */
 (function(){
-const {C,P,byId,money,card,wireCards,cart,ICON,img,esc,$,$$} = window.SH;
+const {C,P,byId,money,card,wireCards,cart,wish,ICON,img,esc,$,$$} = window.SH;
 const q = new URLSearchParams(location.search);
 
 /* ---------- shared chrome ---------- */
@@ -12,9 +12,9 @@ function mobileMenu(){
     <div class="mmenu__body">${rows}
       <div class="mmenu__cats"><span class="mm-lbl mm-lbl--pad">${esc(C.collection.filterType)}</span>${['gifts','bags','accessories','perfumes','flowers','mugs','boxes'].map(k=>`<a href="collection.html?c=${k}" style="display:block;padding:11px 16px;font-size:14.5px;color:var(--ink)">${esc(C.collection.titles[k])}</a>`).join('')}</div>
       <div class="mmenu__group">
-        <a href="#">${ICON.heart}${esc(C.header.wishlist)}</a>
-        <a href="#">${ICON.user}${esc(C.header.account)}</a>
-        <a href="#">${ICON.pin}${esc(C.header.stores)}</a>
+        <a href="wishlist.html">${ICON.heart}${esc(C.header.wishlist)}</a>
+        <a href="account.html">${ICON.user}${esc(C.header.account)}</a>
+        <a href="branches.html">${ICON.pin}${esc(C.header.stores)}</a>
       </div></div>
     <div class="mmenu__panel" id="mpanel"></div>`;
   document.body.appendChild(d);
@@ -412,7 +412,7 @@ function cartPage(){
         <div class="field"><label for="of-phone">${esc(O.phone)}</label>
           <input id="of-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="16" placeholder="${esc(O.phonePh)}"><span class="field__err" data-for="phone"></span></div>
         <div class="field"><label for="of-gov">${esc(O.gov)}</label>
-          <select id="of-gov" name="gov"><option value="">${esc(O.govPh)}</option>${SO.governorates.map(g=>`<option value="${g[0]}">${esc(g[1])}</option>`).join('')}</select>
+          <select id="of-gov" name="gov"><option value="">${esc(O.govPh)}</option>${SO.governorates.map(g=>`<option value="${g[0]}">${esc(window.SH.LANG==='en'?g[2]:g[1])}</option>`).join('')}</select>
           <span class="field__err" data-for="gov"></span></div>
         <div class="field"><label for="of-address">${esc(O.address)}</label>
           <textarea id="of-address" name="address" rows="3" maxlength="220" placeholder="${esc(O.addressPh)}"></textarea><span class="field__err" data-for="address"></span></div>
@@ -434,6 +434,11 @@ function cartPage(){
   document.title = `${O.title} — ${C.brand.wordmark}`;
 
   const form=$('#orderform'), pv=$('#orderpreview');
+  /* the details saved on «بياناتي» fill the form, so a repeat buyer types nothing */
+  try{
+    const me=JSON.parse(localStorage.getItem('sh-me')||'null');
+    if(me) ['name','phone','gov','address'].forEach(k=>{ if(form.elements[k] && !form.elements[k].value && me[k]) form.elements[k].value=me[k]; });
+  }catch(e){}
   const val=n=>{ const el=form.elements[n]; return el?String(el.value||'').trim():''; };
 
   const buildMessage = ()=>{
@@ -451,7 +456,7 @@ function cartPage(){
     lines.push(`${O.msgCustomer}:`);
     lines.push(`${O.name}: ${val('name')||'—'}`);
     lines.push(`${O.phone}: ${val('phone')||'—'}`);
-    lines.push(`${O.gov}: ${SO.govName(val('gov'))||'—'}`);
+    lines.push(`${O.gov}: ${SO.govName(val('gov'),window.SH.LANG)||'—'}`);
     lines.push(`${O.address}: ${val('address')||'—'}`);
     if(val('gift')) lines.push(`${O.giftNote.replace(/\s*\(.*\)/,'')}: ${val('gift')}`);
     if(val('note')) lines.push(`${O.note.replace(/\s*\(.*\)/,'')}: ${val('note')}`);
@@ -505,12 +510,167 @@ function cartPage(){
     if(val('address').length<5){ setErr('address',O.errAddress); ok=false; } else setErr('address','');
     if(!ok){ const first=form.querySelector('.is-bad'); if(first) first.focus(); return; }
     paintPreview();
-    const url=`https://wa.me/${wa}?text=${encodeURIComponent(buildMessage())}`;
+    const msg=buildMessage();
+    /* keep the order and the details in this browser: «بياناتي» lists them */
+    try{
+      const order={ts:Date.now(), items:rows.map(it=>({id:it.id,qty:it.qty,colour:it.colour})), total:sub, pay:payKey, msg};
+      const all=JSON.parse(localStorage.getItem('sh-orders')||'[]');
+      all.unshift(order);
+      localStorage.setItem('sh-orders', JSON.stringify(all.slice(0,10)));
+      localStorage.setItem('sh-me', JSON.stringify({name:val('name'),phone:val('phone'),gov:val('gov'),address:val('address')}));
+    }catch(err){}
+    const url=`https://wa.me/${wa}?text=${encodeURIComponent(msg)}`;
     window.open(url,'_blank','noopener');
   });
 
   paintPay();
 }
+
+/* ---------- the simple pages: branches, wishlist, my details, help ---------- */
+function simplePage(title, bodyHtml){
+  return `<section class="plp-banner plp-banner--slim"><div class="plp-banner__in">
+    <div class="crumbs"><a href="index.html">${esc(C.a11y.home)}</a><span>/</span><span>${esc(title)}</span></div>
+    <h1>${esc(title)}</h1></div></section>
+  <section class="pgs"><div class="pgs__in">${bodyHtml}</div></section>`;
+}
+const waHref = txt => `https://wa.me/${C.contact.whatsapp}?text=${encodeURIComponent(txt)}`;
+
+function branchesPage(){
+  const Pg = C.pages.branches;
+  const row = (label,value)=>`<div class="pgcard__row"><span class="pgcard__k">${esc(label)}</span>
+      <b class="pgcard__v${value?'':' is-empty'}">${esc(value||Pg.pending)}</b></div>`;
+  const map = Pg.addressValue
+    ? `<a class="btn btn--oline" href="https://maps.google.com/?q=${encodeURIComponent(Pg.addressValue+' '+Pg.city)}" target="_blank" rel="noopener">${esc(Pg.mapLabel||'Map')}</a>`
+    : '';
+  $('#app').innerHTML = simplePage(Pg.title, `
+    <span class="eyebrow">${esc(Pg.eyebrow)}</span>
+    <p class="pgs__lead">${esc(Pg.lead)}</p>
+    <div class="pgcard">
+      <div class="pgcard__row"><span class="pgcard__k">${esc(C.header.stores)}</span><b class="pgcard__v">${esc(Pg.city)}</b></div>
+      ${row(Pg.addressLabel, Pg.addressValue)}
+      ${row(Pg.hoursLabel, Pg.hoursValue)}
+    </div>
+    <div class="pgs__cta">
+      <a class="btn btn--wa" href="${waHref(C.contact.waText)}" target="_blank" rel="noopener">${ICON.wa}${esc(Pg.whatsapp)}</a>
+      <a class="btn btn--oline" href="tel:${esc(window.SH_CONFIG.order.contact)}">${esc(Pg.call)}</a>
+      ${map}
+    </div>
+    <p class="pgs__back"><a class="link-u" href="collection.html">${esc(Pg.back)}</a></p>`);
+  document.title = `${Pg.title} — ${C.brand.wordmark}`;
+}
+
+function wishlistPage(){
+  const Pg = C.pages.wishlist;
+  const ids = wish.read();
+  if(!ids.length){
+    $('#app').innerHTML = `<section class="plp-banner plp-banner--slim"><div class="plp-banner__in">
+        <div class="crumbs"><a href="index.html">${esc(C.a11y.home)}</a><span>/</span><span>${esc(Pg.title)}</span></div>
+        <h1>${esc(Pg.title)}</h1></div></section>
+      <section class="plp-empty"><div class="plp-empty__in">
+        <span class="eyebrow">${esc(Pg.eyebrow)}</span>
+        <h2>${esc(Pg.empty)}</h2>
+        <a class="btn btn--dark" href="collection.html">${esc(Pg.emptyCta)}</a></div></section>`;
+    document.title = `${Pg.title} — ${C.brand.wordmark}`;
+    return;
+  }
+  const rows = ids.map(id=>{
+    const p=byId(id), c=C.products[p.id]||{name:p.id,desc:''};
+    return `<li class="wrow" data-id="${esc(p.id)}">
+      <a class="wrow__media" href="product.html?p=${esc(p.id)}"><img src="${img(p.img)}" alt="${esc(c.name)}"></a>
+      <div class="wrow__mid">
+        <a class="wrow__name" href="product.html?p=${esc(p.id)}">${esc(c.name)}</a>
+        <span class="wrow__price">${money(p.price)}</span>
+        <div class="wrow__acts">
+          <button class="btn btn--dark btn--sm" data-add="${esc(p.id)}">${esc(Pg.add)}</button>
+          <button class="wrow__rm" data-rm="${esc(p.id)}">${esc(Pg.remove)}</button>
+        </div>
+      </div>
+    </li>`;
+  }).join('');
+  $('#app').innerHTML = simplePage(Pg.title, `
+    <span class="eyebrow">${esc(Pg.eyebrow)}</span>
+    <p class="pgs__lead">${esc(Pg.lead)}</p>
+    <ul class="wlist">${rows}</ul>
+    <p class="pgs__back"><a class="link-u" href="collection.html">${esc(Pg.emptyCta)}</a></p>`);
+  document.title = `${Pg.title} — ${C.brand.wordmark}`;
+  $$('[data-add]').forEach(b=>b.onclick=()=>{ const p=byId(b.dataset.add); cart.add(p.id, p.colours[0]); b.textContent=Pg.added; setTimeout(()=>{b.textContent=Pg.add;},1400); });
+  $$('[data-rm]').forEach(b=>b.onclick=()=>{ wish.write(wish.read().filter(id=>id!==b.dataset.rm)); wishlistPage(); });
+}
+
+function accountPage(){
+  const Pg = C.pages.account, SO = window.SH_ORDER;
+  const me = (()=>{ try{ return JSON.parse(localStorage.getItem('sh-me')||'null')||{}; }catch(e){ return {}; } })();
+  const orders = (()=>{ try{ return JSON.parse(localStorage.getItem('sh-orders')||'[]'); }catch(e){ return []; } })();
+  const fmtDate = ts => new Date(ts).toLocaleDateString(window.SH.LANG==='ar'?'ar-EG':'en-GB',{day:'numeric',month:'long',year:'numeric'});
+  const orderRows = orders.length ? orders.map((o,i)=>`<li class="orow">
+      <div class="orow__top"><b>${esc(fmtDate(o.ts))}</b><span>${money(o.total)}</span></div>
+      <p class="orow__items">${o.items.map(it=>{const p=byId(it.id); const c=p?(C.products[p.id]||{name:it.id}):null; return c?`${esc(c.name)} × ${it.qty}`:'';}).filter(Boolean).join(' · ')}</p>
+      <p class="orow__meta">${esc(Pg.payment)}: ${esc((C.order.payLabels||{})[o.pay]||o.pay)}</p>
+      <a class="btn btn--wa btn--sm" href="${waHref(o.msg||'')}" target="_blank" rel="noopener">${ICON.wa}${esc(Pg.reorder)}</a>
+    </li>`).join('') : `<li class="orow orow--empty">${esc(Pg.noOrders)}</li>`;
+  $('#app').innerHTML = simplePage(Pg.title, `
+    <span class="eyebrow">${esc(Pg.eyebrow)}</span>
+    <p class="pgs__lead">${esc(Pg.lead)}</p>
+    <form class="orderform pgform" id="meform" novalidate>
+      <h2 class="cart__h">${esc(Pg.formTitle)}</h2>
+      <div class="field"><label for="me-name">${esc(C.order.name)}</label>
+        <input id="me-name" name="name" type="text" autocomplete="name" maxlength="60" value="${esc(me.name||'')}" placeholder="${esc(C.order.namePh)}"></div>
+      <div class="field"><label for="me-phone">${esc(C.order.phone)}</label>
+        <input id="me-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="16" value="${esc(me.phone||'')}" placeholder="${esc(C.order.phonePh)}"></div>
+      <div class="field"><label for="me-gov">${esc(C.order.gov)}</label>
+        <select id="me-gov" name="gov"><option value="">${esc(C.order.govPh)}</option>${SO.governorates.map(g=>`<option value="${g[0]}"${me.gov===g[0]?' selected':''}>${esc(window.SH.LANG==='en'?g[2]:g[1])}</option>`).join('')}</select></div>
+      <div class="field"><label for="me-address">${esc(C.order.address)}</label>
+        <textarea id="me-address" name="address" rows="3" maxlength="220" placeholder="${esc(C.order.addressPh)}">${esc(me.address||'')}</textarea></div>
+      <button class="btn btn--dark btn--full" type="submit">${esc(Pg.save)}</button>
+      <p class="pgform__ok" id="meok" hidden>${esc(Pg.saved)}</p>
+    </form>
+    <h2 class="cart__h pgs__h">${esc(Pg.ordersTitle)}</h2>
+    <ul class="olist">${orderRows}</ul>
+    ${orders.length?`<button class="link-u pgs__clear" id="clearorders">${esc(Pg.clear)}</button>`:''}
+    <p class="pgs__back"><a class="link-u" href="cart.html">${esc(C.order.title)}</a></p>`);
+  document.title = `${Pg.title} — ${C.brand.wordmark}`;
+  const f=$('#meform');
+  f.addEventListener('submit',e=>{
+    e.preventDefault();
+    const v=n=>String(f.elements[n].value||'').trim();
+    try{ localStorage.setItem('sh-me', JSON.stringify({name:v('name'),phone:v('phone'),gov:v('gov'),address:v('address')})); }catch(err){}
+    const ok=$('#meok'); if(ok){ ok.hidden=false; setTimeout(()=>{ ok.hidden=true; },2000); }
+  });
+  const cl=$('#clearorders');
+  if(cl) cl.onclick=()=>{ try{ localStorage.removeItem('sh-orders'); }catch(e){} accountPage(); };
+}
+
+function helpPage(){
+  const Pg = C.pages.help, n = String(window.SH_CONFIG.order.contact);
+  const block = (t,b)=>`<div class="pgsec"><h2>${esc(t)}</h2><p>${esc(b)}</p></div>`;
+  $('#app').innerHTML = simplePage(Pg.title, `
+    <span class="eyebrow">${esc(Pg.eyebrow)}</span>
+    <p class="pgs__lead">${esc(Pg.lead)}</p>
+    ${block(Pg.payTitle, String(Pg.payBody).replace('{n}', n))}
+    ${block(Pg.shipTitle, Pg.shipBody)}
+    ${block(Pg.backTitle, Pg.backBody)}
+    ${block(Pg.careTitle, Pg.careBody)}
+    <div class="pgs__cta">
+      <a class="btn btn--wa" href="${waHref(C.contact.waText)}" target="_blank" rel="noopener">${ICON.wa}${esc(Pg.orderCta)}</a>
+      <a class="btn btn--oline" href="cart.html">${esc(Pg.cartCta)}</a>
+    </div>`);
+  document.title = `${Pg.title} — ${C.brand.wordmark}`;
+}
+
+function policyPage(key){
+  const Pg = C.policy[key];
+  const filled = Pg.sections.some(x=>x.body && String(x.body).trim());
+  const body = Pg.sections.map(x=>`<div class="pgsec"><h2>${esc(x.h)}</h2>${x.body?`<p>${esc(x.body)}</p>`:''}</div>`).join('');
+  $('#app').innerHTML = simplePage(Pg.title, `
+    <span class="eyebrow">${esc(Pg.eyebrow)}</span>
+    <p class="pgs__lead">${esc(Pg.lead)}</p>
+    ${filled?'':`<p class="pgs__empty">${esc(Pg.empty)}</p>`}
+    ${body}`);
+  document.title = `${Pg.title} — ${C.brand.wordmark}`;
+}
+function termsPage(){ policyPage('terms'); }
+function privacyPage(){ policyPage('privacy'); }
+function cookiesPage(){ policyPage('cookies'); }
 
 /* ---------- product ---------- */
 function product(){
@@ -704,7 +864,8 @@ document.addEventListener('DOMContentLoaded',()=>{
   window.SH.renderHeader(); window.SH.renderFooter(); window.SH.renderDrawer();
   mobileMenu(); newsletter(); scrollHeader();
   const page=document.body.dataset.page;
-  ({home,collection,product,search,cart:cartPage}[page]||(()=>{}))();
+  ({home,collection,product,search,cart:cartPage,branches:branchesPage,wishlist:wishlistPage,account:accountPage,help:helpPage,
+    terms:termsPage,privacy:privacyPage,cookies:cookiesPage}[page]||(()=>{}))();
   heroVideo();
 });
 })();

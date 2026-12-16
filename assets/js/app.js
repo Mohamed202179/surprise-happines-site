@@ -72,6 +72,16 @@ const cart = {
   },
   remove(i){ const v=this.read(); v.splice(i,1); this.write(v); }
 };
+/* saved pieces, kept in this browser only — no account, no server */
+const wish = {
+  key:'sh-wish',
+  read(){ try{ const v=JSON.parse(localStorage.getItem(this.key)||'[]'); return Array.isArray(v)?v.filter(id=>byId(id)):[]; }catch(e){ return []; } },
+  write(v){ try{ localStorage.setItem(this.key, JSON.stringify(v)); }catch(e){} paintWish(); },
+  has(id){ return this.read().includes(id); },
+  toggle(id){ const v=this.read(); const i=v.indexOf(id); if(i>-1) v.splice(i,1); else v.push(id); this.write(v); return v.includes(id); }
+};
+function paintWish(){ $$('.card__wish').forEach(b=>{ const on=b.dataset.wish?wish.has(b.dataset.wish):false; b.classList.toggle('is-on',on); b.setAttribute('aria-pressed',on?'true':'false'); }); }
+
 function paintCount(){ const n=cart.read().reduce((a,b)=>a+b.qty,0); $$('.bag-count').forEach(e=>{ e.textContent=n; e.style.display=n?'block':'none'; }); }
 
 /* ---------------- header ---------------- */
@@ -101,6 +111,7 @@ function renderHeader(){
       <button class="icon-btn burger" aria-label="${esc(C.a11y.openMenu)}">${ICON.menu}</button>
       <a class="langswitch" href="${langHref()}" hreflang="${LANG==='ar'?'en':'ar'}" aria-label="${esc(C.langSwitch.label)}">${esc(C.langSwitch.other)}</a>
       <a class="h-wa" href="https://wa.me/${esc(C.contact.whatsapp)}?text=${encodeURIComponent(C.contact.waText)}" target="_blank" rel="noopener">${ICON.wa}<span class="txt">${esc(C.header.whatsapp)}</span></a>
+      <a class="icon-btn wish" href="wishlist.html" aria-label="${esc(C.header.wishlist)}">${ICON.heart}</a>
       <a class="icon-btn" href="search.html" aria-label="${esc(C.header.search)}">${ICON.search}</a>
       <button class="icon-btn js-bag" aria-label="${esc(C.header.bag)}">${ICON.bag}<span class="bag-count" style="display:none">0</span></button>
     </div>
@@ -160,7 +171,7 @@ function renderFooter(){
       <p class="foot__note">${esc(C.contact.whatsappNote)}</p>
       <div class="foot-social" style="margin-top:16px">${socialLinks()}</div></div></div>
   <div class="foot-bottom"><span>${esc(f.legal)}</span><span>${esc(f.currencyNote)}</span>
-    <ul>${f.legalLinks.map(l=>`<li><a href="#">${esc(l)}</a></li>`).join('')}</ul></div>`;
+    <ul>${f.legalLinks.map((l,i)=>`<li><a href="${['terms.html','privacy.html','cookies.html'][i]||'terms.html'}">${esc(l)}</a></li>`).join('')}</ul></div>`;
   document.body.appendChild(el);
 }
 
@@ -195,7 +206,7 @@ function card(p, i){
   return `<article class="card">
     <div class="card__media">
       <a href="product.html?p=${p.id}"><img src="${img(p.img)}" alt="${esc(c.name)}" loading="eager"></a>
-      <button class="card__wish" aria-label="${esc(C.product.wishlist)}">${ICON.heart}</button>
+      <button class="card__wish${wish.has(p.id)?' is-on':''}" data-wish="${esc(p.id)}" aria-pressed="${wish.has(p.id)?'true':'false'}" aria-label="${esc(C.product.wishlist)}">${ICON.heart}</button>
       ${p.colours.length>1?`<span class="card__pill">${p.colours.length} ${esc(C.card.colours)}</span>`:''}
       <span class="card__tag">${ICON.heart}${esc(C.card.included)}</span>
       <button class="card__quick" data-quick="${p.id}">${esc(C.card.quick)}</button>
@@ -208,7 +219,7 @@ function card(p, i){
     </div></article>`;
 }
 function wireCards(root=document){
-  $$('.card__wish', root).forEach(b=>b.onclick=e=>{ e.preventDefault(); b.classList.toggle('is-on'); });
+  $$('.card__wish', root).forEach(b=>b.onclick=e=>{ e.preventDefault(); e.stopPropagation(); const on=wish.toggle(b.dataset.wish); b.classList.toggle('is-on',on); b.setAttribute('aria-pressed',on?'true':'false'); });
   $$('[data-quick]', root).forEach(b=>b.onclick=e=>{ e.preventDefault(); const p=byId(b.dataset.quick); cart.add(p.id, p.colours[0]); });
 }
 /* ---------------- filtering shared by collection, search and the home tiles ---------------- */
@@ -228,5 +239,5 @@ function filterProducts({cat,occ,price}={}){
     return true;
   });
 }
-window.SH = { C, LANG, PAGE, P, byId, money, card, wireCards, cart, ICON, img, esc, $, $$, renderHeader, renderFooter, renderDrawer, openDrawer, closeDrawer, OCCASIONS, PRICE_BANDS, inBand, filterProducts, colourName };
+window.SH = { C, LANG, PAGE, P, byId, money, card, wireCards, cart, wish, paintWish, ICON, img, esc, $, $$, renderHeader, renderFooter, renderDrawer, openDrawer, closeDrawer, OCCASIONS, PRICE_BANDS, inBand, filterProducts, colourName };
 })();
