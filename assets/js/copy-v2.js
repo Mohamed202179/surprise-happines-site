@@ -220,7 +220,7 @@
     payTitle:"Payment method",
     payLabels:{ cod:"Cash on delivery", instapay:"InstaPay", vodafone:"Vodafone Cash" },
     payHintCod:"You pay the courier when the order arrives.",
-    payHintTransfer:"Transfer to {n} and send the screenshot on the same WhatsApp so we can confirm the order.",
+    payHintTransfer:"Transfer to {n} and send the screenshot on the order WhatsApp so we can confirm the order.",
     formTitle:"Delivery details", formNote:"Add your details and we will confirm the order on WhatsApp.",
     name:"Name", namePh:"Full name", phone:"Mobile", phonePh:"01xxxxxxxxx",
     gov:"Governorate", govPh:"Choose your governorate",
@@ -235,9 +235,11 @@
     msgTitle:"New order from the website", msgItems:"Order", msgCustomer:"Details",
     msgTotal:"Total", msgCod:"Cash on delivery.",
     msgPay:"Payment method", msgPayTo:"Transfer to",
-    msgPayShot:"Send the transfer screenshot on this same WhatsApp so we can confirm the order."
+    msgPayShot:"Send the transfer screenshot in this same chat so we can confirm the order."
   };
 
 
+
+  en.products["test-piece"] = { name:"Petal candle — test", desc:"Temporary product for testing the order flow" };
 
 })();
