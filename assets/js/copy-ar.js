@@ -367,6 +367,5 @@ window.SH_COPY.ar = {
   };
 
 
-  ar.products["test-piece"] = { name:"شمعة بتلة — تجربة", desc:"منتج مؤقت لتجربة مسار الطلب" };
 
 })();
