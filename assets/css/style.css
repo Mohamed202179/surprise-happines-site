@@ -1513,3 +1513,7 @@ html[lang="ar"] .flt-opt.is-on{font-weight:800}
 .pay__text{font-size:13.5px;font-weight:700;color:var(--ink)}
 .pay__hint{margin:9px 0 0;font-size:12px;color:var(--ink2);line-height:1.55}
 .pay__hint b{color:var(--pink-d);font-weight:800;direction:ltr;unicode-bidi:embed;letter-spacing:.02em}
+
+/* a social network with a url is a link, without one a plain label: same size,
+   same spacing, same weight, so the row never shifts when a handle arrives */
+.foot .foot-social a,.foot .foot-social span{display:inline-block;padding:0;font-size:15px;line-height:1.7;text-transform:none}
