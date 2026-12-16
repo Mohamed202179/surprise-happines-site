@@ -141,6 +141,8 @@
       desc:"Shop by the occasion you are buying for, then by price. Every gift leaves wrapped in ribbon with a hand-written card." },
     product:{ title:"surprise_happines",
       desc:"Wrapped in ribbon, tagged by hand, with your card written in ink. Cash on delivery, " + SHIP_EN.toLowerCase() + "." },
+    cart:{ title:"Bag — surprise_happines",
+      desc:"Your bag, with the whole order in one WhatsApp message. Cash on delivery, InstaPay or Vodafone Cash." },
     search:{ title:"Search — surprise_happines",
       desc:"Search by name, by occasion or by gift idea." }
   };
@@ -241,5 +243,7 @@
 
 
 
+
+  en.products["test-piece"] = { name:"Petal candle — test", desc:"Temporary product for testing the order flow" };
 
 })();

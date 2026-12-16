@@ -408,18 +408,18 @@ function cartPage(){
         <h2 class="cart__h">${esc(O.formTitle)}</h2>
         <p class="orderform__note">${esc(O.formNote)}</p>
         <div class="field"><label for="of-name">${esc(O.name)}</label>
-          <input id="of-name" name="name" type="text" autocomplete="name" placeholder="${esc(O.namePh)}"><span class="field__err" data-for="name"></span></div>
+          <input id="of-name" name="name" type="text" autocomplete="name" maxlength="60" placeholder="${esc(O.namePh)}"><span class="field__err" data-for="name"></span></div>
         <div class="field"><label for="of-phone">${esc(O.phone)}</label>
-          <input id="of-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="${esc(O.phonePh)}"><span class="field__err" data-for="phone"></span></div>
+          <input id="of-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="16" placeholder="${esc(O.phonePh)}"><span class="field__err" data-for="phone"></span></div>
         <div class="field"><label for="of-gov">${esc(O.gov)}</label>
           <select id="of-gov" name="gov"><option value="">${esc(O.govPh)}</option>${SO.governorates.map(g=>`<option value="${g[0]}">${esc(g[1])}</option>`).join('')}</select>
           <span class="field__err" data-for="gov"></span></div>
         <div class="field"><label for="of-address">${esc(O.address)}</label>
-          <textarea id="of-address" name="address" rows="3" placeholder="${esc(O.addressPh)}"></textarea><span class="field__err" data-for="address"></span></div>
+          <textarea id="of-address" name="address" rows="3" maxlength="220" placeholder="${esc(O.addressPh)}"></textarea><span class="field__err" data-for="address"></span></div>
         <div class="field"><label for="of-gift">${esc(O.giftNote)}</label>
-          <textarea id="of-gift" name="gift" rows="2" placeholder="${esc(O.giftNotePh)}"></textarea></div>
+          <textarea id="of-gift" name="gift" rows="2" maxlength="200" placeholder="${esc(O.giftNotePh)}"></textarea></div>
         <div class="field"><label for="of-note">${esc(O.note)}</label>
-          <textarea id="of-note" name="note" rows="2" placeholder="${esc(O.notePh)}"></textarea></div>
+          <textarea id="of-note" name="note" rows="2" maxlength="300" placeholder="${esc(O.notePh)}"></textarea></div>
         <button class="btn btn--wa btn--full" id="of-send" type="submit">${ICON.wa}${esc(O.confirm)}</button>
       </form>
     </div>
@@ -487,7 +487,7 @@ function cartPage(){
     const i=+li.dataset.i;
     li.querySelectorAll('.qtybtn').forEach(b=>b.onclick=()=>{
       const v=cart.read(); const it=v[i]; if(!it) return;
-      if(b.dataset.op==='inc') it.qty++; else it.qty=Math.max(1,it.qty-1);
+      if(b.dataset.op==='inc') it.qty=Math.min(typeof QTY_MAX==='number'?QTY_MAX:99, it.qty+1); else it.qty=Math.max(1,it.qty-1);
       cart.write(v); cartPage();
     });
     const rm=li.querySelector('.cartrow__rm');
@@ -538,9 +538,8 @@ function product(){
 
   $('#app').innerHTML=`
   <section class="pdp"><div class="pdp__in">
-    <div class="pdp__thumbs">${[0,1,2,3].map(i=>`<button class="${i===0?'is-on':''}"><img src="${img(p.img)}" alt=""></button>`).join('')}</div>
-    <div class="pdp__stage"><img src="${img(p.img)}" alt="${esc(c.name)}" id="stageimg">
-      <button class="pdp__arrow pdp__arrow--prev">${ICON.arrowL}</button><button class="pdp__arrow pdp__arrow--next">${ICON.arrowR}</button></div>
+    <div class="pdp__thumbs">${`<button class="is-on"><img src="${img(p.img)}" alt=""></button>`}</div>
+    <div class="pdp__stage"><img src="${img(p.img)}" alt="${esc(c.name)}" id="stageimg"></div>
     <div class="pdp__info">
       <div class="crumbs"><a href="index.html">${esc(C.a11y.home)}</a><span>/</span><a href="collection.html?c=${esc(p.cats[0])}">${esc(catLabel)}</a><span>/</span><span>${esc(c.name)}</span></div>
       <h1 class="pdp__title">${esc(c.name)}</h1><p class="pdp__desc">${esc(c.desc)}</p><p class="pdp__price">${money(p.price)}</p>

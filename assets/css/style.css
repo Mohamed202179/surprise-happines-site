@@ -1517,3 +1517,12 @@ html[lang="ar"] .flt-opt.is-on{font-weight:800}
 /* a social network with a url is a link, without one a plain label: same size,
    same spacing, same weight, so the row never shifts when a handle arrives */
 .foot .foot-social a,.foot .foot-social span{display:inline-block;padding:0;font-size:15px;line-height:1.7;text-transform:none}
+
+/* ---------- hit areas: keep the look, give fingers the 44px they need ---------- */
+.icon-btn::after,.burger::after{content:"";position:absolute;inset:-9px}
+.qtybtn{position:relative}
+.qtybtn::after{content:"";position:absolute;inset:-7px}
+.cartrow__rm{position:relative}
+.cartrow__rm::after{content:"";position:absolute;inset:-12px -8px}
+.plp-chip{position:relative}
+.plp-chip::after{content:"";position:absolute;inset:-11px 0}

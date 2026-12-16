@@ -19,6 +19,11 @@ else if(PH.whatsapp) C.contact.whatsapp = PH.whatsapp;
 if(PH.email && C.footer) C.footer.contactEmail = PH.email;
 document.documentElement.lang = LANG;
 document.documentElement.dir = C.dir || 'ltr';
+/* the skip link is in the page shell, so it takes its words from the copy deck */
+{
+  const sk = document.querySelector('.skip');
+  if(sk && C.a11y && C.a11y.skip) sk.textContent = C.a11y.skip;
+}
 if(C.meta && C.meta[PAGE]){
   document.title = C.meta[PAGE].title;
   const md = document.querySelector('meta[name="description"]');
@@ -30,6 +35,8 @@ const img = n => `assets/img/${n}.jpg`;
 const money = n => n.toLocaleString(LANG==='ar'?'ar-EG':'en-US') + (LANG==='ar'?' جنيه':' EGP');
 const esc = s => String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const byId = id => P.find(p=>p.id===id);
+/* one order, one message: a quantity cap keeps the WhatsApp link sane */
+const QTY_MAX = 99;
 
 const ICON = {
   heart:'<svg viewBox="0 0 24 24"><path d="M12 20s-7-4.6-7-9.6A4.4 4.4 0 0 1 12 7a4.4 4.4 0 0 1 7 3.4C19 15.4 12 20 12 20z"/></svg>',
@@ -60,7 +67,7 @@ const cart = {
     const v=this.read();
     const key=JSON.stringify(card||null);
     const k=v.find(x=>x.id===id&&x.colour===colour&&JSON.stringify(x.card||null)===key);
-    if(k) k.qty++; else v.push({id,colour,qty:1,card:card||null});
+    if(k) k.qty = Math.min(QTY_MAX, k.qty+1); else v.push({id,colour,qty:1,card:card||null});
     this.write(v); openDrawer();
   },
   remove(i){ const v=this.read(); v.splice(i,1); this.write(v); }
@@ -68,6 +75,15 @@ const cart = {
 function paintCount(){ const n=cart.read().reduce((a,b)=>a+b.qty,0); $$('.bag-count').forEach(e=>{ e.textContent=n; e.style.display=n?'block':'none'; }); }
 
 /* ---------------- header ---------------- */
+/* the language toggle stays on the page you are reading: same file, same query,
+   only lang swapped, so a filtered collection or an open product survives it */
+function langHref(){
+  const other = LANG==='ar' ? 'en' : 'ar';
+  const params = new URLSearchParams(location.search);
+  params.set('lang', other);
+  const page = (location.pathname.split('/').pop() || 'index.html');
+  return `${page}?${params.toString()}`;
+}
 function renderHeader(){
   const ann = C.announcement.map((t,i)=>`<div class="ann__item${i===0?' is-on':''}">${esc(t)}</div>`).join('');
   const nav = C.nav.map(n=>`<li><a href="${n.href}" data-nav="${esc(n.label)}"${n.mega?' data-mega="1"':''}>${esc(n.label)}</a></li>`).join('');
@@ -83,7 +99,7 @@ function renderHeader(){
     <a class="h-brand" href="index.html" aria-label="${esc(C.brand.wordmark)}"><img class="h-brand__logo" src="assets/img/logo-mark.png" alt="" aria-hidden="true"><span class="h-brand__word">${esc(C.brand.wordmark)}</span></a>
     <div class="h-right">
       <button class="icon-btn burger" aria-label="${esc(C.a11y.openMenu)}">${ICON.menu}</button>
-      <a class="langswitch" href="${LANG==='ar'?'index.html?lang=en':'index.html?lang=ar'}" hreflang="${LANG==='ar'?'en':'ar'}" aria-label="${esc(C.langSwitch.label)}">${esc(C.langSwitch.other)}</a>
+      <a class="langswitch" href="${langHref()}" hreflang="${LANG==='ar'?'en':'ar'}" aria-label="${esc(C.langSwitch.label)}">${esc(C.langSwitch.other)}</a>
       <a class="h-wa" href="https://wa.me/${esc(C.contact.whatsapp)}?text=${encodeURIComponent(C.contact.waText)}" target="_blank" rel="noopener">${ICON.wa}<span class="txt">${esc(C.header.whatsapp)}</span></a>
       <a class="icon-btn" href="search.html" aria-label="${esc(C.header.search)}">${ICON.search}</a>
       <button class="icon-btn js-bag" aria-label="${esc(C.header.bag)}">${ICON.bag}<span class="bag-count" style="display:none">0</span></button>
