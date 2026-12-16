@@ -215,14 +215,7 @@ window.SH_COPY.ar = {
       desc:"اختار المناسبة اللي بتشتري عشانها، وبعدين السعر. كل هدية بتطلع مغلّفة بالشريطة وبكارت مكتوب بإيدينا." },
     product:{ title:"surprise_happines",
       desc:"مغلّفة بالشريطة، ومعلّق عليها تاج، وبكارت مكتوب بالحبر. الدفع عند الاستلام، و" + SHIP_AR + "." },
-    branches:{
-      title:"الفروع", eyebrow:"زورونا", lead:"محل هدايا وأكسسوارات. الشحن لكل محافظات مصر من دمياط.",
-      city:"دمياط، مصر",
-      addressLabel:"العنوان", addressValue:"",
-      hoursLabel:"مواعيد العمل", hoursValue:"",
-      pending:"هنأكده على واتساب",
-      call:"اتصل بينا", whatsapp:"كلّمنا على واتساب", back:"شوف الهدايا"
-    },
+    branches:{ title:"الفروع — surprise_happines", desc:"فروع surprise_happines: دمياط، مصر. كلّمنا على واتساب للعنوان ومواعيد العمل." },
     wishlist:{ title:"المفضلة — surprise_happines", desc:"القطع اللي حفظتها في المتصفح ده." },
     account:{ title:"بياناتي — surprise_happines", desc:"بيانات التوصيل وطلباتك، محفوظة في المتصفح ده بس." },
     terms:{ title:"الشروط — surprise_happines", desc:"الشروط والأحكام." },
@@ -238,10 +231,12 @@ window.SH_COPY.ar = {
   /* صفحات المساعدة: الفروع، المفضلة، بياناتي، المساعدة */
   ar.pages = {
     branches:{
+      /* الفروع: املا addressValue و hoursValue وهما اللي بيظهروا في الصفحة */
       title:"الفروع", eyebrow:"زورونا", lead:"محل هدايا وأكسسوارات. الشحن لكل محافظات مصر من دمياط.",
       city:"دمياط، مصر",
-      addressLabel:"العنوان", addressNote:"العنوان بالتفصيل جاي في الطريق — كلّمنا على واتساب ونديك العنوان ونتفق على التسليم.",
-      hoursLabel:"مواعيد العمل", hoursNote:"المواعيد بتتأكد — ابعتلنا على واتساب قبل ما تيجي وإحنا نستقبلك.",
+      addressLabel:"العنوان", addressValue:"",
+      hoursLabel:"مواعيد العمل", hoursValue:"",
+      pending:"هنأكده على واتساب", mapLabel:"الخريطة",
       call:"اتصل بينا", whatsapp:"كلّمنا على واتساب", back:"شوف الهدايا"
     },
     wishlist:{

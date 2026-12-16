@@ -141,14 +141,7 @@
       desc:"Shop by the occasion you are buying for, then by price. Every gift leaves wrapped in ribbon with a hand-written card." },
     product:{ title:"surprise_happines",
       desc:"Wrapped in ribbon, tagged by hand, with your card written in ink. Cash on delivery, " + SHIP_EN.toLowerCase() + "." },
-    branches:{
-      title:"Branches", eyebrow:"Come and see", lead:"A gift and accessories shop. Shipping to every governorate in Egypt, from Damietta.",
-      city:"Damietta, Egypt",
-      addressLabel:"Address", addressValue:"",
-      hoursLabel:"Opening hours", hoursValue:"",
-      pending:"We confirm it on WhatsApp",
-      call:"Call us", whatsapp:"Message us on WhatsApp", back:"See the gifts"
-    },
+    branches:{ title:"Branches — surprise_happines", desc:"surprise_happines branches: Damietta, Egypt. Message us on WhatsApp for the address and hours." },
     wishlist:{ title:"Wishlist — surprise_happines", desc:"The pieces you saved in this browser." },
     account:{ title:"My details — surprise_happines", desc:"Your delivery details and orders, kept in this browser only." },
     terms:{ title:"Terms — surprise_happines", desc:"Terms and conditions." },
@@ -220,10 +213,12 @@
 
   en.pages = {
     branches:{
+      /* branches: fill addressValue and hoursValue; those two are what the page shows */
       title:"Branches", eyebrow:"Come and see", lead:"A gift and accessories shop. Shipping to every governorate in Egypt, from Damietta.",
       city:"Damietta, Egypt",
-      addressLabel:"Address", addressNote:"The full address is on its way — message us on WhatsApp and we will send it and agree the handover.",
-      hoursLabel:"Opening hours", hoursNote:"Hours are being confirmed — message us on WhatsApp before you come and we will meet you.",
+      addressLabel:"Address", addressValue:"",
+      hoursLabel:"Opening hours", hoursValue:"",
+      pending:"We confirm it on WhatsApp", mapLabel:"Map",
       call:"Call us", whatsapp:"Message us on WhatsApp", back:"See the gifts"
     },
     wishlist:{
