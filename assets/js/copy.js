@@ -292,7 +292,7 @@ window.SH_COPY = {
       quantity: "Quantity",
       addToBag: "Add to bag",
       inStock: "In stock",
-      deliveryTitle: "Home delivery to Cairo",
+      deliveryTitle: SHIP_EN,
       deliveryNote: "Available within 2–3 days",
       pickupTitle: "Collect from the studio",
       pickupNote: "Ready in 45 minutes, Zamalek",
@@ -407,7 +407,7 @@ window.SH_COPY = {
         material: "Rose quartz, 18k gold-plated brass", size: "45 cm chain, 8 mm stone"
       },
       "heart-dish": {
-        body: "Thrown and glazed by hand in a small Cairo studio, so no two dishes sit exactly the same. Made for rings, earrings and the things you take off at night.",
+        body: "Thrown and glazed by hand in a small studio, so no two dishes sit exactly the same. Made for rings, earrings and the things you take off at night.",
         material: "Glazed stoneware", size: "9 × 9 cm"
       },
       "ribbon-box": {
