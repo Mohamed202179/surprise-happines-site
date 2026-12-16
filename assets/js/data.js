@@ -3,9 +3,7 @@
 /* Catalog is intentionally empty while the shop is being set up.
    The original records are kept below so they can be restored by swapping
    the two assignments back. */
-window.SH_PRODUCTS = [
-  { id: "test-piece", img: "p-candle", price: 1450, colours: ["Blush","Ivory"], cats: ["gifts"], occ: ["birthday"], badge: "", tone: "blush" }
-];
+window.SH_PRODUCTS = [];
 window.SH_PRODUCTS_ARCHIVE = [
   { id: "petal-candle",  img: "p-candle",  price: 1450, colours: ["Blush","Ivory"], cats: ["gifts"], occ: ["birthday","thanks","home"], badge: "bestseller", tone: "blush" },
   { id: "rose-pendant",  img: "p-pendant", price: 2900, colours: ["Gold","Rose"],  cats: ["accessories"], occ: ["birthday","wedding"], tone: "gold" },
