@@ -5,5 +5,16 @@
    ========================================================================== */
 window.SH_CONFIG = {
   signupUrl: "https://knqtfsfwxfgbhseffwxo.supabase.co/rest/v1/newsletter_signups",
-  signupKey: "sb_publishable_rFawM-2xYBz-mD_b1Lmocg_Ir4jk1Mk"
+  signupKey: "sb_publishable_rFawM-2xYBz-mD_b1Lmocg_Ir4jk1Mk",
+
+  /* ---- the order flow ----
+     whatsapp: the shop's number, digits only, country code first (20 = Egypt).
+               One edit here and every order message goes to the right place.
+     delivery: governorate key -> fee in EGP, e.g. { "cairo": 50, "giza": 50 }.
+               Left empty on purpose: until the fees are set the cart says
+               "التوصيل بيتحدد حسب المحافظة" and never invents a number. */
+  order: {
+    whatsapp: "",
+    delivery: {}
+  }
 };

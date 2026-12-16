@@ -152,10 +152,10 @@ function renderDrawer(){
 function paintDrawer(){
   const body=$('#drawer-body'), foot=$('#drawer-foot'); if(!body) return;
   const v=cart.read();
-  if(!v.length){ body.innerHTML=`<p style="font-size:13px;color:var(--muted)">${esc(C.bag.empty)}</p>`; foot.innerHTML=`<a class="btn btn--dark btn--full" href="collection.html?c=gifts">${esc(C.bag.emptyCta)}</a>`; return; }
+  if(!v.length){ body.innerHTML=`<p style="font-size:13px;color:var(--muted)">${esc(C.bag.empty)}</p>`; foot.innerHTML=`<a class="btn btn--dark btn--full" href="collection.html">${esc(C.bag.emptyCta)}</a>`; return; }
   body.innerHTML = v.map((it,i)=>{ const p=byId(it.id), c=C.products[it.id]; return `<div class="drawer__row"><img src="${img(p.img)}" alt=""><div style="flex:1"><h4>${esc(c.name)}</h4><p>${esc(colourName(it.colour||''))} · ${it.qty} × ${money(p.price)}</p><p style="margin-top:4px;font-size:11px;color:var(--muted)">${esc(C.bag.note)}</p>${it.card&&it.card.msg?`<p class="drawer__card">${esc(C.bag.cardLine)} “${esc(it.card.msg)}”</p>`:''}</div><button class="js-rm" data-i="${i}" style="font-size:11px;color:var(--muted);align-self:flex-start">${esc(C.bag.remove)}</button></div>`; }).join('');
   const total = v.reduce((a,b)=>a+byId(b.id).price*b.qty,0);
-  foot.innerHTML = `<div class="drawer__sub"><span>${esc(C.bag.subtotal)}</span><b>${money(total)}</b></div><p style="font-size:11.5px;color:var(--muted);margin-bottom:12px">${esc(C.bag.shipping)}</p><a class="btn btn--dark btn--full" href="collection.html?c=gifts">${esc(C.bag.checkout)}</a>`;
+  foot.innerHTML = `<div class="drawer__sub"><span>${esc(C.bag.subtotal)}</span><b>${money(total)}</b></div><p style="font-size:11.5px;color:var(--muted);margin-bottom:12px">${esc(C.bag.shipping)}</p><a class="btn btn--dark btn--full" href="cart.html">${esc(C.bag.checkout)}</a>`;
   $$('.js-rm', body).forEach(b=>b.onclick=()=>cart.remove(+b.dataset.i));
 }
 function openDrawer(){ const d=$('#drawer'); if(d){ paintDrawer(); d.classList.add('is-open'); document.body.style.overflow='hidden'; } }
@@ -163,7 +163,7 @@ function closeDrawer(){ const d=$('#drawer'); if(d){ d.classList.remove('is-open
 
 /* ---------------- product card ---------------- */
 function card(p, i){
-  const c = C.products[p.id];
+  const c = C.products[p.id] || {name:p.id, desc:''};
   const alt = P[(P.indexOf(p)+5)%P.length];
   return `<article class="card">
     <div class="card__media">

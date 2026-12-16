@@ -212,4 +212,25 @@
   en.search.foundMany = "gifts found";
   en.bag.cardLine = "Card:";
 
+  en.order = {
+    title:"Bag", empty:"Your bag is empty.", emptyCta:"See the gifts",
+    itemsHead:"In your bag", qty:"Qty", remove:"Remove", lineTotal:"Total",
+    subtotal:"Subtotal", delivery:"Delivery", deliveryTbd:"Delivery is set by governorate",
+    total:"Total", cod:"Cash on delivery only — no online payment",
+    formTitle:"Delivery details", formNote:"Add your details and we will confirm the order on WhatsApp.",
+    name:"Name", namePh:"Full name", phone:"Mobile", phonePh:"01xxxxxxxxx",
+    gov:"Governorate", govPh:"Choose your governorate",
+    address:"Address", addressPh:"Street, building, floor, and a landmark",
+    giftNote:"Gift card (optional)", giftNotePh:"What should we write on the card",
+    note:"Notes (optional)", notePh:"Anything we should know",
+    confirm:"Confirm the order on WhatsApp",
+    previewTitle:"The message we will send", previewHint:"This opens in WhatsApp with your whole order.",
+    errName:"Please add your name",
+    errPhone:"Add a valid Egyptian mobile — 11 digits starting 010, 011, 012 or 015",
+    errGov:"Choose your governorate", errAddress:"Add the full address",
+    msgTitle:"New order from the website", msgItems:"Order", msgCustomer:"Details",
+    msgTotal:"Total", msgCod:"Cash on delivery."
+  };
+
+
 })();

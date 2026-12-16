@@ -328,6 +328,154 @@ function collection(){
   render();
 }
 
+
+/* ---------- cart + order ---------- */
+function cartPage(){
+  const O = C.order, SO = window.SH_ORDER;
+  const fmtNum=n=>window.SH.LANG==='ar'?String(n).replace(/[0-9]/g,d=>'٠١٢٣٤٥٦٧٨٩'[+d]):String(n);
+  const all = cart.read();
+  const rows = all.filter(it=>byId(it.id));
+  if(rows.length !== all.length) cart.write(rows);
+  const sub = rows.reduce((a,it)=>a+byId(it.id).price*it.qty,0);
+  const wa = SO.whatsapp();
+
+  const itemRow = (it,i)=>{
+    const p=byId(it.id), c=C.products[p.id]||{name:it.id};
+    return `<li class="cartrow" data-i="${i}">
+      <img class="cartrow__img" src="${img(p.img)}" alt="">
+      <div class="cartrow__mid">
+        <a class="cartrow__name" href="product.html?p=${esc(p.id)}">${esc(c.name)}</a>
+        <span class="cartrow__meta">${esc(window.SH.colourName(it.colour||''))} · ${money(p.price)}</span>
+        <div class="cartrow__qty">
+          <button class="qtybtn" data-op="dec" aria-label="−">−</button><b>${it.qty}</b><button class="qtybtn" data-op="inc" aria-label="+">+</button>
+        </div>
+      </div>
+      <div class="cartrow__end">
+        <span class="cartrow__line">${money(p.price*it.qty)}</span>
+        <button class="cartrow__rm" data-rm="1">${esc(O.remove)}</button>
+      </div>
+    </li>`;
+  };
+
+  if(!rows.length){
+    $('#app').innerHTML = `
+    <section class="plp-banner plp-banner--slim"><div class="plp-banner__in">
+      <div class="crumbs"><a href="index.html">${esc(C.a11y.home)}</a><span>/</span><span>${esc(O.title)}</span></div>
+      <h1>${esc(O.title)}</h1></div></section>
+    <section class="plp-empty"><div class="plp-empty__in">
+      <span class="eyebrow">${esc(O.title)}</span>
+      <h2>${esc(O.empty)}</h2>
+      <a class="btn btn--dark" href="collection.html">${esc(O.emptyCta)}</a></div></section>`;
+    document.title = `${O.title} — ${C.brand.wordmark}`;
+    return;
+  }
+
+  $('#app').innerHTML = `
+  <section class="plp-banner plp-banner--slim"><div class="plp-banner__in">
+    <div class="crumbs"><a href="index.html">${esc(C.a11y.home)}</a><span>/</span><span>${esc(O.title)}</span></div>
+    <h1>${esc(O.title)}</h1></div></section>
+
+  <section class="cart">
+    <div class="cart__col">
+      <h2 class="cart__h">${esc(O.itemsHead)}</h2>
+      <ul class="cart__list">${rows.map(itemRow).join('')}</ul>
+
+      <div class="cart__sum">
+        <div class="cart__sumrow"><span>${esc(O.subtotal)}</span><b>${money(sub)}</b></div>
+        <div class="cart__sumrow cart__sumrow--muted"><span>${esc(O.delivery)}</span><span>${esc(O.deliveryTbd)}</span></div>
+        <div class="cart__sumrow cart__sumrow--total"><span>${esc(O.total)}</span><b>${money(sub)}</b></div>
+        <p class="cart__cod">${esc(O.cod)}</p>
+      </div>
+
+      <form class="orderform" id="orderform" novalidate>
+        <h2 class="cart__h">${esc(O.formTitle)}</h2>
+        <p class="orderform__note">${esc(O.formNote)}</p>
+        <div class="field"><label for="of-name">${esc(O.name)}</label>
+          <input id="of-name" name="name" type="text" autocomplete="name" placeholder="${esc(O.namePh)}"><span class="field__err" data-for="name"></span></div>
+        <div class="field"><label for="of-phone">${esc(O.phone)}</label>
+          <input id="of-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="${esc(O.phonePh)}"><span class="field__err" data-for="phone"></span></div>
+        <div class="field"><label for="of-gov">${esc(O.gov)}</label>
+          <select id="of-gov" name="gov"><option value="">${esc(O.govPh)}</option>${SO.governorates.map(g=>`<option value="${g[0]}">${esc(g[1])}</option>`).join('')}</select>
+          <span class="field__err" data-for="gov"></span></div>
+        <div class="field"><label for="of-address">${esc(O.address)}</label>
+          <textarea id="of-address" name="address" rows="3" placeholder="${esc(O.addressPh)}"></textarea><span class="field__err" data-for="address"></span></div>
+        <div class="field"><label for="of-gift">${esc(O.giftNote)}</label>
+          <textarea id="of-gift" name="gift" rows="2" placeholder="${esc(O.giftNotePh)}"></textarea></div>
+        <div class="field"><label for="of-note">${esc(O.note)}</label>
+          <textarea id="of-note" name="note" rows="2" placeholder="${esc(O.notePh)}"></textarea></div>
+        <button class="btn btn--wa btn--full" id="of-send" type="submit">${ICON.wa}${esc(O.confirm)}</button>
+      </form>
+    </div>
+
+    <aside class="cart__aside">
+      <h2 class="cart__h">${esc(O.previewTitle)}</h2>
+      <p class="cart__hint">${esc(O.previewHint)}</p>
+      <pre class="orderpreview" id="orderpreview"></pre>
+    </aside>
+  </section>`;
+
+  document.title = `${O.title} — ${C.brand.wordmark}`;
+
+  const form=$('#orderform'), pv=$('#orderpreview');
+  const val=n=>{ const el=form.elements[n]; return el?String(el.value||'').trim():''; };
+
+  const buildMessage = ()=>{
+    const lines=[];
+    lines.push(`${O.msgTitle} — ${C.brand.wordmark}`);
+    lines.push('');
+    lines.push(`${O.msgItems}:`);
+    rows.forEach((it,i)=>{ const p=byId(it.id), c=C.products[p.id]||{name:it.id};
+      lines.push(`${fmtNum(i+1)}. ${c.name} — ${fmtNum(it.qty)} × ${money(p.price)} = ${money(p.price*it.qty)}`); });
+    lines.push('');
+    lines.push(`${O.subtotal}: ${money(sub)}`);
+    lines.push(`${O.delivery}: ${O.deliveryTbd}`);
+    lines.push(`${O.total}: ${money(sub)}`);
+    lines.push('');
+    lines.push(`${O.msgCustomer}:`);
+    lines.push(`${O.name}: ${val('name')||'—'}`);
+    lines.push(`${O.phone}: ${val('phone')||'—'}`);
+    lines.push(`${O.gov}: ${SO.govName(val('gov'))||'—'}`);
+    lines.push(`${O.address}: ${val('address')||'—'}`);
+    if(val('gift')) lines.push(`${O.giftNote.replace(/\s*\(.*\)/,'')}: ${val('gift')}`);
+    if(val('note')) lines.push(`${O.note.replace(/\s*\(.*\)/,'')}: ${val('note')}`);
+    lines.push('');
+    lines.push(O.msgCod);
+    return lines.join('\n');
+  };
+
+  const paintPreview=()=>{ if(pv) pv.textContent = buildMessage(); };
+
+  const setErr=(k,msg)=>{ const e=form.querySelector(`.field__err[data-for="${k}"]`); if(e) e.textContent=msg||''; const inp=form.elements[k]; if(inp) inp.classList.toggle('is-bad', !!msg); };
+
+  $$('.cartrow').forEach(li=>{
+    const i=+li.dataset.i;
+    li.querySelectorAll('.qtybtn').forEach(b=>b.onclick=()=>{
+      const v=cart.read(); const it=v[i]; if(!it) return;
+      if(b.dataset.op==='inc') it.qty++; else it.qty=Math.max(1,it.qty-1);
+      cart.write(v); cartPage();
+    });
+    const rm=li.querySelector('.cartrow__rm');
+    if(rm) rm.onclick=()=>{ const v=cart.read(); v.splice(i,1); cart.write(v); cartPage(); };
+  });
+
+  form.addEventListener('input',paintPreview);
+  form.addEventListener('change',paintPreview);
+  form.addEventListener('submit',e=>{
+    e.preventDefault();
+    let ok=true;
+    if(val('name').length<2){ setErr('name',O.errName); ok=false; } else setErr('name','');
+    if(!SO.phoneOk(val('phone'))){ setErr('phone',O.errPhone); ok=false; } else setErr('phone','');
+    if(!val('gov')){ setErr('gov',O.errGov); ok=false; } else setErr('gov','');
+    if(val('address').length<5){ setErr('address',O.errAddress); ok=false; } else setErr('address','');
+    if(!ok){ const first=form.querySelector('.is-bad'); if(first) first.focus(); return; }
+    paintPreview();
+    const url=`https://wa.me/${wa}?text=${encodeURIComponent(buildMessage())}`;
+    window.open(url,'_blank','noopener');
+  });
+
+  paintPreview();
+}
+
 /* ---------- product ---------- */
 function product(){
   const id=q.get('p')||'';
@@ -344,7 +492,7 @@ function product(){
     document.title=`${Cc2.title} — ${C.brand.wordmark}`;
     return;
   }
-  const c=C.products[p.id], d=C.productDetail[p.id]||{};
+  const c=C.products[p.id]||{name:p.id,desc:''}, d=C.productDetail[p.id]||{};
   const others=P.filter(x=>x.id!==p.id).slice(0,6);
   const catLabel=C.collection.titles[p.cats[0]]||C.collection.titles.gifts;
   const P2=C.product;
@@ -521,7 +669,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   window.SH.renderHeader(); window.SH.renderFooter(); window.SH.renderDrawer();
   mobileMenu(); newsletter(); scrollHeader();
   const page=document.body.dataset.page;
-  ({home,collection,product,search}[page]||(()=>{}))();
+  ({home,collection,product,search,cart:cartPage}[page]||(()=>{}))();
   heroVideo();
 });
 })();
