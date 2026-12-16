@@ -2,7 +2,7 @@
    v2 — structure rebuilt around how the shop is actually shopped.
    Occasions lead the navigation and the homepage; price is a browsing path;
    the handwritten card and the heart tag are the signature; cash on delivery,
-   same-day Cairo/Giza and WhatsApp ordering are first-class.
+   shipping to all governorates and WhatsApp ordering are first-class.
    This file overrides and extends copy.js. Arabic lives in copy-ar.js.
    ========================================================================== */
 (function(){
@@ -27,7 +27,7 @@
   en.header.language = "Language";
 
   en.announcement = [
-    "Same-day delivery in Cairo & Giza",
+    SHIP_EN,
     "Cash on delivery, everywhere in Egypt",
     "A handwritten card with every gift"
   ];
@@ -61,7 +61,7 @@
       sub: "Birthday, wedding, thank you or a new baby. Pick the occasion, and we wrap it, tag it and write your card by hand.",
       primary: "Shop by occasion",
       secondary: "Order on WhatsApp",
-      chips: [ "Cash on delivery", "Same-day in Cairo & Giza" ]
+      chips: [ "Cash on delivery", SHIP_EN ]
     },
     occ: {
       eyebrow: "Start with the moment",
@@ -97,7 +97,7 @@
       title: "How it reaches you",
       items: [
         { title:"Cash on delivery", text:"Pay the courier when the box is in your hands, anywhere in Egypt." },
-        { title:"Same-day in Cairo & Giza", text:"Ordered before 2pm, it goes out the same evening." },
+        { title:SHIP_EN, text:SHIPNOTE_EN },
         { title:"Ordering on WhatsApp", text:"Send the occasion and your budget, and we send back three options." }
       ],
       whatsapp: "Order on WhatsApp"
@@ -136,11 +136,11 @@
   /* ---- page titles and descriptions, per page ---- */
   en.meta = {
     home:{ title:"surprise_happines — gifts that arrive already loved",
-      desc:"Gifts, jewellery and candles, wrapped in ribbon and tagged by hand. Same-day in Cairo and Giza, cash on delivery everywhere in Egypt." },
+      desc:"Gifts, jewellery and candles, wrapped in ribbon and tagged by hand. " + SHIP_EN + ", cash on delivery everywhere in Egypt." },
     collection:{ title:"Gifts by occasion — surprise_happines",
       desc:"Shop by the occasion you are buying for, then by price. Every gift leaves wrapped in ribbon with a hand-written card." },
     product:{ title:"surprise_happines",
-      desc:"Wrapped in ribbon, tagged by hand, with your card written in ink. Cash on delivery, same-day in Cairo and Giza." },
+      desc:"Wrapped in ribbon, tagged by hand, with your card written in ink. Cash on delivery, " + SHIP_EN.toLowerCase() + "." },
     search:{ title:"Search — surprise_happines",
       desc:"Search by name, by occasion or by gift idea." }
   };
@@ -194,13 +194,13 @@
   en.product.cardDefault = "Happy birthday. I hope this year is gentle with you.";
   en.product.codTitle = "Cash on delivery";
   en.product.codNote = "Pay the courier when the box is in your hands, anywhere in Egypt.";
-  en.product.sameDayTitle = "Same-day in Cairo & Giza";
-  en.product.sameDayNote = "Ordered before 2pm, it goes out the same evening.";
+  en.product.shipTitle = SHIP_EN;
+  en.product.shipNote = SHIPNOTE_EN;
   en.product.orderWa = "Order this on WhatsApp";
   en.product.waMsg = "Hello, I would like the {name} ({price}), with a handwritten card.";
   en.product.added = "Added to your bag";
   en.product.deliveryTitle = "Delivery";
-  en.product.deliveryNote = "2 to 3 days outside Cairo and Giza";
+  en.product.deliveryNote = SHIP_EN;
 
   /* ---- search: by name, by occasion, by idea ---- */
   en.search.byOccasion = "Start from the occasion";
@@ -240,5 +240,7 @@
 
 
 
+
+  en.products["test-piece"] = { name:"Petal candle — test", desc:"Temporary product for testing the order flow" };
 
 })();

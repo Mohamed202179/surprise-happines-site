@@ -4,6 +4,11 @@
    translation job: add an "ar" block with the same keys and set
    <html lang/dir> from it. Nothing else needs to change.
    ========================================================================== */
+/* Shipping: one place for the line, shared with copy-v2.js.
+   Change it here and it changes everywhere in the English copy. */
+const SHIP_EN = "Shipping to all governorates";
+const SHIPNOTE_EN = "Every governorate in Egypt, from Aswan to Alexandria.";
+
 window.SH_COPY = {
   en: {
     dir: "ltr",
@@ -32,7 +37,7 @@ window.SH_COPY = {
     announcement: [
       "Free delivery, on every order",
       "Ribbon, tissue and a tag in our ink",
-      "Ordered before 2pm? It leaves the same day"
+      SHIP_EN
     ],
 
     header: {
@@ -200,7 +205,7 @@ window.SH_COPY = {
         {
           eyebrow: "Gifting, sorted",
           title: "The present they keep",
-          subtitle: "Wrapped in ribbon, tagged by hand, out the door the same day.",
+          subtitle: "Wrapped in ribbon, tagged by hand, with your card written in ink.",
           primary: "Shop gifts",
           secondary: "The new edit"
         },
@@ -293,7 +298,7 @@ window.SH_COPY = {
       pickupNote: "Ready in 45 minutes, Zamalek",
       detailsTitle: "Description & details",
       shippingTitle: "Delivery & returns",
-      shippingBody: "Orders are dispatched the same working day when placed before 2pm. Delivery takes 2–3 working days across Egypt. Returns and exchanges are accepted within 14 days, unworn and in their original packaging. Personalised and opened candles cannot be returned.",
+      shippingBody: SHIP_EN + ", cash on delivery. Returns and exchanges are accepted within 14 days, unworn and in their original packaging. Personalised and opened candles cannot be returned.",
       careTitle: "Care",
       careBody: "Keep jewellery away from perfume, chlorine and water. Wipe porcelain by hand. Trim candle wicks to 5mm before each burn and never leave one unattended.",
       giftTitle: "Gift services",
@@ -320,7 +325,7 @@ window.SH_COPY = {
       empty: "Your bag is empty.",
       emptyCta: "Shop gifts",
       subtotal: "Subtotal",
-      shipping: "Delivery is free",
+      shipping: SHIP_EN,
       checkout: "Checkout",
       remove: "Remove",
       note: "Wrapped in ribbon, tagged by hand."

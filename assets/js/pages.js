@@ -548,7 +548,7 @@ function product(){
       <div class="swatches">${p.colours.map((col,i)=>`<button class="swatch${i===0?' is-on':''}" data-col="${esc(col)}"><img src="${img(p.img)}" alt=""><span>${esc(window.SH.colourName(col))}</span></button>`).join('')}</div>
       <div class="pdp__local">
         <div class="pdp__local-item">${ICON.cash}<div><h4>${esc(P2.codTitle)}</h4><p>${esc(P2.codNote)}</p></div></div>
-        <div class="pdp__local-item">${ICON.truck}<div><h4>${esc(P2.sameDayTitle)}</h4><p>${esc(P2.sameDayNote)}</p></div></div>
+        <div class="pdp__local-item">${ICON.truck}<div><h4>${esc(P2.shipTitle)}</h4><p>${esc(P2.shipNote)}</p></div></div>
       </div>
       <div class="pdp__buy">
         <button class="btn btn--dark btn--full" id="add">${esc(P2.addToBag)}</button>
