@@ -1526,3 +1526,24 @@ html[lang="ar"] .flt-opt.is-on{font-weight:800}
 .cartrow__rm::after{content:"";position:absolute;inset:-12px -8px}
 .plp-chip{position:relative}
 .plp-chip::after{content:"";position:absolute;inset:-11px 0}
+
+/* ---------- narrow screens: nothing may push the page sideways ----------
+   English words are longer than the Arabic ones, so the 1fr tracks that were
+   fine in Arabic grew past a 320px viewport in English. minmax(0,…) lets the
+   tracks shrink and the text wrap instead. */
+@media(max-width:520px){
+  .cart{grid-template-columns:minmax(0,1fr)}
+  .foot-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cart__col,.cart__aside,.orderform{min-width:0}
+  .orderform{grid-template-columns:minmax(0,1fr)}
+}
+/* a native select sizes itself to its longest option; without this it widens
+   the whole form on a narrow phone */
+.field{min-width:0}
+.field input,.field select,.field textarea{min-width:0;max-width:100%}
+@media(max-width:380px){
+  .header-main{padding:0 10px;column-gap:8px}
+  .h-right{gap:2px}
+  .h-brand__word{font-size:15px}
+  .h-brand__logo{height:28px}
+}
