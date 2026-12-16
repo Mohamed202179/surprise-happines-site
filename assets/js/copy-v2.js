@@ -244,6 +244,5 @@
 
 
 
-  en.products["test-piece"] = { name:"Petal candle — test", desc:"Temporary product for testing the order flow" };
 
 })();
