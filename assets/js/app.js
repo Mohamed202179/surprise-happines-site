@@ -132,7 +132,7 @@ function renderFooter(){
   const socialLinks = ()=>((window.SH_CONFIG && window.SH_CONFIG.social) || []).map(s=>{
     const label = (f.socialLabels || {})[s.key] || s.key;
     return s.url
-      ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(label)}</a>`
+      ? `<a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(label)}</a>`
       : `<span>${esc(label)}</span>`;
   }).join('');
   const cols = f.columns.map(c=>`<div class="foot"><h4>${esc(c.title)}</h4><ul>${c.links.map(l=>`<li><a href="${l.href}">${esc(l.label)}</a></li>`).join('')}</ul></div>`).join('');

@@ -10,7 +10,7 @@ window.SH_CONFIG = {
      url stays empty until the real handle is known: the label still shows,
      but it is not a working link. */
   social: [
-    { key: "instagram", url: "" },
+    { key: "instagram", url: "https://www.instagram.com/surprise_happines" },
     { key: "tiktok", url: "" }
   ],
 
