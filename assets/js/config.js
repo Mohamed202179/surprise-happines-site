@@ -11,7 +11,7 @@ window.SH_CONFIG = {
      but it is not a working link. */
   social: [
     { key: "instagram", url: "https://www.instagram.com/surprise_happines" },
-    { key: "tiktok", url: "" },
+    { key: "tiktok", url: "https://www.tiktok.com/@surprise_happines" },
     { key: "facebook", url: "https://www.facebook.com/surprse.happines/" }
   ],
 
