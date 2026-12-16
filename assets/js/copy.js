@@ -371,7 +371,7 @@ window.SH_COPY = {
       contactTitle: "Say hello",
       contactEmail: "hello@your-domain.example",
       contactNote: "Placeholder address — replace in assets/js/copy.js. We answer within a working day.",
-      socialLabels: { instagram: "Instagram", tiktok: "TikTok" },
+      socialLabels: { instagram: "Instagram", tiktok: "TikTok", facebook: "Facebook" },
       legal: "© 2026 surprise_happines. All rights reserved.",
       legalLinks: ["Terms", "Privacy", "Cookies"],
       currencyNote: "Prices in Egyptian pounds, VAT included."
